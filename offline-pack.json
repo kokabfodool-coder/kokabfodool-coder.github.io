@@ -1,6 +1,6 @@
 {
-  "version": "stories4-art-20261129-v2",
-  "bytes": 41296212,
+  "version": "stories4-v3-20261129-qa",
+  "bytes": 43217485,
   "files": [
     "/",
     "/app/",
@@ -1188,7 +1188,9 @@
     "/stories/sukkara-first-jump/cover.webp",
     "/stories/sukkara-first-jump/page-01.webp",
     "/stories/sukkara-first-jump/page-02.webp",
+    "/stories/sukkara-first-jump/page-03.jpg",
     "/stories/sukkara-first-jump/page-03.webp",
+    "/stories/sukkara-first-jump/page-04.jpg",
     "/stories/sukkara-first-jump/page-04.webp",
     "/stories/sukkara-first-jump/page-05.jpg",
     "/stories/sukkara-first-jump/page-05.webp",
