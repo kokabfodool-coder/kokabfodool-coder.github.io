@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "laith-rhythm-team",
+  "series": "صفحات فضول",
+  "title": "لَيْثٌ وَفَرِيقُ الإِيقَاعِ",
+  "titleAr": "لَيْثٌ وَفَرِيقُ الإِيقَاعِ",
+  "titleEn": "Laith and the Rhythm Team",
+  "ageGroup": "5–6",
+  "ageMin": 5,
+  "ageMax": 6,
+  "description": "يجمع ليث أصدقاءه لصنع لحن، فيكتشف أن الإيقاع الجميل يحتاج إلى الإصغاء.",
+  "educationalValue": "الإصغاء للآخرين واحترام الأدوار وخفض الصوت",
+  "characters": [
+    "ليث",
+    "السلحفاة",
+    "العصفور",
+    "الأرنب"
+  ],
+  "theme": "الموسيقى والتعاون",
+  "pageCount": 7,
+  "readingMinutes": 3,
+  "cover": "cover.webp",
+  "language": "ar",
+  "status": "published",
+  "isFree": true,
+  "youtubeUrl": null,
+  "pages": [
+    {
+      "number": 1,
+      "type": "cover",
+      "text": "لَيْثٌ وَفَرِيقُ الإِيقَاعِ",
+      "image": "page-01.webp",
+      "audio": null
+    },
+    {
+      "number": 2,
+      "type": "story",
+      "text": "وجد ليث صندوقًا كرتونيًا فارغًا. سأل أصدقاءه: هل نستطيع صنع موسيقى بأدوات بسيطة؟",
+      "image": "page-02.webp",
+      "audio": null
+    },
+    {
+      "number": 3,
+      "type": "story",
+      "text": "صفّق ليث بيديه مرتين: طَق، طَق! ثم توقف ليستمع إلى صوت التصفيق.",
+      "image": "page-03.webp",
+      "audio": null
+    },
+    {
+      "number": 4,
+      "type": "story",
+      "text": "طرقت السلحفاة الصندوق برفق: دُم، دُم! وغرّد العصفور بلحن قصير.",
+      "image": "page-04.webp",
+      "audio": null
+    },
+    {
+      "number": 5,
+      "type": "story",
+      "text": "بدأ الجميع العزف في اللحظة نفسها. ارتفع الصوت كثيرًا، فلم يستطع أحد سماع إيقاع صديقه.",
+      "image": "page-05.webp",
+      "audio": null
+    },
+    {
+      "number": 6,
+      "type": "story",
+      "text": "قال ليث: لنهدأ ونأخذ أدوارنا. أصفّق أنا أولًا، ثم تدق السلحفاة، ثم يغني العصفور.",
+      "image": "page-06.webp",
+      "audio": null
+    },
+    {
+      "number": 7,
+      "type": "story",
+      "text": "اتبع الفريق الإيقاع بهدوء. ابتسم الأصدقاء وصفّقوا؛ فقد صار اللحن أجمل حين أصغى الجميع لبعضهم.",
+      "image": "page-07.webp",
+      "audio": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "question": "ما الأداة التي استخدمتها السلحفاة؟",
+      "options": [
+        "علبة زجاج",
+        "صندوق كرتوني",
+        "صفارة"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "question": "ماذا فعل ليث ليبدأ الإيقاع؟",
+      "options": [
+        "صفّق بيديه مرتين",
+        "ركض حول الحديقة",
+        "أغلق عينيه"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "question": "لماذا لم يسمع الأصدقاء بعضهم في البداية؟",
+      "options": [
+        "لأن المكان كان فارغًا",
+        "لأن العصفور نام",
+        "لأن الجميع عزفوا بصوت مرتفع في الوقت نفسه"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "question": "ما الذي جعل اللحن أجمل؟",
+      "options": [
+        "أخذ الأدوار والإصغاء",
+        "رفع الصوت أكثر",
+        "ترك الموسيقى"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
