@@ -235,7 +235,7 @@
   },
   {
    "id": "yara-wind-vane",
-   "titleAr": "يَارَا وَبُوصْلَةُ الرِّيحِ",
+   "titleAr": "يَارَا وَدَوَّارَةُ الرِّيحِ",
    "ageMin": 7,
    "ageMax": 8,
    "theme": "العلوم والطقس",
@@ -247,8 +247,8 @@
    "pageCount": 8,
    "readingMinutes": 4,
    "educationalValue": "الملاحظة وتسجيل البيانات وتجريب الأفكار",
-   "cover": "cover.webp",
-   "titleEn": "Yara and the Wind Vane"
+   "cover": "cover.jpg",
+   "titleEn": "Yara and the Weather Vane"
   },
   {
    "id": "museum-dancing-light",
@@ -264,7 +264,7 @@
    "pageCount": 9,
    "readingMinutes": 5,
    "educationalValue": "تكوين الفرضيات والتحقق بالتجربة واحترام مقتنيات المتحف",
-   "cover": "cover.webp",
+   "cover": "cover.jpg",
    "titleEn": "The Mystery of the Dancing Light"
   }
  ]

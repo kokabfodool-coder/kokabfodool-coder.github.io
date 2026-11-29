@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "id": "yara-wind-vane",
   "series": "صفحات فضول",
-  "title": "يَارَا وَبُوصْلَةُ الرِّيحِ",
-  "titleAr": "يَارَا وَبُوصْلَةُ الرِّيحِ",
-  "titleEn": "Yara and the Wind Vane",
+  "title": "يَارَا وَدَوَّارَةُ الرِّيحِ",
+  "titleAr": "يَارَا وَدَوَّارَةُ الرِّيحِ",
+  "titleEn": "Yara and the Weather Vane",
   "ageGroup": "7–8",
   "ageMin": 7,
   "ageMax": 8,
-  "description": "تبحث يارا عن اتجاه الريح، وتصنع مع زملائها دوّارة لقياسه خلال اليوم.",
+  "description": "تراقب يارا اتجاه الرياح، وتصنع دوّارة ريح بمساعدة معلمتها، ثم تسجل النتائج صباحًا وعصرًا.",
   "educationalValue": "الملاحظة وتسجيل البيانات وتجريب الأفكار",
   "characters": [
     "يارا",
@@ -18,7 +18,7 @@
   "theme": "العلوم والطقس",
   "pageCount": 8,
   "readingMinutes": 4,
-  "cover": "cover.webp",
+  "cover": "cover.jpg",
   "language": "ar",
   "status": "published",
   "isFree": true,
@@ -27,57 +27,57 @@
     {
       "number": 1,
       "type": "cover",
-      "text": "يَارَا وَبُوصْلَةُ الرِّيحِ",
-      "image": "page-01.webp",
+      "text": "يَارَا وَدَوَّارَةُ الرِّيحِ",
+      "image": "page-01.jpg",
       "audio": null
     },
     {
       "number": 2,
       "type": "story",
       "text": "في صباح مشمس، رأت يارا أوراق الأشجار تتمايل. سألت معلمتها: من أي جهة تهبّ الريح اليوم؟",
-      "image": "page-02.webp",
+      "image": "page-02.jpg",
       "audio": null
     },
     {
       "number": 3,
       "type": "story",
       "text": "رسمت يارا في دفترها الجهات الأربع: الشمال والجنوب والشرق والغرب. وأرادت طريقة أوضح من مراقبة الأوراق وحدها.",
-      "image": "page-03.webp",
+      "image": "page-03.jpg",
       "audio": null
     },
     {
       "number": 4,
       "type": "story",
       "text": "بمساعدة معلمتها، صنعت يارا دوّارة ريح بسهم وذيل من ورق خفيف، وثبّتها بعيدًا عن العوائق في مكان آمن.",
-      "image": "page-04.webp",
+      "image": "page-04.jpg",
       "audio": null
     },
     {
       "number": 5,
       "type": "story",
       "text": "استقرّ السهم باتجاه الجهة التي تأتي منها الريح. قارنت يارا الاتجاهات بعلامات الجهات الأربع وكتبت ملاحظتها.",
-      "image": "page-05.webp",
+      "image": "page-05.jpg",
       "audio": null
     },
     {
       "number": 6,
       "type": "story",
       "text": "كرّر الأصدقاء القياس في الصباح ثم في العصر، وسجّلوا الوقت والاتجاه في جدول صغير. لاحظوا أن الاتجاه لم يبقَ ثابتًا.",
-      "image": "page-06.webp",
+      "image": "page-06.jpg",
       "audio": null
     },
     {
       "number": 7,
       "type": "story",
       "text": "قالت المعلّمة: قد تتغيّر الرياح خلال اليوم، لذلك تساعدنا الملاحظات المتكررة على فهم الطقس بصورة أفضل.",
-      "image": "page-07.webp",
+      "image": "page-07.jpg",
       "audio": null
     },
     {
       "number": 8,
       "type": "story",
       "text": "عرضت يارا جدولها على الصف وقالت: يبدأ الاكتشاف بسؤال، ثم نصنع أداة، ونلاحظ، ونسجّل ما نجده.",
-      "image": "page-08.webp",
+      "image": "page-08.jpg",
       "audio": null
     }
   ],
