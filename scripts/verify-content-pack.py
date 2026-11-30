@@ -49,7 +49,7 @@ entries = worksheets["worksheets"]
 if len(entries) != worksheets["count"]:
     errors.append("worksheet count does not match catalog")
 ids = set()
-allowed_pdf = re.compile(r"^/print/(?:worksheets/(?:3-4|5-6|7-8|9-10)/worksheet-\\d{2}|(?:ar|en)/(?:arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers))\\.pdf$")
+allowed_pdf = re.compile(r"^/print/(?:worksheets/(?:3-4|5-6|7-8|9-10)/worksheet-\d{2}|(?:ar|en)/(?:arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers))\.pdf$")
 for item in entries:
     identifier = item.get("id")
     if not identifier or identifier in ids:
@@ -80,6 +80,6 @@ if (ROOT / "stories/catalog.json").is_file():
                 errors.append(f"{identifier}: missing from offline pack: {url}")
 
 if errors:
-    print("\\n".join("ERROR: " + error for error in errors))
+    print("\n".join("ERROR: " + error for error in errors))
     sys.exit(1)
 print(f"OK: {len(entries)} worksheets, {len(files)} offline paths; {actual_bytes} bytes")
