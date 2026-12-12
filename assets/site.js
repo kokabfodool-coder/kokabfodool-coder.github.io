@@ -161,13 +161,23 @@ if (!document.body.classList.contains('v5-body')) {
   navStyles.href = '/assets/site-mobile-nav.css?v=7';
   document.head.append(navStyles);
 
+  // Correct legacy download buttons embedded in other static pages.
+  document.querySelectorAll('a.download-app-bubble, a[href="/downloads/apps/kawkab-fudool.apk"]').forEach((link) => {
+    link.href = 'https://play.google.com/store/apps/details?id=kokab.fodool';
+    link.removeAttribute('download');
+    link.setAttribute('aria-label', english ? 'Get Kokab Fodool on Google Play' : 'تحميل كوكب فضول من Google Play');
+    if (link.classList.contains('download-app-bubble')) {
+      link.innerHTML = `<span aria-hidden="true">↓</span> ${english ? 'Google Play' : 'تحميل من Google Play'}`;
+    }
+  });
+
   if (!document.querySelector('.download-app-bubble')) {
     const download = document.createElement('a');
     download.className = 'download-app-bubble';
-    download.href = '/downloads/apps/kawkab-fudool.apk';
-    download.setAttribute('download', '');
-    download.setAttribute('aria-label', english ? 'Download the Kokab Fodool Android app' : 'تحميل تطبيق كوكب فضول لأجهزة Android');
-    download.innerHTML = `<span aria-hidden="true">↓</span> ${english ? 'Download app' : 'تحميل التطبيق'}`;
+    download.href = 'https://play.google.com/store/apps/details?id=kokab.fodool';
+    // External Google Play links must not have an HTML download attribute.
+    download.setAttribute('aria-label', english ? 'Get Kokab Fodool on Google Play' : 'تحميل كوكب فضول من Google Play');
+    download.innerHTML = `<span aria-hidden="true">↓</span> ${english ? 'Google Play' : 'تحميل من Google Play'}`;
     document.body.append(download);
   }
 }
