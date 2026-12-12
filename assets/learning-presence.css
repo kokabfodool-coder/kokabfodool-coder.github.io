@@ -22,17 +22,24 @@
 
 .download-app-bubble{
   position:fixed;z-index:16;inset-inline-end:.85rem;inset-block-end:calc(.85rem + env(safe-area-inset-bottom,0px));
-  min-block-size:44px;display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .78rem;
-  border:2px solid #e1d4fb;border-radius:999px;background:#4930a5;color:#fff;
-  box-shadow:0 4px 14px #2c1d6250;font-size:.86rem;font-weight:800;line-height:1.2;text-decoration:none
+  min-block-size:54px;display:inline-flex;align-items:center;gap:.6rem;padding:.42rem .72rem;
+  border:2px solid #e1d4fb;border-radius:18px;background:#4930a5;color:#fff;
+  box-shadow:0 5px 16px #2c1d6250;font-size:.9rem;font-weight:800;line-height:1.2;text-decoration:none;
+  max-inline-size:calc(100vw - 20px);box-sizing:border-box;
 }
-.download-app-bubble span{
-  width:1.35rem;height:1.35rem;display:grid;place-items:center;border-radius:50%;background:#ffffff26;
-  font-size:1.05rem;line-height:1
+.download-app-bubble__icon{
+  display:block;flex:none;width:34px;height:34px;object-fit:cover;border-radius:10px;background:#fff;
 }
+.download-app-bubble__copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;white-space:nowrap}
+.download-app-bubble__copy strong{font-size:inherit;font-weight:900;line-height:1.25}
+.download-app-bubble__copy small{font-size:.71rem;font-weight:700;line-height:1.15;color:#eaddff}
 .download-app-bubble:hover{background:#3a258c;color:#fff}
 .download-app-bubble:focus-visible{outline:3px solid #4b2f9d;outline-offset:3px}
 .v5-body .download-app-bubble{inset-block-end:calc(94px + env(safe-area-inset-bottom,0px))}
+@media(max-width:799px){
+  .download-app-bubble{inset-block-end:calc(86px + env(safe-area-inset-bottom,0px));min-block-size:52px;padding:.35rem .6rem;font-size:.88rem}
+  .download-app-bubble__icon{width:32px;height:32px}
+}
 .premium-game-page{scroll-padding-block-end:62px}
 .fudool-android-shell .download-app-bubble{display:none}
 @media print{.download-app-bubble{display:none!important}}

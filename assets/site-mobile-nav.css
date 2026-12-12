@@ -25,12 +25,13 @@
   .manus-home-review .download-app-bubble {
     position: fixed !important; inset-inline-end: auto !important; inset-inline-start: 10px !important;
     inset-block-end: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
-    width: 42px; height: 42px; min-block-size: 42px; justify-content: center;
-    padding: 0; border-radius: 50%; font-size: 0;
-    box-shadow: 0 4px 14px #2c1d6250;
+    width: auto; height: auto; min-block-size: 52px; max-inline-size: calc(100vw - 20px);
+    justify-content: flex-start; gap: .48rem;
+    padding: .35rem .6rem; border-radius: 17px; font-size: .88rem;
+    box-shadow: 0 5px 16px #2c1d6250;
   }
-  body:not(.v5-body) .download-app-bubble span,
-  .manus-home-review .download-app-bubble span { width: 1.55rem; height: 1.55rem; font-size: 1.2rem; }
+  body:not(.v5-body) .download-app-bubble__icon,
+  .manus-home-review .download-app-bubble__icon { width: 32px; height: 32px; }
   .manus-home-review .home-games .activity-grid.games-grid,
   .home-games .activity-grid.games-grid,
   .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .55rem !important; }
