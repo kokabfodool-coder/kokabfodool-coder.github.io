@@ -241,3 +241,10 @@ html.game-open:not(.playing-round) #main .game-sound-bar a.download-app-bubble{
  html.playing-round #main .game-board[data-drive]>.drive-scene{grid-column:1;grid-row:1/8;width:100%;height:260px!important}
  html.playing-round #main .game-board[data-drive]>:not(.drive-scene,.world-play-scenery){grid-column:2}
 }
+/* A stationary cursor near the lower edge must not toggle hover on every frame. */
+html.playing-round #main .game-board .button:hover:not(:active){
+  transform:none!important;filter:brightness(1.045)
+}
+@media(min-width:800px) and (min-height:600px){
+ html.playing-round #main .game-board .discovery-memory{width:min(100%,48dvh,540px)}
+}
