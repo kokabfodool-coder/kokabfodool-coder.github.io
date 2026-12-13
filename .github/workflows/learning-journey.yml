@@ -121,7 +121,12 @@ jobs:
           apk=$(find build/play-gradle/outputs/apk/debug -name '*.apk' -print -quit)
           aab=$(find build/play-gradle/outputs/bundle/debug -name '*.aab' -print -quit)
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > build/qa-badging.txt
-          grep -F "name='kokab.fodool' versionCode='84' versionName='6.10.4'" build/qa-badging.txt
+          code=$(sed -nE "s/.*versionCode ([0-9]+).*/\1/p" android-app/build.gradle)
+          version=$(sed -nE "s/.*versionName '([^']+)'.*/\1/p" android-app/build.gradle)
+          test "$code" -gt 84 || { test "$code" = 84 && test "$version" = 6.10.4; }
+          grep -F "name='kokab.fodool' versionCode='$code' versionName='$version'" build/qa-badging.txt
+          grep -F "sdkVersion:'24'" build/qa-badging.txt
+          grep -F "targetSdkVersion:'36'" build/qa-badging.txt
           mkdir -p build/verification
           cp "$apk" build/verification/Kawkab-Fudool-debug.apk
           cp "$aab" build/verification/Kawkab-Fudool-debug.aab

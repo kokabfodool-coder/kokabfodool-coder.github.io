@@ -96,6 +96,7 @@ jobs:
             -o "$RUNNER_TEMP/bundletool.jar"
           java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle="build/play/Kawkab-Fudool-$VERSION.aab"
           java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle="build/play/Kawkab-Fudool-$VERSION.aab" --module=base > build/play/aab-manifest.xml
+          grep -F 'android:minSdkVersion="24"' build/play/aab-manifest.xml
           grep -F 'android:targetSdkVersion="36"' build/play/aab-manifest.xml
           grep -F 'package="kokab.fodool"' build/play/aab-manifest.xml
           grep -F "android:versionCode=\"$CODE\"" build/play/aab-manifest.xml

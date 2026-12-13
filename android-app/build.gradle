@@ -13,7 +13,7 @@ android {
     compileSdk 36
     defaultConfig {
         applicationId 'kokab.fodool'
-        minSdk 23
+        minSdk 24
         targetSdk 36
         versionCode 84
         versionName '6.10.4'
