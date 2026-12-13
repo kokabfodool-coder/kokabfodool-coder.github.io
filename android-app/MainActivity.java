@@ -74,7 +74,10 @@ public class MainActivity extends Activity {
             }
             @Override public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                if (returningFromGame && url.contains("/play-app/") && url.endsWith("#v5-games")) {
+                if (returningFromGame && (url.endsWith("/play-app/#journey") || url.endsWith("/app/family/#skills"))) {
+                    returningFromGame = false;
+                    view.clearHistory();
+                } else if (returningFromGame && url.contains("/play-app/") && url.endsWith("#v5-games")) {
                     returningFromGame = false;
                     view.clearHistory();
                     view.scrollTo(0, 0);
@@ -251,10 +254,12 @@ public class MainActivity extends Activity {
             Uri uri = Uri.parse(current);
             String path = uri.getPath();
             if (host.equals(uri.getHost()) && path != null && path.matches("^/(en/)?games/[^/]+/.*$")) {
-                // A game is a child of the app's game library, not an arbitrary browser-history entry.
+                String from = uri.getQueryParameter("from");
+                String destination = "journey".equals(from) ? "/play-app/#journey"
+                        : "family".equals(from) ? "/app/family/#skills" : "/play-app/#v5-games";
                 // Reload the library to avoid restoring a stale WebView accessibility tree and scroll offset.
                 returningFromGame = true;
-                web.loadUrl("https://" + host + (path.startsWith("/en/") ? "/en" : "") + "/play-app/#v5-games");
+                web.loadUrl("https://" + host + (path.startsWith("/en/") ? "/en" : "") + destination);
                 return;
             }
         }

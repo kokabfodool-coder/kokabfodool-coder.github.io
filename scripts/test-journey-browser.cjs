@@ -28,6 +28,23 @@ const server=require('node:child_process').spawn('python3',['-m','http.server','
       const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2 &&
         [...document.querySelectorAll('.fudool-mission,.fudool-skill-card')].every(e=>e.scrollWidth<=e.clientWidth+2)),lang+width);
       await fit();
+      const timing=await page.evaluate(async()=>{
+        const start=performance.now();
+        const images=[...document.querySelectorAll('.fudool-mission img')];
+        await Promise.all(images.map(img=>img.decode()));
+        const samples=[];
+        let previous=performance.now();
+        for(let i=0;i<25;i++){
+          await new Promise(requestAnimationFrame);
+          window.scrollBy(0,20);
+          samples.push(performance.now()-previous);
+          previous=performance.now();
+        }
+        return {loadMs:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),
+          decodeMs:Math.round(previous-start-samples.reduce((a,b)=>a+b,0)),
+          slowFrames:samples.filter(t=>t>50).length};
+      });
+      console.log(lang,width,JSON.stringify(timing));
       await page.evaluate(()=>{window.FudoolDevice={say:(text,lang)=>window.speechTest={text,lang},stopVoice(){}}});
       await page.click('[data-journey-voice]');
       const speech=await page.evaluate(()=>window.speechTest);
@@ -36,6 +53,7 @@ const server=require('node:child_process').spawn('python3',['-m','http.server','
       await page.evaluate(()=>{delete window.FudoolDevice;window.speechSynthesis.getVoices=()=>[]});
       await page.click('[data-journey-voice]');
       assert.match(await page.textContent('[data-journey-message]'),/غير متاح|unavailable/);
+      await page.locator('[data-smart-journey]').evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));
       await page.locator('[data-smart-journey]').screenshot({path:'build/journey/'+lang+width+'.png'});
       await page.goto(base+'/play-app/#v5-games');
       for(const age of ['6-7','8-10','3-5']){
@@ -49,12 +67,20 @@ const server=require('node:child_process').spawn('python3',['-m','http.server','
       await count.click();
       await page.locator('.game-progress:visible').first().waitFor();
       assert.match(await page.locator('.game-progress:visible').first().textContent(),/ 2 ·/);
+      const back=page.locator('.premium-game-back');
+      assert.equal(await back.getAttribute('href'),(lang==='ar'?'':'/en')+'/play-app/#journey');
+      await back.click();
+      await cards.first().waitFor();
+      assert.equal(new URL(page.url()).hash,'#journey');
       await page.goto(base+'/app/family/');
       const math=page.locator('.fudool-skill-card[data-tone="mint"]');
       await math.waitFor();
       assert.equal(await math.locator('progress').evaluate(e=>e.value),1);
       assert.match(await math.locator('a').getAttribute('href'),/counting.*level=1$/);
       await fit();
+      await math.locator('summary').click();
+      assert(await math.locator('details small').isVisible());
+      await page.locator('[data-learning-report]').evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));
       await page.locator('[data-learning-report]').screenshot({path:'build/journey/report-'+lang+width+'.png'});
       await page.locator('.app-profile-choice').first().click();
       await page.waitForFunction(()=>document.querySelector('.fudool-skill-card[data-tone="mint"] progress')?.value===2);

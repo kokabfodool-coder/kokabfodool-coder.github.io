@@ -55,22 +55,30 @@ export function buildLearningPlan(agePreference, items) {
   const report = learningAreas.map(area => {
     const games = (Array.isArray(items) ? items : []).filter(item => area.categories.includes(item.category));
     let done=0, total=0, stars=0, threeStars=0;
+    const practiced=[];
+    let review;
     for (const item of games) {
       const scores = Array.isArray(item.scores) ? item.scores : [];
       for (const path of Array.isArray(item.paths) ? item.paths : []) {
         if (explicitAge && path.age !== age) continue;
+        const before=done;
         for (let n=path.first; n<=path.last; n++) {
           const score=validScore(scores[n-1]); total++;
-          if(score){ done++; stars+=score; if(score===3)threeStars++; }
+          if(!score) continue;
+          done++; stars+=score;
+          if(score===3) threeStars++;
+          else if(!review || score<review.score){
+            review={id:item.id,ar:item.ar,en:item.en,path,nextLevel:n,review:true,score};
+          }
         }
+        if(done>before) practiced.push(path);
       }
     }
-    const candidates = entries.filter(item => area.categories.includes(item.category)).sort(orderByPriority);
-    const best = candidates.find(item => item.reviewLevel) ?? candidates[0];
-    const suggested = best && {id:best.id, ar:best.ar, en:best.en, path:best.path,
-      nextLevel:best.reviewLevel ?? best.nextLevel, review:Boolean(best.reviewLevel), complete:best.complete};
+    const best = missions.find(item => item.areaId===area.id);
+    const suggested = review ?? (best && {id:best.id, ar:best.ar, en:best.en, path:best.path,
+      nextLevel:best.nextLevel, complete:best.complete});
     return {id:area.id, ar:area.ar, en:area.en, tone:area.tone,
-      total, done, stars, threeStars, suggested};
+      total, done, stars, threeStars, practiced, suggested};
   });
   return {age, explicitAge, missions, areas, report};
 }

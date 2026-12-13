@@ -32,5 +32,47 @@ const {resolve} = require('node:path');
   assert.equal(noAge.report.find(r=>r.id==='letters').done,2);
   assert.equal(JSON.stringify(items),original,'must never mutate saved progress');
   assert.equal(buildLearningPlan('3-5',[]).missions.length,0);
+  const partial={...items[0],scores:[3,0,2],lastPlayed:11};
+  const paused={...partial,id:'paused',scores:[0,0,0],checkpoints:{0:{round:2,mistakes:0}}};
+  assert.equal(buildLearningPlan('3-5',[partial,paused]).missions[0].id,'paused');
+  const gap=buildLearningPlan('3-5',[partial]);
+  assert.equal(gap.missions[0].nextLevel,2);
+  assert.equal(gap.report[0].suggested.nextLevel,3);
+  assert.equal(gap.report[0].stars,5);
+  const repeat=buildLearningPlan('3-5',[{...partial,scores:[3,1,2]}]);
+  assert.equal(repeat.missions[0].nextLevel,2);
+  assert.equal(repeat.report[0].threeStars,1);
+  assert.equal(buildLearningPlan('3-5',[partial,{...partial,id:'older',lastPlayed:3}]).missions[0].id,'older');
+  const {pathsForGame,gameCounts,ageGroups}=await import('../assets/game-age-paths.js');
+  const {scoresFor}=await import('../assets/profile-state.js');
+  const fixture={'kokab-games-v2':{counting:[3,1]},'fudool-games-v1:counting':{scores:[2,2]},
+    'fudool-profile-v1:p-test:game:counting':{scores:[1,0]}};
+  global.localStorage={getItem:key=>JSON.stringify(fixture[key]??null)};
+  assert.deepEqual(scoresFor('counting',2,'default').scores,[3,2]);
+  assert.deepEqual(scoresFor('counting',2,'p-test').scores,[1,0]);
+  const app=fs.readFileSync(resolve(__dirname,'../assets/app-experience.js'),'utf8');
+  const games=JSON.parse(app.match(/const games=(\[.*?\])\.map/)[1]);
+  assert.equal(games.length,20);
+  let checked=0;
+  for(const age of ageGroups){
+    const curriculum=games.map(([id,ar,en,category])=>({id,ar,en,category,paths:pathsForGame(id),scores:[]}));
+    const plan=buildLearningPlan(age,curriculum);
+    assert.equal(new Set(plan.missions.map(m=>m.id)).size,3);
+    for(const game of curriculum){
+      assert.equal(game.paths.at(-1).last,gameCounts.get(game.id));
+      const path=game.paths.find(p=>p.age===age);
+      if(!path){assert.equal(buildLearningPlan(age,[game]).missions.length,0);continue}
+      for(let level=path.first;level<=path.last;level++){
+        const scores=Array(gameCounts.get(game.id)).fill(3);
+        scores[level-1]=0;
+        const one=buildLearningPlan(age,[{...game,scores}]);
+        assert.equal(one.missions[0].nextLevel,level);
+        assert(level===path.first || scores[level-2]>0);
+        assert.equal(one.report.reduce((n,a)=>n+a.stars,0),(path.last-path.first)*3);
+        checked++;
+      }
+    }
+  }
+  console.log('PASS: every curriculum level',checked);
   console.log('PASS: learning journeys, next unlocked level, age filtering, parent metrics, data integrity');
 })().catch(err=>{console.error(err);process.exitCode=1});

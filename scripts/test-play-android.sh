@@ -106,11 +106,15 @@ PY
 
 if [[ ${1:-} == --journey-debug ]]; then
   adb shell am start -W -n "$activity"
+  sleep 4
+  adb exec-out screencap -p > build/play-device/start.png
   find_label 'سيارة الحركات' no
   adb exec-out screencap -p > build/play-device/journey.png
   find_label 'سيارة الحركات' yes
   find_label 'الجولة 1' no
   adb exec-out screencap -p > build/play-device/round.png
+  adb shell input keyevent 4
+  find_label "سيارة الحركات" no
   exit 0
 fi
 

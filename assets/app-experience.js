@@ -11,7 +11,7 @@ const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent
 const name=p=>p.name||tr('المستكشف الأول','First explorer');
 const image=(id,cls='')=>{const n=el('img','',cls);n.src='/assets/'+id+'.webp';n.alt='';n.loading='lazy';return n};
 function link(text,href,cls=''){const n=el('a',text,cls);n.href=href;return n}
-const selectedAge=()=>read(agePreferenceKey(profile.id)) ?? recommendedAge(profile);
+const selectedAge=()=>read(agePreferenceKey(profile.id))==='all' ? 'all' : recommendedAge(profile);
 let renderedAge=selectedAge();
 const entries=games.map(g=>({g,...scoresFor(g[0],g[1],profile.id)}));
 function refreshDashboard(event) {
@@ -57,7 +57,7 @@ function mountGameFilters(grid, categories) {
   const cards = entries.map(card);
   grid.append(...cards);
   const key = agePreferenceKey(profile.id);
-  const savedAge = read(key) ?? profile.age;
+  const savedAge = renderedAge;
   let age = ageGroups.includes(savedAge) ? savedAge : 'all';
   let category = 'all';
   const filters = el('div', '', 'app-tabs app-age-tabs');
@@ -120,8 +120,8 @@ const journeyItems = entries.map(e => ({
   paths:pathsForGame(e.g[0]), scores:e.scores, lastPlayed:e.lastPlayed, checkpoints:e.checkpoints
 }));
 let learning=buildLearningPlan(renderedAge,journeyItems);
-function gameLink(mission){
-  return pre + '/games/' + mission.id + '/?path=' + encodeURIComponent(mission.path.age) +
+function gameLink(mission,source='journey'){
+  return pre + '/games/' + mission.id + '/?from=' + source + '&path=' + encodeURIComponent(mission.path.age) +
     '&level=' + mission.nextLevel;
 }
 function renderJourney(container){
@@ -181,6 +181,7 @@ function renderLearningReport(container){
     : tr('لم يُحدَّد عمر بعد؛ تعرض المؤشرات جميع مستويات الألعاب.',
       'No age selected; the report includes all game levels.'));
   const grid=container.querySelector('[data-skill-rows]');
+  if(location.hash==='#skills')requestAnimationFrame(()=>container.scrollIntoView({block:'start'}));
   for(const skill of learning.report){
     const item=el('article','','fudool-skill-card');
     item.dataset.tone=skill.tone;
@@ -194,12 +195,18 @@ function renderLearningReport(container){
     const percent=Math.round(100*skill.done/bar.max);
     title.append(el('bdi',percent+'%','journey-percent'));
     item.append(title,numbers,bar,stars);
+    if(skill.practiced.length){
+      const details=el('details','','journey-practice');
+      details.append(el('summary',tr('ما الذي تدرّبنا عليه؟','What did we practise?')));
+      for(const path of skill.practiced)details.append(el('small',tr(path.ar,path.en)));
+      item.append(details);
+    }
     const next=skill.suggested;
     if(next){
       const action=next.review ? tr('راجعوا معًا','Review together') :
         next.complete ? tr('أعيدوا اللعب للمتعة','Replay for fun') : tr('جرّبوا معًا','Try together');
       const practice=link(action+' · '+tr(next.ar,next.en)+tr('، المستوى ',' · Level ')+next.nextLevel,
-        gameLink(next),'fudool-skill-next');
+        gameLink(next,'family'),'fudool-skill-next');
       item.append(practice,el('small',tr(next.path.ar,next.path.en)));
     }
     grid.append(item);
@@ -221,7 +228,9 @@ if (root) {
   resume.querySelector('[data-resume-art]').append(worldCover(recent.g[0]));
   mountGameFilters(root.querySelector('[data-app-games]'), root.querySelector('[data-app-tabs]'));
   profileList(root.querySelector('[data-profile-list]'));
-  renderJourney(root.querySelector('[data-smart-journey]'));
+  const journey=root.querySelector('[data-smart-journey]');
+  renderJourney(journey);
+  if(location.hash==='#journey')requestAnimationFrame(()=>journey?.scrollIntoView({block:'start'}));
 }
 if(family){renderLearningReport(family.querySelector('[data-learning-report]'));family.querySelector('[data-family-name]').textContent=name(profile);profileList(family.querySelector('[data-profile-list]'));stats(family.querySelector('[data-app-stats]'));const rows=family.querySelector('[data-report-rows]');for(const e of entries){const row=el('div','','app-report-row'),bar=el('progress');bar.max=e.g[1];bar.value=e.scores.filter(Boolean).length;bar.setAttribute('aria-label',tr('المستويات المكتملة','Completed levels'));row.append(el('strong',tr(e.g[2],e.g[3])),el('span',bar.value+' / '+bar.max+' · '+sum(e.scores)+' ★'),bar);rows.append(row)}
 const form=family.querySelector('form'),status=family.querySelector('[data-profile-message]');if(profiles().length>=6)form.hidden=true;form.addEventListener('submit',e=>{e.preventDefault();try{const fd=new FormData(form);addProfile(String(fd.get('nickname')),String(fd.get('avatar')),String(fd.get('age')));location.reload()}catch{status.textContent=tr('تعذر إنشاء الملف. استخدم اسمًا مستعارًا قصيرًا أو تحقق من مساحة التخزين.','Could not create profile. Use a short nickname or check storage.')}});}

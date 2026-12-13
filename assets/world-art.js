@@ -62,6 +62,16 @@ function mountGameHeading(shell, id, prefix, native) {
   back.className = 'premium-game-back';
   back.href = native ? prefix + '/play-app/#v5-games' : prefix + '/games/';
   back.textContent = prefix ? 'All games' : 'كل الألعاب';
+  const source = new URLSearchParams(location.search).get('from');
+  if (source === 'journey' || source === 'family') {
+    const family = source === 'family';
+    back.href = prefix + (family ? '/app/family/#skills' : '/play-app/#journey');
+    back.textContent = family ? (prefix ? 'Family report' : 'تقرير الأهل') :
+      (prefix ? 'My learning journey' : 'رحلتي التعليمية');
+    const resultLink = back.cloneNode(true);
+    resultLink.className = 'button button-white';
+    shell.querySelector('[data-level-result] .game-actions')?.append(resultLink);
+  }
   shell.prepend(back);
   if (native) {
     shell.addEventListener('click', (event) => {
