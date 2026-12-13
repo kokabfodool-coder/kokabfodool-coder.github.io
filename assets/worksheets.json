@@ -1,6 +1,6 @@
 {
- "version": "6.10.0",
- "count": 43,
+ "version": "6.11.0-worksheets80-draft",
+ "count": 123,
  "worksheets": [
   {
    "id": "arabic-letters-kit",
@@ -852,6 +852,1606 @@
    "questions": 4,
    "noteAr": "4 أسئلة · A4",
    "noteEn": "4 questions · A4"
+  },
+  {
+   "id": "age-3-4-new-01",
+   "titleAr": "أعدّ النجوم",
+   "titleEn": "Count the Stars",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "العد المبكر",
+   "skillEn": "Early counting",
+   "pdfAr": "/print/worksheets/3-4/worksheet-01.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-01.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-02",
+   "titleAr": "دوائر ملونة",
+   "titleEn": "Colourful Circles",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الأشكال",
+   "skillEn": "Shapes",
+   "pdfAr": "/print/worksheets/3-4/worksheet-02.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-02.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-03",
+   "titleAr": "المربع والمثلث",
+   "titleEn": "Squares and Triangles",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الأشكال",
+   "skillEn": "Shapes",
+   "pdfAr": "/print/worksheets/3-4/worksheet-03.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-03.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-04",
+   "titleAr": "كبير وصغير",
+   "titleEn": "Big and Small",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "المقارنة",
+   "skillEn": "Comparing sizes",
+   "pdfAr": "/print/worksheets/3-4/worksheet-04.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-04.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-05",
+   "titleAr": "فوق وتحت",
+   "titleEn": "Above and Below",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "المكان",
+   "skillEn": "Position",
+   "pdfAr": "/print/worksheets/3-4/worksheet-05.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-05.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-06",
+   "titleAr": "الألوان الأساسية",
+   "titleEn": "First Colours",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الألوان",
+   "skillEn": "Colours",
+   "pdfAr": "/print/worksheets/3-4/worksheet-06.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-06.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-07",
+   "titleAr": "أكمل النمط",
+   "titleEn": "Finish the Pattern",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الأنماط",
+   "skillEn": "Patterns",
+   "pdfAr": "/print/worksheets/3-4/worksheet-07.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-07.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-08",
+   "titleAr": "أصل المتشابه",
+   "titleEn": "Match Identical Shapes",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "المطابقة",
+   "skillEn": "Matching",
+   "pdfAr": "/print/worksheets/3-4/worksheet-08.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-08.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-09",
+   "titleAr": "الخط المستقيم",
+   "titleEn": "Straight Lines",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "التمهيد للكتابة",
+   "skillEn": "Pre-writing",
+   "pdfAr": "/print/worksheets/3-4/worksheet-09.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-09.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-10",
+   "titleAr": "الخط المتعرج",
+   "titleEn": "Zigzag Lines",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "التمهيد للكتابة",
+   "skillEn": "Pre-writing",
+   "pdfAr": "/print/worksheets/3-4/worksheet-10.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-10.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-11",
+   "titleAr": "الأطول والأقصر",
+   "titleEn": "Longer and Shorter",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "المقارنة",
+   "skillEn": "Comparing length",
+   "pdfAr": "/print/worksheets/3-4/worksheet-11.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-11.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-12",
+   "titleAr": "العدد 1 و2",
+   "titleEn": "Numbers 1 and 2",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الأرقام",
+   "skillEn": "Numbers",
+   "pdfAr": "/print/worksheets/3-4/worksheet-12.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-12.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-13",
+   "titleAr": "العدد 3 و4",
+   "titleEn": "Numbers 3 and 4",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الأرقام",
+   "skillEn": "Numbers",
+   "pdfAr": "/print/worksheets/3-4/worksheet-13.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-13.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-14",
+   "titleAr": "العدد 5 و6",
+   "titleEn": "Numbers 5 and 6",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الأرقام",
+   "skillEn": "Numbers",
+   "pdfAr": "/print/worksheets/3-4/worksheet-14.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-14.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-15",
+   "titleAr": "الحرف أ والحرف ب",
+   "titleEn": "Letters Alif and Baa",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الحروف",
+   "skillEn": "Arabic letters",
+   "pdfAr": "/print/worksheets/3-4/worksheet-15.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-15.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-16",
+   "titleAr": "الحرف ت والحرف ث",
+   "titleEn": "Letters Taa and Thaa",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الحروف",
+   "skillEn": "Arabic letters",
+   "pdfAr": "/print/worksheets/3-4/worksheet-16.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-16.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-17",
+   "titleAr": "الحرف ج والحرف ح",
+   "titleEn": "Letters Jeem and Haa",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الحروف",
+   "skillEn": "Arabic letters",
+   "pdfAr": "/print/worksheets/3-4/worksheet-17.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-17.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-18",
+   "titleAr": "أعدّ حتى 6",
+   "titleEn": "Count to Six",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "العد",
+   "skillEn": "Counting",
+   "pdfAr": "/print/worksheets/3-4/worksheet-18.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-18.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-19",
+   "titleAr": "الشكل المختلف",
+   "titleEn": "Find the Different Shape",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الملاحظة",
+   "skillEn": "Visual discrimination",
+   "pdfAr": "/print/worksheets/3-4/worksheet-19.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-19.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-3-4-new-20",
+   "titleAr": "أرسم وأكتشف",
+   "titleEn": "Draw and Explore",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3,
+    4
+   ],
+   "skillAr": "الرسم والتآزر",
+   "skillEn": "Drawing",
+   "pdfAr": "/print/worksheets/3-4/worksheet-20.pdf",
+   "pdfEn": "/print/worksheets/3-4/worksheet-20.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-13",
+   "titleAr": "فتحة وضمة وكسرة",
+   "titleEn": "Short Vowel Marks",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "اللغة العربية",
+   "skillEn": "Arabic literacy",
+   "pdfAr": "/print/worksheets/5-6/worksheet-13.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-13.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-14",
+   "titleAr": "مقاطع صغيرة",
+   "titleEn": "Little Syllables",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "القراءة",
+   "skillEn": "Reading",
+   "pdfAr": "/print/worksheets/5-6/worksheet-14.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-14.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-15",
+   "titleAr": "الحرف في أول الكلمة وآخرها",
+   "titleEn": "Letters in Words",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الحروف",
+   "skillEn": "Arabic letters",
+   "pdfAr": "/print/worksheets/5-6/worksheet-15.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-15.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-16",
+   "titleAr": "أصوات متشابهة",
+   "titleEn": "Rhyming Words",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الأصوات",
+   "skillEn": "Phonics",
+   "pdfAr": "/print/worksheets/5-6/worksheet-16.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-16.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-17",
+   "titleAr": "الكلمة والصورة",
+   "titleEn": "Words and Pictures",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "القراءة",
+   "skillEn": "Reading",
+   "pdfAr": "/print/worksheets/5-6/worksheet-17.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-17.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-18",
+   "titleAr": "رتّب كلمات الجملة",
+   "titleEn": "Put Words in Order",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الجمل",
+   "skillEn": "Sentences",
+   "pdfAr": "/print/worksheets/5-6/worksheet-18.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-18.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-19",
+   "titleAr": "أفهم الجملة",
+   "titleEn": "Understand the Sentence",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "القراءة",
+   "skillEn": "Reading",
+   "pdfAr": "/print/worksheets/5-6/worksheet-19.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-19.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-20",
+   "titleAr": "علامات في آخر الجملة",
+   "titleEn": "Sentence Endings",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "اللغة العربية",
+   "skillEn": "Punctuation",
+   "pdfAr": "/print/worksheets/5-6/worksheet-20.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-20.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-21",
+   "titleAr": "العد بالقفز",
+   "titleEn": "Skip Counting by Two",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/5-6/worksheet-21.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-21.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-22",
+   "titleAr": "أقارن الأعداد حتى 20",
+   "titleEn": "Compare Numbers to Twenty",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/5-6/worksheet-22.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-22.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-23",
+   "titleAr": "عشرات وآحاد",
+   "titleEn": "Tens and Ones",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/5-6/worksheet-23.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-23.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-24",
+   "titleAr": "مسائل جمع وطرح",
+   "titleEn": "Addition and Subtraction Stories",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/5-6/worksheet-24.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-24.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-25",
+   "titleAr": "خط الأعداد",
+   "titleEn": "Number Line",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/5-6/worksheet-25.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-25.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-26",
+   "titleAr": "أشكال حولي",
+   "titleEn": "Shapes Around Us",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الأشكال",
+   "skillEn": "Shapes",
+   "pdfAr": "/print/worksheets/5-6/worksheet-26.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-26.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-27",
+   "titleAr": "أيام الأسبوع",
+   "titleEn": "Days of the Week",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الزمن",
+   "skillEn": "Time",
+   "pdfAr": "/print/worksheets/5-6/worksheet-27.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-27.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-28",
+   "titleAr": "الساعة الكاملة",
+   "titleEn": "O Clock Time",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الزمن",
+   "skillEn": "Time",
+   "pdfAr": "/print/worksheets/5-6/worksheet-28.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-28.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-29",
+   "titleAr": "حي وغير حي",
+   "titleEn": "Living and Nonliving",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/5-6/worksheet-29.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-29.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-30",
+   "titleAr": "غذائي المفيد",
+   "titleEn": "Healthy Food",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "الصحة",
+   "skillEn": "Health",
+   "pdfAr": "/print/worksheets/5-6/worksheet-30.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-30.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-31",
+   "titleAr": "أجزاء النبات",
+   "titleEn": "Parts of a Plant",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/5-6/worksheet-31.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-31.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-5-6-new-32",
+   "titleAr": "خطوات النظافة",
+   "titleEn": "Hygiene Steps",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5,
+    6
+   ],
+   "skillAr": "المهارات الحياتية",
+   "skillEn": "Life skills",
+   "pdfAr": "/print/worksheets/5-6/worksheet-32.pdf",
+   "pdfEn": "/print/worksheets/5-6/worksheet-32.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-13",
+   "titleAr": "قصة المظلة الحمراء",
+   "titleEn": "The Red Umbrella Story",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "فهم المقروء",
+   "skillEn": "Reading comprehension",
+   "pdfAr": "/print/worksheets/7-8/worksheet-13.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-13.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-14",
+   "titleAr": "أرتّب الأحداث",
+   "titleEn": "Sequence Events",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "القراءة",
+   "skillEn": "Reading",
+   "pdfAr": "/print/worksheets/7-8/worksheet-14.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-14.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-15",
+   "titleAr": "كلمات متشابهة المعنى",
+   "titleEn": "Synonyms",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "المفردات",
+   "skillEn": "Vocabulary",
+   "pdfAr": "/print/worksheets/7-8/worksheet-15.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-15.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-16",
+   "titleAr": "كلمات متضادة",
+   "titleEn": "Opposites",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "المفردات",
+   "skillEn": "Vocabulary",
+   "pdfAr": "/print/worksheets/7-8/worksheet-16.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-16.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-17",
+   "titleAr": "أكتب جملة مفيدة",
+   "titleEn": "Write Clear Sentences",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "التعبير",
+   "skillEn": "Writing",
+   "pdfAr": "/print/worksheets/7-8/worksheet-17.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-17.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-18",
+   "titleAr": "المذكر والمؤنث",
+   "titleEn": "Masculine and Feminine",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "اللغة العربية",
+   "skillEn": "Grammar",
+   "pdfAr": "/print/worksheets/7-8/worksheet-18.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-18.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-19",
+   "titleAr": "المفرد والجمع",
+   "titleEn": "Singular and Plural",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "اللغة العربية",
+   "skillEn": "Grammar",
+   "pdfAr": "/print/worksheets/7-8/worksheet-19.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-19.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-20",
+   "titleAr": "النصف والربع",
+   "titleEn": "Halves and Quarters",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "الكسور",
+   "skillEn": "Fractions",
+   "pdfAr": "/print/worksheets/7-8/worksheet-20.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-20.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-21",
+   "titleAr": "أحسب النقود",
+   "titleEn": "Money Maths",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/7-8/worksheet-21.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-21.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-22",
+   "titleAr": "مسائل في الحياة",
+   "titleEn": "Everyday Word Problems",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/7-8/worksheet-22.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-22.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-23",
+   "titleAr": "مصفوفات الضرب",
+   "titleEn": "Multiplication Arrays",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "الضرب",
+   "skillEn": "Multiplication",
+   "pdfAr": "/print/worksheets/7-8/worksheet-23.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-23.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-24",
+   "titleAr": "القسمة بالتوزيع",
+   "titleEn": "Share Equally",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "القسمة",
+   "skillEn": "Division",
+   "pdfAr": "/print/worksheets/7-8/worksheet-24.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-24.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-25",
+   "titleAr": "أحسب المدة",
+   "titleEn": "Elapsed Time",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "الوقت",
+   "skillEn": "Time",
+   "pdfAr": "/print/worksheets/7-8/worksheet-25.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-25.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-26",
+   "titleAr": "وحدات القياس",
+   "titleEn": "Units of Measurement",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "القياس",
+   "skillEn": "Measurement",
+   "pdfAr": "/print/worksheets/7-8/worksheet-26.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-26.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-27",
+   "titleAr": "جدول الأعداد",
+   "titleEn": "Read a Small Table",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "البيانات",
+   "skillEn": "Data",
+   "pdfAr": "/print/worksheets/7-8/worksheet-27.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-27.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-28",
+   "titleAr": "ألاحظ اتجاه الرياح",
+   "titleEn": "Observing the Wind",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/7-8/worksheet-28.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-28.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-29",
+   "titleAr": "الضوء والظل",
+   "titleEn": "Light and Shadows",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/7-8/worksheet-29.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-29.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-30",
+   "titleAr": "أعيد التدوير",
+   "titleEn": "Recycling",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "البيئة",
+   "skillEn": "Environment",
+   "pdfAr": "/print/worksheets/7-8/worksheet-30.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-30.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-31",
+   "titleAr": "بيئات الحيوانات",
+   "titleEn": "Animal Habitats",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/7-8/worksheet-31.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-31.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-7-8-new-32",
+   "titleAr": "أخطط تجربة صغيرة",
+   "titleEn": "Plan a Simple Experiment",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7,
+    8
+   ],
+   "skillAr": "البحث العلمي",
+   "skillEn": "Scientific enquiry",
+   "pdfAr": "/print/worksheets/7-8/worksheet-32.pdf",
+   "pdfEn": "/print/worksheets/7-8/worksheet-32.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-13",
+   "titleAr": "الفكرة الرئيسية",
+   "titleEn": "Find the Main Idea",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "القراءة",
+   "skillEn": "Reading",
+   "pdfAr": "/print/worksheets/9-10/worksheet-13.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-13.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-14",
+   "titleAr": "الدليل والاستنتاج",
+   "titleEn": "Evidence and Inference",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "التفكير الناقد",
+   "skillEn": "Critical thinking",
+   "pdfAr": "/print/worksheets/9-10/worksheet-14.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-14.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-15",
+   "titleAr": "رأيي مع السبب",
+   "titleEn": "Opinion and Reason",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "التعبير",
+   "skillEn": "Writing",
+   "pdfAr": "/print/worksheets/9-10/worksheet-15.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-15.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-16",
+   "titleAr": "بناء فقرة",
+   "titleEn": "Build a Paragraph",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "التعبير",
+   "skillEn": "Writing",
+   "pdfAr": "/print/worksheets/9-10/worksheet-16.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-16.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-17",
+   "titleAr": "الماضي والمضارع",
+   "titleEn": "Past and Present Verbs",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "اللغة العربية",
+   "skillEn": "Grammar",
+   "pdfAr": "/print/worksheets/9-10/worksheet-17.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-17.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-18",
+   "titleAr": "الترقيم والتصحيح",
+   "titleEn": "Punctuation and Editing",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "اللغة العربية",
+   "skillEn": "Editing",
+   "pdfAr": "/print/worksheets/9-10/worksheet-18.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-18.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-19",
+   "titleAr": "المعنى من السياق",
+   "titleEn": "Meaning from Context",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "المفردات",
+   "skillEn": "Vocabulary",
+   "pdfAr": "/print/worksheets/9-10/worksheet-19.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-19.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-20",
+   "titleAr": "أقرأ البيانات",
+   "titleEn": "Interpret Data",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "البيانات",
+   "skillEn": "Data literacy",
+   "pdfAr": "/print/worksheets/9-10/worksheet-20.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-20.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-21",
+   "titleAr": "الضرب في عدد من رقمين",
+   "titleEn": "Two-digit Multiplication",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Maths",
+   "pdfAr": "/print/worksheets/9-10/worksheet-21.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-21.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-22",
+   "titleAr": "الكسور المتكافئة",
+   "titleEn": "Equivalent Fractions",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "الكسور",
+   "skillEn": "Fractions",
+   "pdfAr": "/print/worksheets/9-10/worksheet-22.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-22.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-23",
+   "titleAr": "قيمة المنزلة العشرية",
+   "titleEn": "Decimal Place Values",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "الأعداد العشرية",
+   "skillEn": "Decimals",
+   "pdfAr": "/print/worksheets/9-10/worksheet-23.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-23.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-24",
+   "titleAr": "النسبة المئوية",
+   "titleEn": "Simple Percentages",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "النسب",
+   "skillEn": "Percentages",
+   "pdfAr": "/print/worksheets/9-10/worksheet-24.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-24.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-25",
+   "titleAr": "المحيط والمساحة",
+   "titleEn": "Perimeter and Area",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "الهندسة",
+   "skillEn": "Geometry",
+   "pdfAr": "/print/worksheets/9-10/worksheet-25.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-25.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-26",
+   "titleAr": "الحجم والسعة",
+   "titleEn": "Volume and Capacity",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "القياس",
+   "skillEn": "Measurement",
+   "pdfAr": "/print/worksheets/9-10/worksheet-26.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-26.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-27",
+   "titleAr": "مسائل متعددة الخطوات",
+   "titleEn": "Multi-step Word Problems",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "الرياضيات",
+   "skillEn": "Problem solving",
+   "pdfAr": "/print/worksheets/9-10/worksheet-27.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-27.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-28",
+   "titleAr": "الاحتمال البسيط",
+   "titleEn": "Simple Probability",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "الاحتمالات",
+   "skillEn": "Probability",
+   "pdfAr": "/print/worksheets/9-10/worksheet-28.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-28.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-29",
+   "titleAr": "الدائرة الكهربائية",
+   "titleEn": "Simple Electric Circuits",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/9-10/worksheet-29.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-29.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-30",
+   "titleAr": "نحافظ على الماء",
+   "titleEn": "Water Conservation",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "البيئة",
+   "skillEn": "Environment",
+   "pdfAr": "/print/worksheets/9-10/worksheet-30.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-30.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-31",
+   "titleAr": "النظام الشمسي",
+   "titleEn": "Our Solar System",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "العلوم",
+   "skillEn": "Science",
+   "pdfAr": "/print/worksheets/9-10/worksheet-31.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-31.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
+  },
+  {
+   "id": "age-9-10-new-32",
+   "titleAr": "خطوات البحث العلمي",
+   "titleEn": "The Scientific Method",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9,
+    10
+   ],
+   "skillAr": "البحث العلمي",
+   "skillEn": "Scientific method",
+   "pdfAr": "/print/worksheets/9-10/worksheet-32.pdf",
+   "pdfEn": "/print/worksheets/9-10/worksheet-32.pdf",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "4 أنشطة · A4 · جديد",
+   "noteEn": "4 activities · A4 · New"
   }
  ]
 }

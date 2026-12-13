@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "sukkara-first-jump",
+  "series": "صفحات فضول",
+  "title": "سُكَّرَةُ وَأَوَّلُ قَفْزَةٍ",
+  "titleAr": "سُكَّرَةُ وَأَوَّلُ قَفْزَةٍ",
+  "titleEn": "Sukkara’s First Jump",
+  "ageGroup": "3–4",
+  "ageMin": 3,
+  "ageMax": 4,
+  "description": "أرنوبة صغيرة تتعلم أن أول قفزة تبدأ بمحاولة صغيرة وكلمة مشجعة.",
+  "educationalValue": "المحاولة الهادئة وتشجيع الأصدقاء",
+  "characters": [
+    "سُكَّرَة",
+    "الحلزون الصغير"
+  ],
+  "theme": "الشجاعة والمثابرة",
+  "pageCount": 6,
+  "readingMinutes": 2,
+  "cover": "cover.webp",
+  "language": "ar",
+  "status": "published",
+  "isFree": true,
+  "youtubeUrl": null,
+  "pages": [
+    {
+      "number": 1,
+      "type": "cover",
+      "text": "سُكَّرَةُ وَأَوَّلُ قَفْزَةٍ",
+      "image": "page-01.webp",
+      "audio": null
+    },
+    {
+      "number": 2,
+      "type": "story",
+      "text": "رَأَتْ سُكَّرَةُ حَجَرًا صَغِيرًا فِي الْحَدِيقَةِ، وَأَرَادَتْ أَنْ تَقْفِزَ فَوْقَهُ.",
+      "image": "page-02.webp",
+      "audio": null
+    },
+    {
+      "number": 3,
+      "type": "story",
+      "text": "قَفَزَتْ قَفْزَةً صَغِيرَةً، لَكِنَّهَا لَمْ تَصِلْ. قَالَتْ: سَأُحَاوِلُ مَرَّةً أُخْرَى!",
+      "image": "page-03.webp",
+      "audio": null
+    },
+    {
+      "number": 4,
+      "type": "story",
+      "text": "قَالَ الْحَلَزُونُ الصَّغِيرُ: أَحْسَنْتِ يَا سُكَّرَةُ! خُذِي وَقْتَكِ.",
+      "image": "page-04.jpg",
+      "audio": null
+    },
+    {
+      "number": 5,
+      "type": "story",
+      "text": "تَدَرَّبَتْ سُكَّرَةُ عَلَى قَفْزَاتٍ صَغِيرَةٍ، ثُمَّ قَفَزَتْ فَوْقَ الْحَجَرِ.",
+      "image": "page-05.jpg",
+      "audio": null
+    },
+    {
+      "number": 6,
+      "type": "story",
+      "text": "فَرِحَتْ سُكَّرَةُ وَصَدِيقُهَا. قَالَتْ: أَتَعَلَّمُ قَلِيلًا قَلِيلًا!",
+      "image": "page-06.webp",
+      "audio": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "question": "ماذا أرادت سُكّرة أن تفعل؟",
+      "options": [
+        "تقفز فوق حجر صغير",
+        "تسبح في النهر",
+        "تطير إلى القمر"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "question": "من شجّع سُكّرة؟",
+      "options": [
+        "الفراشة",
+        "الحلزون الصغير",
+        "السمكة"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "question": "كيف نجحت سُكّرة؟",
+      "options": [
+        "تركت المحاولة",
+        "انتظرت دون أن تتحرك",
+        "تدرّبت على قفزات صغيرة"
+      ],
+      "correctIndex": 2
+    }
+  ]
+}
