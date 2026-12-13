@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 'use strict';
 const assert = require('node:assert/strict');
-const {pathToFileURL} = require('node:url');
+const fs = require('node:fs');
 const {resolve} = require('node:path');
 
 (async()=>{
-  const {buildLearningPlan} = await import(pathToFileURL(resolve(__dirname,'../assets/learning-journey-core.mjs')).href);
+  const source = fs.readFileSync(resolve(__dirname,'../assets/learning-journey-core.js'),'utf8');
+  const {buildLearningPlan} = await import('data:text/javascript,'+encodeURIComponent(source));
   const path = (age,first,last)=>({age,first,last,ar:'مهارة',en:'Skill'});
   const items=[
     {id:'letters',ar:'الحروف',en:'Letters',category:'letters',paths:[path('3-5',1,3),path('6-7',4,5)],scores:[2,0,0,3,0],lastPlayed:9},
