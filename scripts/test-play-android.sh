@@ -24,6 +24,11 @@ adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable
 test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+if [[ ${1:-} == --journey-debug ]]; then
+  adb logcat -T 1 chromium:V AndroidRuntime:E ActivityManager:W WebViewFactory:I '*:S' > build/play-device/webview.txt &
+  logger_pid=$!
+  trap 'kill "$logger_pid" 2>/dev/null || true' EXIT
+fi
 adb shell am start -W -n "$activity"
 
 find_label() {
