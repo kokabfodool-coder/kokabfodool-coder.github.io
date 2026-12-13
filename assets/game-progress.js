@@ -1,3 +1,4 @@
+import {gameScreen} from './game-screen.js';
 import {setupPlay} from './play-feedback.js';
 import {activeProfile,prefix} from './profile-state.js?v=2';
 import {setupWorld,updateMap,decorateLevel,renderTrailStage,celebrate,enhanceRewards} from './reward-worlds.js?v=3';
@@ -250,9 +251,11 @@ export function bindJourney({id, levels}, board, renderRound) {
     for (const button of ageButtons) button.setAttribute('aria-pressed', String(button.dataset.agePath === path.age));
   }
 
+  const setScreen=gameScreen(board,result,map);
   function show(panel, focus = true) {
     for (const section of [map, board, result]) section.hidden = section !== panel;
-    if (focus) panel.querySelector('h2').focus();
+    setScreen(panel);
+    if (focus) panel.querySelector('h2').focus({preventScroll:true});
   }
 
   function showMap(focus = true) {
@@ -308,7 +311,8 @@ export function bindJourney({id, levels}, board, renderRound) {
     solved = false;
     show(board, false);
     renderRound(levels[level].rounds[roundOrder?.[round] ?? round]);
-    board.querySelector('h2').focus();
+    setScreen(board);
+    board.querySelector('h2').focus({preventScroll:true});
   }
 
   function start(index, replay = false) {

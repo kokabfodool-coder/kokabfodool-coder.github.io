@@ -446,7 +446,7 @@ i.play-flight{background:linear-gradient(140deg,#fff8ab,#ffbb19 64%,#ed7507);cli
   background:radial-gradient(ellipse at 36% 10%,#68f5ea,#12bebc 50%,#047b88);
   border-color:#ffdf94;box-shadow:inset 0 3px #ffffff75,0 3px #995527
 }
-.play-pilot .memory-emblem{width:60%;max-width:55px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.play-pilot .memory-emblem{background:url('/assets/lumaa.webp') center/cover;width:60%;max-width:55px;aspect-ratio:1;border-radius:50%;object-fit:cover}
 .play-pilot .discovery-memory .extra-memory-card.revealed:not([data-matched]){background:linear-gradient(#fffefa,#fff3d7);border-color:#f3cc83;box-shadow:0 3px #a96c35}
 .play-pilot .drive-gate[data-selected]{outline:3px solid #ffe588;outline-offset:1px}
 .play-pilot .drive-gate[data-result=correct]{outline:4px solid #04a776;background:#ddfff0}

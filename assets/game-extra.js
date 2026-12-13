@@ -302,7 +302,7 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
             grid.dataset.memoryPhase = 'complete';
             done();
             next.focus({preventScroll: true});
-            next.scrollIntoView({block: 'center'});
+  
           }
           return;
         }
@@ -324,8 +324,7 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
       card.dataset.index = String(index + 1);
       card.disabled = type !== 'sound';
       const back = el('span', '', 'memory-back');
-      const emblem=el('img','','memory-emblem');
-      emblem.src='/assets/lumaa.webp';emblem.alt='';
+      const emblem=el('span','','memory-emblem');
       back.append(emblem);
       let face;
       if (type === 'word') {

@@ -134,7 +134,7 @@ puzzle.addEventListener('click', (event) => {
     selected = button;
     selected.setAttribute('aria-pressed', 'true');
     showFeedback(mode === "position" ? (lang === "ar" ? "اختر الكلمة التي يظهر فيها الحرف في الموضع المطلوب." : "Choose the word with that letter in the requested position.") : mode === "word-picture" ? (lang === "ar" ? "اختر الصورة المطابقة للكلمة." : "Choose the picture for the word.") : messages.choosePicture);
-    if (keyboard) pictures.querySelector('button:not(:disabled)').focus();
+    if (keyboard) pictures.querySelector('button:not(:disabled)').focus({preventScroll:true});
     return;
   }
   if (mode === "audio" && button.dataset.heard !== "yes") {
@@ -173,11 +173,11 @@ puzzle.addEventListener('click', (event) => {
     next.hidden = false;
     reviewCards.replaceChildren(...round.map(reviewCard));
     review.hidden = false;
-    if (keyboard) next.focus();
+    if (keyboard) next.focus({preventScroll:true});
   } else {
     journey.correct();
     showFeedback(item.correct, 'correct');
-    if (keyboard) letters.querySelector('button:not(:disabled)').focus();
+    if (keyboard) letters.querySelector('button:not(:disabled)').focus({preventScroll:true});
   }
 });
 

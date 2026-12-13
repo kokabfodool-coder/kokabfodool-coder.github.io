@@ -67,7 +67,7 @@ function makeOption(choice, correct, explanation) {
       option.tabIndex = -1;
     }
     next.hidden = false;
-    if (event.detail === 0) next.focus();
+    if (event.detail === 0) next.focus({preventScroll:true});
   });
   return button;
 }
