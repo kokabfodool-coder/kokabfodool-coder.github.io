@@ -1,6 +1,8 @@
 import {worldCover} from './world-art.js?v=1';
 import {profiles,activeProfile,switchProfile,addProfile,avatars,scoresFor,read} from './profile-state.js?v=2';
-import {ageGroups,ageLabel,agePreferenceKey,gameCounts,pathsForGame} from './game-age-paths.js?v=6';
+import {ageGroups,ageLabel,agePreferenceKey,gameCounts,pathsForGame,recommendedAge} from './game-age-paths.js?v=6';
+import {buildLearningPlan} from './learning-journey-core.mjs';
+import {speak} from './game-voice.js?v=2';
 
 const games=[["vowel-drive","سيارة الحركات","Arabic Vowel Drive","letters","🚗","mint","car"],["letter-match","صِل الحرف بالصورة","Match Letters to Pictures","letters","بَ","lilac","book"],["letter-hunt","اكتشف الحرف","Arabic Letter Hunt","letters","بَ","lilac","pencil"],["counting","عدّ واختر","Count & Pick","math","123","sun","apple"],["english-abc","العب مع ABC","Play with ABC","letters","ABC","sky","book"],["memory","ذاكرة فضول","Fudool Memory","puzzles","⭐","sun","star"],["trace","اكتب مع لُمعة","Write with Lumaa","letters","✏","lilac","pencil"],["robo-lab","مختبر روبو","Robo Lab","puzzles","🤖","sky","robot"],["puzzle","بازل كوكب فضول","Fudool Puzzle","puzzles","🧩","mint","puzzle"],["sound-quiz","خمّن الصوت","Guess the Sound","puzzles","🎧","sky","headphones"],["fudool-shop","متجر فضول","Fudool Shop","math","🛒","mint","coin"],["word-factory","مصنع الكلمات","Word Factory","letters","ب","lilac","book"],["lumaa-clock","ساعة لُمعة","Lumaa’s Clock","math","🕒","sky","clock"],["code-robo","برمج روبو","Code Robo","puzzles","🤖","sky","robot"],["world-mishaal","حول العالم مع مشعال","Around the World","science","🌍","mint","globe"],["planet-engineer","مهندس الكوكب","Planet Engineer","math","🔶","sun","shapes-diamond"],["healthy-hero","بطل العادات الصحية","Healthy Habits Hero","science","🍎","mint","apple"],["space-journey","رحلة إلى الفضاء","Journey to Space","science","🚀","lilac","rocket"],["spot-differences","اكتشف الاختلافات","Spot the Differences","puzzles","🔍","sun","puzzle"],["grand-challenge","تحدي فضول الكبير","Fudool Grand Challenge","puzzles","🏆","sun","crown"]].map(([id,...info])=>[id,gameCounts.get(id),...info]);
 const ar=document.documentElement.lang==='ar',tr=(a,e)=>ar?a:e,pre=ar?'':'/en',profile=activeProfile(),root=document.querySelector('[data-app-dashboard]'),family=document.querySelector('[data-family-dashboard]');
@@ -102,6 +104,85 @@ function mountGameFilters(grid, categories) {
   render();
 }
 
+// All suggestions and skills are derived from existing profile-local game scores.
+const learning = buildLearningPlan(recommendedAge(profile), entries.map(e => ({
+  id:e.g[0], ar:e.g[2], en:e.g[3], category:e.g[4],
+  paths:pathsForGame(e.g[0]), scores:e.scores, lastPlayed:e.lastPlayed
+})));
+function gameLink(mission){
+  return pre + '/games/' + mission.id + '/?path=' + encodeURIComponent(mission.path.age) +
+    '&level=' + mission.nextLevel;
+}
+function renderJourney(container){
+  if(!container)return;
+  const young=learning.age==='3-5' && learning.explicitAge;
+  if(young)root.classList.add('fudool-young-mode');
+  container.dataset.age=learning.age;
+  const age=container.querySelector('[data-journey-age]');
+  age.textContent=learning.explicitAge
+    ? ageLabel(learning.age,ar)
+    : tr('مسار بداية مقترح · اختر العمر في ملف المستكشف','Suggested starter path · choose an age in Explorer profiles');
+  container.querySelector('[data-journey-intro]').textContent=
+    tr('ثلاث مغامرات قصيرة تناسب مسارك وتقدمك المحفوظ.',
+      'Three short adventures based on your selected age and saved progress.');
+  const area=container.querySelector('[data-journey-missions]');
+  for(const mission of learning.missions){
+    const card=link('',gameLink(mission),'fudool-mission');
+    card.dataset.tone=mission.tone;
+    const picture=el('div','','fudool-mission-cover');
+    picture.append(worldCover(mission.id));
+    const copy=el('div','','fudool-mission-copy');
+    copy.append(
+      el('small',tr(mission.areaAr,mission.areaEn),'fudool-mission-subject'),
+      el('strong',tr(mission.ar,mission.en),'fudool-mission-title'),
+      el('span',mission.complete
+        ? tr('راجع ما تعلّمته','Review what you learned')
+        : tr('المستوى '+mission.nextLevel,'Level '+mission.nextLevel),'fudool-mission-level')
+    );
+    const icon=el('span',tr('العب ←','Play →'),'fudool-mission-action');
+    card.append(picture,copy,icon);
+    area.append(card);
+  }
+  if(!learning.missions.length)container.querySelector('[data-journey-message]').textContent=
+    tr('اختر فئة عمرية من ملف المستكشف لعرض مهامك.','Choose an age group from Explorer profiles to see your missions.');
+  const voice=container.querySelector('[data-journey-voice]');
+  voice.addEventListener('click',()=>{
+    const text=tr('هيا نكتشف ونتعلّم! ',
+      'Ready to discover and learn! ') + learning.missions.map(m=>
+      tr(m.areaAr+'، '+m.ar+'. ',m.areaEn+', '+m.en+'. ')).join('');
+    const message=container.querySelector('[data-journey-message]');
+    const ok=speak(text,ar?'ar':'en',()=>{message.textContent=tr(
+      'الصوت غير متاح على هذا الجهاز. يمكنك قراءة المهام.',
+      'Voice is unavailable on this device. You can read the missions.');},{rate:.83,localOnly:true});
+    if(!ok)message.textContent=tr('الصوت غير متاح حاليًا.','Voice is unavailable right now.');
+  });
+}
+function renderLearningReport(container){
+  if(!container)return;
+  container.querySelector('[data-report-age]').textContent=learning.explicitAge
+    ? tr('التقرير لمسار العمر المحدد: ','Report for selected age: ')+ageLabel(learning.age,ar)
+    : tr('لم يُحدَّد عمر بعد؛ تعرض المؤشرات جميع مستويات الألعاب.',
+      'No age selected; the report includes all game levels.');
+  const grid=container.querySelector('[data-skill-rows]');
+  for(const skill of learning.report){
+    const item=el('article','','fudool-skill-card');
+    item.dataset.tone=skill.tone;
+    const title=el('h3',tr(skill.ar,skill.en));
+    const numbers=el('p',tr(skill.done+' من '+skill.total+' مستويات مكتملة',
+      skill.done+' of '+skill.total+' levels completed'));
+    const bar=el('progress');bar.max=Math.max(1,skill.total);bar.value=skill.done;
+    bar.setAttribute('aria-label',tr('مستويات مكتملة','Completed levels'));
+    const stars=el('small',tr(skill.threeStars+' مستويات بـ٣ نجوم • '+skill.stars+' نجمة مجمّعة',
+      skill.threeStars+' three-star levels • '+skill.stars+' stars earned'));
+    item.append(title,numbers,bar,stars);
+    if(skill.suggested){
+      const next=el('p',tr('نشاط مقترح: '+skill.suggested.ar,
+        'Suggested practice: '+skill.suggested.en),'fudool-skill-next');
+      item.append(next);
+    }
+    grid.append(item);
+  }
+}
 if (root) {
   const greeting = root.querySelector('[data-app-greeting]');
   greeting.textContent = tr('أهلًا، ' + name(profile) + '!', 'Hello, ' + name(profile) + '!');
@@ -118,6 +199,7 @@ if (root) {
   resume.querySelector('[data-resume-art]').append(worldCover(recent.g[0]));
   mountGameFilters(root.querySelector('[data-app-games]'), root.querySelector('[data-app-tabs]'));
   profileList(root.querySelector('[data-profile-list]'));
+  renderJourney(root.querySelector('[data-smart-journey]'));
 }
-if(family){family.querySelector('[data-family-name]').textContent=name(profile);profileList(family.querySelector('[data-profile-list]'));stats(family.querySelector('[data-app-stats]'));const rows=family.querySelector('[data-report-rows]');for(const e of entries){const row=el('div','','app-report-row'),bar=el('progress');bar.max=e.g[1];bar.value=e.scores.filter(Boolean).length;bar.setAttribute('aria-label',tr('المستويات المكتملة','Completed levels'));row.append(el('strong',tr(e.g[2],e.g[3])),el('span',bar.value+' / '+bar.max+' · '+sum(e.scores)+' ★'),bar);rows.append(row)}
+if(family){renderLearningReport(family.querySelector('[data-learning-report]'));family.querySelector('[data-family-name]').textContent=name(profile);profileList(family.querySelector('[data-profile-list]'));stats(family.querySelector('[data-app-stats]'));const rows=family.querySelector('[data-report-rows]');for(const e of entries){const row=el('div','','app-report-row'),bar=el('progress');bar.max=e.g[1];bar.value=e.scores.filter(Boolean).length;bar.setAttribute('aria-label',tr('المستويات المكتملة','Completed levels'));row.append(el('strong',tr(e.g[2],e.g[3])),el('span',bar.value+' / '+bar.max+' · '+sum(e.scores)+' ★'),bar);rows.append(row)}
 const form=family.querySelector('form'),status=family.querySelector('[data-profile-message]');if(profiles().length>=6)form.hidden=true;form.addEventListener('submit',e=>{e.preventDefault();try{const fd=new FormData(form);addProfile(String(fd.get('nickname')),String(fd.get('avatar')),String(fd.get('age')));location.reload()}catch{status.textContent=tr('تعذر إنشاء الملف. استخدم اسمًا مستعارًا قصيرًا أو تحقق من مساحة التخزين.','Could not create profile. Use a short nickname or check storage.')}});}
