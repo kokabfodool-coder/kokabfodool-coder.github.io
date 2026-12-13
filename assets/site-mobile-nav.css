@@ -211,3 +211,33 @@ html.playing-round #main .drive-board .drive-scene{height:clamp(180px,34dvh,310p
 html.playing-round #main .drive-board .drive-controls{margin:0}
 html.playing-round #main .game-result>img{max-height:18dvh;width:auto}
 html.playing-round #main .game-board .game-options{margin-block:0}
+/* On the level picker the icon travels with the audio row, never over a level. */
+html.game-open:not(.playing-round) #main .game-sound-bar{
+  display:flex;align-items:center;justify-content:center;gap:10px
+}
+html.game-open:not(.playing-round) #main .game-sound-bar a.download-app-bubble{
+  position:static!important;flex:none;margin:0
+}
+@media(max-height:720px){
+ html.playing-round #main .game-board .planet-spot-wrap{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:500px;gap:4px}
+ html.playing-round #main .game-board .code-grid.robo-maze{width:min(100%,32dvh)}
+ html.playing-round #main .game-board .market-shelf{gap:4px;padding:5px}
+ html.playing-round #main .game-board .market-product{padding:3px}
+ html.playing-round #main .game-board .market-line{padding:1px}
+ html.playing-round #main .game-board .game-cue:not(:empty){padding:4px}
+ html.playing-round #main .game-board .game-actions .button{padding-inline:8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ html.playing-round #main .game-board[data-game]:not([hidden]){
+   display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto)!important;
+   align-items:center;align-content:start;justify-items:center
+ }
+ html.playing-round #main .game-board[data-game]>.game-cue{grid-column:1;grid-row:1/6;width:100%;max-width:100%}
+ html.playing-round #main .game-board[data-game]>:is(h2,p,.game-options,.game-actions){grid-column:2}
+ html.playing-round #main .game-board[data-game] .game-options{gap:5px}
+ html.playing-round #main .game-board[data-game] .game-option{min-height:40px;padding-block:4px}
+ html.playing-round #main .game-board[data-game] .code-grid.robo-maze{width:150px}
+ html.playing-round #main .game-board[data-drive]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+ html.playing-round #main .game-board[data-drive]>.drive-scene{grid-column:1;grid-row:1/8;width:100%;height:260px!important}
+ html.playing-round #main .game-board[data-drive]>:not(.drive-scene,.world-play-scenery){grid-column:2}
+}

@@ -48,6 +48,7 @@ function makeCard(item, side) {
 
 function drawConnections() {
   const field = puzzle.getBoundingClientRect();
+  const scale = field.width / puzzle.offsetWidth || 1;
   lines.replaceChildren(...connections.map(({letter, picture}, index) => {
     const start = letter.getBoundingClientRect();
     const end = picture.getBoundingClientRect();
@@ -60,9 +61,9 @@ function drawConnections() {
     const line = document.createElement('span');
     line.className = 'match-line';
     line.dataset.connection = index;
-    line.style.left = startX - field.left + 'px';
-    line.style.top = startY - field.top - 2 + 'px';
-    line.style.width = Math.hypot(dx, dy) + 'px';
+    line.style.left = (startX - field.left) / scale + 'px';
+    line.style.top = (startY - field.top) / scale - 2 + 'px';
+    line.style.width = Math.hypot(dx, dy) / scale + 'px';
     line.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
     return line;
   }));

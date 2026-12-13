@@ -30,10 +30,26 @@ const games=fs.readdirSync('games',{withFileTypes:true}).filter(x=>x.isDirectory
     });
     if(width===320)await page.screenshot({path:'build/journey/phone-'+game+'.png'});
     const first=await measure();
+    if(width===740 && ['counting','vowel-drive','memory','fudool-shop'].includes(game)){
+      await page.screenshot({path:'build/journey/wide-'+game+'.png'});
+    }
+    if(game==='counting'){
+      const choices=await page.locator('#game-data').evaluate(el=>JSON.parse(el.textContent).levels[0].rounds[0]);
+      const answer=String(choices[2][choices[3]]);
+      await page.locator('.count-token').first().tap();
+      await page.locator('[data-options] .game-option').filter({hasText:new RegExp('^'+answer+'$')}).tap();
+      const next=page.locator('[data-next]');
+      await next.waitFor({timeout:4000});
+      const before=await measure();
+      if(before.scrollY||before.clipped||before.overlap)failures.push([width,game,'answer',before]);
+      await next.tap();
+    }
+    if(game==='memory')await page.locator('.memory-start').tap();
+    if(game==='vowel-drive')await page.locator('.drive-gate').first().tap();
     await page.mouse.wheel(0,450);
     const after=await measure();
     console.log(width,game,JSON.stringify(after));
-    if(first.scrollY||after.scrollY||after.clipped||after.overlap||after.bottom>height)failures.push([width,game,after]);
+    if(first.clipped||first.overlap||first.scrollY||after.scrollY||after.clipped||after.overlap||after.bottom>height)failures.push([width,game,after]);
    }
    await page.close();
   }

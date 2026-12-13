@@ -302,7 +302,7 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
             grid.dataset.memoryPhase = 'complete';
             done();
             next.focus({preventScroll: true});
-  
+
           }
           return;
         }

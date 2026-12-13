@@ -181,3 +181,8 @@ if (!document.body.classList.contains('v5-body')) {
     document.body.append(download);
   }
 }
+
+// Place the compact install shortcut in the game toolbar, including on level maps.
+const gameBar=document.querySelector('.game-shell .game-sound-bar');
+const storeShortcut=document.querySelector('a.download-app-bubble');
+if(gameBar && storeShortcut)gameBar.append(storeShortcut);
