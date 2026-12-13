@@ -464,7 +464,7 @@ async function validateWriting(browser, language) {
       {percent: 75.1, pass: true}, {percent: 75.1, pass: true},
     ]);
 
-    // Stop tracing the first alif early to exercise a passing result close to the cutoff.
+    // Compare incomplete and complete strokes. The boundary is checked separately above.
     const alif = [[294, 42], [308, 79], [307, 102], [304, 123], [306, 145], [305, 165], [309, 187], [310, 261]];
     await draw([alif.slice(0, -2)]);
     assert(await score() < 75);
@@ -472,7 +472,7 @@ async function validateWriting(browser, language) {
     await page.locator('.trace-actions .button-white').last().click();
     await draw([alif]);
     const traced = await score();
-    assert(traced > 75 && traced < 80, 'A sufficiently accurate alif must pass: ' + traced);
+    assert(traced > 75 && traced <= 100, 'A sufficiently accurate alif must pass: ' + traced);
     assert(await next.isVisible());
     await next.click();
     assert.match(await page.locator('.game-progress').textContent(), /(?:الجولة|Round) 2 /);

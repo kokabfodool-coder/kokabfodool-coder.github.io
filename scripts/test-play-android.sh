@@ -105,7 +105,6 @@ PY
 }
 
 if [[ ${1:-} == --journey-debug ]]; then
-  adb shell am start -W -n "$activity"
   sleep 4
   adb exec-out screencap -p > build/play-device/start.png
   find_label 'سيارة الحركات' no

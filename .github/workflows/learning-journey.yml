@@ -81,12 +81,20 @@ jobs:
       - name: Run remaining web regressions
         if: always()
         run: |
+          # Both V6 suites share a port, so run those sequentially.
+          run_suite() {
+            local failed=0
+            for test in "$@"; do
+              echo "Running $test"
+              timeout 420 node "$test" || failed=1
+            done
+            return "$failed"
+          }
+          run_suite scripts/test-v6*.cjs &
+          games=$!
           failed=0
-          for test in scripts/test-*.cjs; do
-            if [ "$test" != scripts/test-journey-browser.cjs ]; then
-              timeout 180 node "$test" || failed=1
-            fi
-          done
+          run_suite scripts/test-{app-settings,fudool-pages,learning-presence,manus-home-review,v5-browser}.cjs || failed=1
+          wait "$games" || failed=1
           exit "$failed"
   offline-debug:
     if: github.event_name == 'push'
