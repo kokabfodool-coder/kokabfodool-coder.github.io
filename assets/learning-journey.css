@@ -94,3 +94,31 @@
   .fudool-mission:hover,.fudool-mission:active{transform:none}
 }
 @media print{.fudool-journey-voice{display:none}}
+
+/* Keep the original scene visible beneath the character and the play control. */
+.fudool-mission-copy,.fudool-skill-card{min-width:0;overflow-wrap:anywhere}
+.fudool-mission-cover{padding:6px;min-height:0}
+.fudool-mission-cover>.fudool-world-cover{min-height:0;border-radius:16px}
+.fudool-mission-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-shadow:inset 0 2px 0 #ffffff55,inset 0 -4px 0 #26104629}
+.fudool-mission[data-tone="sun"] .fudool-mission-action{background:#994a05}
+.fudool-journey-note:empty{display:none}
+.fudool-skill-card h3{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.journey-percent{font-size:.86rem;background:#f3edff;padding:4px 8px;border-radius:20px}
+.fudool-skill-next{display:flex;align-items:center;min-height:48px;color:#533491;text-underline-offset:4px}
+.fudool-young-mode .app-tab{min-height:48px}
+.fudool-young-mode .fudool-mission-subject{display:none}
+.fudool-young-mode .fudool-mission-action{min-height:52px}
+@media(max-width:760px){
+  .fudool-journey{padding:12px}
+  .fudool-journey-head>div{flex:1 1 0}
+  .fudool-journey-head>img{width:64px;height:64px}
+  .fudool-journey h2{font-size:1.12rem}
+  .fudool-mission,.fudool-young-mode .fudool-mission{
+    display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto;min-height:120px
+  }
+  .fudool-mission-cover{grid-row:1/3;display:flex;align-items:stretch;height:auto;padding:4px}
+  .fudool-mission-cover>.fudool-world-cover{aspect-ratio:auto;max-height:none}
+  .fudool-mission-copy{padding:8px 8px 4px;gap:2px}
+  .fudool-mission-title,.fudool-young-mode .fudool-mission-title{font-size:1rem}
+  .fudool-mission-action,.fudool-young-mode .fudool-mission-action{margin:2px 8px 8px;padding:6px;font-size:.95rem}
+}

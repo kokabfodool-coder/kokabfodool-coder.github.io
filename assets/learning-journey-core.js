@@ -8,8 +8,9 @@ const allowedAges = ['3-5','6-7','8-10'];
 const validScore = n => Number.isInteger(n) && n >= 1 && n <= 3 ? n : 0;
 const orderByPriority = (a,b) =>
   (a.complete === b.complete ? 0 : a.complete ? 1 : -1) ||
+  Number(b.resuming) - Number(a.resuming) ||
   ((a.started && !a.complete ? 0 : 1) - (b.started && !b.complete ? 0 : 1)) ||
-  (b.lastPlayed - a.lastPlayed) || (a.ratio - b.ratio) || a.order - b.order;
+  (a.resuming ? b.lastPlayed - a.lastPlayed : a.lastPlayed - b.lastPlayed) || (a.ratio - b.ratio) || a.order - b.order;
 
 /** Items: {id,ar,en,category,paths:[{age,first,last,ar,en}],scores,lastPlayed}. */
 export function buildLearningPlan(agePreference, items) {
@@ -20,20 +21,21 @@ export function buildLearningPlan(agePreference, items) {
     const selected = paths.find(path => path.age === age);
     if (!selected) return [];
     const scores = Array.isArray(item.scores) ? item.scores : [];
-    let done = 0, threeStars = 0, stars = 0, firstOpen = selected.first;
+    let done = 0, threeStars = 0, stars = 0, firstOpen, reviewLevel;
     for (let n = selected.first; n <= selected.last; n++) {
       const v = validScore(scores[n - 1]);
       if (v) { done++; stars += v; if (v === 3) threeStars++; }
-      else if (firstOpen === selected.first && validScore(scores[selected.first - 1])) firstOpen = n;
+      else firstOpen ??= n;
+      if (v && v < 3 && (!reviewLevel || v < scores[reviewLevel - 1])) reviewLevel = n;
     }
-    // Always choose the first missing level; never skip locked levels.
-    firstOpen = selected.first;
-    while (firstOpen <= selected.last && validScore(scores[firstOpen - 1])) firstOpen++;
+    const checkpoint = item.checkpoints?.[firstOpen - 1];
+    const resuming = Number.isInteger(checkpoint?.round) && checkpoint.round >= 0 &&
+      Number.isInteger(checkpoint.mistakes) && checkpoint.mistakes >= 0;
     const total = selected.last - selected.first + 1;
     const complete = done === total;
     return [{...item, order, path:selected, done, total, stars, threeStars,
-      started:done > 0, complete, ratio:done / total,
-      nextLevel:complete ? selected.first : firstOpen,
+      resuming, reviewLevel, started:done > 0, complete, ratio:done / total,
+      nextLevel:complete ? (reviewLevel ?? selected.first) : firstOpen,
       lastPlayed:Number.isFinite(item.lastPlayed) ? item.lastPlayed : 0}];
   });
   const missions = [];
@@ -63,9 +65,12 @@ export function buildLearningPlan(agePreference, items) {
         }
       }
     }
-    const best = areas.find(x=>x.id===area.id)?.suggested || null;
+    const candidates = entries.filter(item => area.categories.includes(item.category)).sort(orderByPriority);
+    const best = candidates.find(item => item.reviewLevel) ?? candidates[0];
+    const suggested = best && {id:best.id, ar:best.ar, en:best.en, path:best.path,
+      nextLevel:best.reviewLevel ?? best.nextLevel, review:Boolean(best.reviewLevel), complete:best.complete};
     return {id:area.id, ar:area.ar, en:area.en, tone:area.tone,
-      total, done, stars, threeStars, suggested:best};
+      total, done, stars, threeStars, suggested};
   });
   return {age, explicitAge, missions, areas, report};
 }

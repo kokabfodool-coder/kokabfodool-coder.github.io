@@ -12,7 +12,11 @@ mkdir -p build/play-device
 adb shell wm size 390x844
 adb shell wm density 160
 adb shell input keyevent 82
-adb install downloads/apps/Kokab-Fodool-V6.7.1.apk
+if [[ ${1:-} == --journey-debug ]]; then
+  apk=$(find build/play-gradle/outputs/apk/debug -name '*.apk' -print -quit)
+else
+  adb install downloads/apps/Kokab-Fodool-V6.7.1.apk
+fi
 adb install -r "$apk"
 adb shell dumpsys package "$package" | grep -F "versionCode=$code"
 adb shell dumpsys package "$package" | grep -F "versionName=$version"
@@ -99,6 +103,16 @@ with open('build/play-device/android-failure-logcat.txt', 'wb') as output:
 raise SystemExit('Offline Android view did not display: ' + label)
 PY
 }
+
+if [[ ${1:-} == --journey-debug ]]; then
+  adb shell am start -W -n "$activity"
+  find_label 'سيارة الحركات' no
+  adb exec-out screencap -p > build/play-device/journey.png
+  find_label 'سيارة الحركات' yes
+  find_label 'الجولة 1' no
+  adb exec-out screencap -p > build/play-device/round.png
+  exit 0
+fi
 
 adb shell wm size 820x1280
 adb shell wm density 160

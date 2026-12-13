@@ -408,3 +408,21 @@ img.fudool-art {
   .reward-animate .world-reward-trophy { animation: none; }
   .world-trail .game-level:not(:disabled):hover .reward-level-orb { scale: 1; }
 }
+
+/* Pilot scenes: frame the original 3D illustrations in the journey, library and game header. */
+[data-game-id="vowel-drive"],[data-premium-game="vowel-drive"]{--scene-rim:#ac91f6;--focus-x:61%}
+[data-game-id="counting"],[data-premium-game="counting"]{--scene-rim:#57ceb1;--focus-x:64%}
+[data-game-id="memory"],[data-premium-game="memory"]{--scene-rim:#ffca60;--focus-x:58%}
+:is(.fudool-mission,.app-game-card,.game-shell):is([data-game-id="vowel-drive"],[data-game-id="counting"],[data-game-id="memory"],[data-premium-game="vowel-drive"],[data-premium-game="counting"],[data-premium-game="memory"]) .fudool-world-cover{
+  background:linear-gradient(155deg,#fff,var(--scene-rim));
+  padding:3px;
+  box-shadow:0 3px 0 var(--scene-rim),inset 0 1px 2px #fff;
+  box-sizing:border-box;
+}
+:is(.fudool-mission,.app-game-card,.premium-game-heading) .world-cover-scene{
+  object-position:var(--focus-x,50%) center;border-radius:inherit
+}
+:is(.fudool-mission,.app-game-card,.premium-game-heading) .world-cover-guide{
+  border-color:var(--scene-rim,#fff);outline:2px solid #fff
+}
+.fudool-mission .world-cover-guide{width:clamp(34px,27%,76px);inset-inline-start:6%;inset-block-end:7%}
