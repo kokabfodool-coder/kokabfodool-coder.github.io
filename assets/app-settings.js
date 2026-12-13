@@ -1,3 +1,4 @@
+import {settings,enabled,touch} from './play-feedback.js';
 import {activeProfile, renameProfile} from './profile-state.js?v=2';
 import {audioPreferences, listenToAudioPreferences, setAudioPreference} from './audio-settings.js?v=1';
 import {bindGameAudio} from './game-audio.js?v=7';
@@ -134,3 +135,37 @@ if (device?.emailBackupAvailable?.()) {
     .then(module => module.mountParentBackup(parentPanel, () => label.textContent))
     .catch(() => {});
 }
+
+// The same device may be shared by several explorers.
+const playOptions = document.createElement('fieldset');
+playOptions.className='settings-actions';
+const legend=document.createElement('legend');
+legend.textContent=tr('اللمس والحركة في الألعاب','Game motion and touch');
+playOptions.append(legend);
+for(const [key,caption] of [
+  [settings.motion,tr('تقليل الحركة','Reduce motion')],
+  [settings.touch,tr('اهتزاز خفيف عند اللمس','Light touch vibration')]
+]){
+  if(key===settings.touch && !navigator.vibrate && !window.FudoolDevice?.tick)continue;
+  const label=document.createElement('label');
+  label.className='button button-white';
+  const box=document.createElement('input');
+  box.type='checkbox';
+  box.name=key;
+  box.checked=enabled(key);
+  box.addEventListener('change',()=>{
+    try{
+      localStorage.setItem(key,box.checked?'1':'0');
+      if(key===settings.touch && box.checked)touch();
+    }catch{
+      box.checked=enabled(key);
+      warning.textContent=tr('تعذّر حفظ التفضيلات.','Could not save preferences.');
+    }
+  });
+  label.append(box,document.createTextNode(caption));
+  playOptions.append(label);
+}
+const warning=document.createElement('span');
+warning.setAttribute('role','status');
+playOptions.append(warning);
+root.querySelector('[data-preview-voice]').parentElement.after(playOptions);

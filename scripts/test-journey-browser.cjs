@@ -85,6 +85,38 @@ const server=require('node:child_process').spawn('python3',['-m','http.server','
       await page.locator('.app-profile-choice').first().click();
       await page.waitForFunction(()=>document.querySelector('.fudool-skill-card[data-tone="mint"] progress')?.value===2);
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('fudool-profile-v1:p-test:game:counting')).scores[0]),2);
+      if(width===390 || width===320){
+        await page.addInitScript(()=>{
+          window.pulses=0;
+          window.FudoolDevice={tick(){window.pulses++},say(text,lang){window.lastNumber=[text,lang]},stopVoice(){}};
+        });
+        await page.goto(base+'/app/settings/');
+        const motion=page.locator('[name="fudool-reduce-motion-v1"]');
+        const touch=page.locator('[name="fudool-haptics-v1"]');
+        assert.equal(await touch.isChecked(),false);
+        if(width===320){await motion.check();await touch.check()}
+        for(const [id,selector] of [['counting','.count-token'],['memory','.memory-start'],['vowel-drive','.drive-car']]){
+          await page.goto(base+'/games/'+id+'/?path=3-5&level=1');
+          const control=page.locator(selector).first();
+          await control.waitFor();
+          assert.equal(await page.evaluate(()=>document.documentElement.hasAttribute('data-quiet-play')),width===320);
+          if(id==='counting'){
+            await control.click();
+            assert.equal(await page.textContent('.count-lab-value'),'1');
+            assert.deepEqual(await page.evaluate(()=>window.lastNumber),['1',lang]);
+            assert.equal(await page.evaluate(()=>window.pulses),width===320?1:0);
+            if(width===320)assert.equal(await page.locator('.play-flight').count(),0);
+            await page.click('.count-reset');
+            assert.equal(await page.textContent('.count-lab-value'),'0');
+          }
+          if(id==='memory'){
+            await control.click();
+            await page.locator('.extra-memory-card').first().click();
+            assert.equal(await page.locator('.extra-memory-card.revealed').count(),1);
+          }
+          await page.locator('.play-pilot').screenshot({animations:'disabled',path:'build/journey/'+id+'-'+lang+width+'.png'});
+        }
+      }
       assert.deepEqual(errors,[]);
       console.log('PASS',lang,width);
       await page.close();

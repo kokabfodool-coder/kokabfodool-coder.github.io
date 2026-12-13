@@ -1,6 +1,6 @@
 {
-  "version": "smart-journey-art-v2-20261213",
-  "bytes": 39156616,
+  "version": "smart-journey-play-v12-20261213",
+  "bytes": 39176564,
   "files": [
     "/",
     "/app/",
@@ -260,6 +260,7 @@
     "/assets/game-instructions/space-ar.mp3",
     "/assets/game-instructions/space-en.mp3",
     "/assets/game-play-v65.css",
+    "/assets/play-feedback.js",
     "/assets/game-progress.js",
     "/assets/game-scenes.svg",
     "/assets/game-sound-effects/bell.mp3",

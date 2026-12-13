@@ -40,6 +40,14 @@ public final class FudoolDevice {
     }
 
     @JavascriptInterface
+    public void tick() {
+        activity.runOnUiThread(() -> {
+            if (!closed && web.hasWindowFocus())
+                web.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+        });
+    }
+
+    @JavascriptInterface
     public boolean emailBackupAvailable() {
         return emailBackupAvailable;
     }

@@ -1,3 +1,4 @@
+import {respond,animatePlay} from './play-feedback.js';
 import {watchInstructionAudio} from './game-audio.js?v=7';
 import {driveAudioSource,repairedPartialClips} from './vowel-audio-routing.js?v=2';
 import {pronunciation} from './arabic-pronunciation.js?v=1';
@@ -71,6 +72,10 @@ async function hear(){
 }
 
 function selectLane(lane) {
+  if(scene.hasAttribute('data-steering') && selectedLane!==lane){
+    const tilt=lane>selectedLane?'7deg':'-7deg';
+    animatePlay(scene.querySelector('.drive-car'),[{rotate:'0deg'},{rotate:tilt},{rotate:'0deg'}],220);
+  }
   selectedLane = lane;
   scene.dataset.lane = String(lane);
   Array.from(gates.children).forEach((gate, index) => {
@@ -138,6 +143,7 @@ function choose(button, lane, vowel) {
 
   window.clearTimeout(driveTimer);
   delete scene.dataset.driveState;
+  respond(button,vowel===target.vowel);
   if (vowel !== target.vowel) {
     button.dataset.result = 'wrong';
     scene.dataset.driveState = 'blocked';

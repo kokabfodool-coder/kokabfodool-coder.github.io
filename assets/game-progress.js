@@ -1,3 +1,4 @@
+import {setupPlay} from './play-feedback.js';
 import {activeProfile,prefix} from './profile-state.js?v=2';
 import {setupWorld,updateMap,decorateLevel,renderTrailStage,celebrate,enhanceRewards} from './reward-worlds.js?v=3';
 import {createIllustration} from './learning-art.js?v=2';
@@ -142,6 +143,7 @@ export function shuffle(values) {
 }
 
 export function bindJourney({id, levels}, board, renderRound) {
+  if(['counting','memory','vowel-drive'].includes(id))setupPlay(board);
   const playSound = bindGameAudio(document.querySelector('[data-game-sound]'));
   const map = document.querySelector('[data-level-map]');
   const list = map.querySelector('[data-level-list]');
