@@ -91,7 +91,7 @@ const server=require('node:child_process').spawn('python3',['-m','http.server','
           window.FudoolDevice={tick(){window.pulses++},say(text,lang){window.lastNumber=[text,lang]},stopVoice(){}};
         });
         await page.goto(base+'/app/settings/');
-        const motion=page.locator('[name="fudool-reduce-motion-v1"]');
+        const motion=page.locator('[data-app-preference="reduce-motion"]');
         const touch=page.locator('[name="fudool-haptics-v1"]');
         assert.equal(await touch.isChecked(),false);
         if(width===320){await motion.check();await touch.check()}

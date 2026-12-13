@@ -136,36 +136,31 @@ if (device?.emailBackupAvailable?.()) {
     .catch(() => {});
 }
 
-// The same device may be shared by several explorers.
-const playOptions = document.createElement('fieldset');
-playOptions.className='settings-actions';
-const legend=document.createElement('legend');
-legend.textContent=tr('اللمس والحركة في الألعاب','Game motion and touch');
-playOptions.append(legend);
-for(const [key,caption] of [
-  [settings.motion,tr('تقليل الحركة','Reduce motion')],
-  [settings.touch,tr('اهتزاز خفيف عند اللمس','Light touch vibration')]
-]){
-  if(key===settings.touch && !navigator.vibrate && !window.FudoolDevice?.tick)continue;
-  const label=document.createElement('label');
-  label.className='button button-white';
+// Respect the existing motion control and offer touch only on supported devices.
+if(window.FudoolDevice?.tick || navigator.vibrate){
+  const row=document.createElement('label');
+  row.className='settings-check';
   const box=document.createElement('input');
   box.type='checkbox';
-  box.name=key;
-  box.checked=enabled(key);
+  box.name=settings.touch;
+  box.checked=enabled(settings.touch);
+  const copy=document.createElement('span');
+  const title=document.createElement('strong');
+  title.textContent=tr('اهتزاز خفيف','Light vibration');
+  const note=document.createElement('small');
+  note.textContent=tr('عند العدّ ومطابقة البطاقات واختيار البوابات.','When counting, matching cards and choosing gates.');
+  copy.append(title,note);
+  row.append(box,copy);
+  const status=root.querySelector('[data-preferences-status]');
+  status.before(row);
   box.addEventListener('change',()=>{
     try{
-      localStorage.setItem(key,box.checked?'1':'0');
-      if(key===settings.touch && box.checked)touch();
+      localStorage.setItem(settings.touch,box.checked?'1':'0');
+      if(box.checked)touch();
+      status.textContent=tr('تم حفظ التفضيل على هذا الجهاز.','Preference saved on this device.');
     }catch{
-      box.checked=enabled(key);
-      warning.textContent=tr('تعذّر حفظ التفضيلات.','Could not save preferences.');
+      box.checked=enabled(settings.touch);
+      status.textContent=tr('تعذّر حفظ التفضيلات.','Could not save preferences.');
     }
   });
-  label.append(box,document.createTextNode(caption));
-  playOptions.append(label);
 }
-const warning=document.createElement('span');
-warning.setAttribute('role','status');
-playOptions.append(warning);
-root.querySelector('[data-preview-voice]').parentElement.after(playOptions);

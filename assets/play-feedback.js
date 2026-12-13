@@ -1,5 +1,5 @@
 // Device preferences are independent of explorer scores and saved rounds.
-export const settings = {motion:'fudool-reduce-motion-v1', touch:'fudool-haptics-v1'};
+export const settings = {motion:'fudool-preference-reduce-motion', touch:'fudool-haptics-v1'};
 export function enabled(key){
   try { return localStorage.getItem(key)==='1'; } catch { return false; }
 }
