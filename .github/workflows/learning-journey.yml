@@ -115,7 +115,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: gradle -p android-app --no-daemon assembleDebug
+      - name: Check Play identity and packaged artwork without production signing
+        run: |
+          gradle -p android-app --no-daemon assembleDebug bundleDebug
+          apk=$(find build/play-gradle/outputs/apk/debug -name '*.apk' -print -quit)
+          aab=$(find build/play-gradle/outputs/bundle/debug -name '*.aab' -print -quit)
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > build/qa-badging.txt
+          grep -F "name='kokab.fodool' versionCode='84' versionName='6.10.4'" build/qa-badging.txt
+          mkdir -p build/verification
+          cp "$apk" build/verification/Kawkab-Fudool-debug.apk
+          cp "$aab" build/verification/Kawkab-Fudool-debug.aab
+          python3 scripts/verify-play-artifacts.py build/verification
       - run: sudo chmod a+rw /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:

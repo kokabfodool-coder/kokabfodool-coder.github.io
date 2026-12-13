@@ -410,9 +410,9 @@ img.fudool-art {
 }
 
 /* Pilot scenes: frame the original 3D illustrations in the journey, library and game header. */
-[data-game-id="vowel-drive"],[data-premium-game="vowel-drive"]{--scene-rim:#ac91f6;--focus-x:61%}
-[data-game-id="counting"],[data-premium-game="counting"]{--scene-rim:#57ceb1;--focus-x:64%}
-[data-game-id="memory"],[data-premium-game="memory"]{--scene-rim:#ffca60;--focus-x:58%}
+[data-game-id="vowel-drive"],[data-premium-game="vowel-drive"]{--scene-rim:#ac91f6;--focus-x:50%}
+[data-game-id="counting"],[data-premium-game="counting"]{--scene-rim:#57ceb1;--focus-x:50%}
+[data-game-id="memory"],[data-premium-game="memory"]{--scene-rim:#ffca60;--focus-x:50%}
 :is(.fudool-mission,.app-game-card,.game-shell):is([data-game-id="vowel-drive"],[data-game-id="counting"],[data-game-id="memory"],[data-premium-game="vowel-drive"],[data-premium-game="counting"],[data-premium-game="memory"]) .fudool-world-cover{
   background:linear-gradient(155deg,#fff,var(--scene-rim));
   padding:3px;
@@ -426,3 +426,7 @@ img.fudool-art {
   border-color:var(--scene-rim,#fff);outline:2px solid #fff
 }
 .fudool-mission .world-cover-guide{width:clamp(34px,27%,76px);inset-inline-start:6%;inset-block-end:7%}
+
+/* The three illustrated covers already include the guide. Retain the shared image geometry. */
+.scene-with-guide .world-cover-guide { visibility:hidden; }
+.scene-with-guide .world-cover-scene { object-position:50% 45%; }

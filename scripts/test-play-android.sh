@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-package=com.kokabfodool.offline
+package=kokab.fodool
 activity="$package/com.kokabfodool.shell.MainActivity"
 version=$(sed -nE "s/.*versionName '([^']+)'.*/\1/p" android-app/build.gradle)
 code=$(sed -nE "s/.*versionCode ([0-9]+).*/\1/p" android-app/build.gradle)
@@ -15,7 +15,10 @@ adb shell input keyevent 82
 if [[ ${1:-} == --journey-debug ]]; then
   apk=$(find build/play-gradle/outputs/apk/debug -name '*.apk' -print -quit)
 else
-  adb install downloads/apps/Kokab-Fodool-V6.7.1.apk
+  # Only a Play build signed with the same key can be an upgrade fixture.
+  if [[ -n ${FUDOOL_PREVIOUS_PLAY_APK:-} ]]; then
+    adb install "$FUDOOL_PREVIOUS_PLAY_APK"
+  fi
 fi
 adb install -r "$apk"
 adb shell dumpsys package "$package" | grep -F "versionCode=$code"

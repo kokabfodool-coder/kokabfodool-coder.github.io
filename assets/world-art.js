@@ -24,6 +24,7 @@ const guides = {
 export function worldCover(id, eager = false) {
   const cover = document.createElement('span');
   cover.className = 'fudool-world-cover';
+  if (['memory','counting','vowel-drive'].includes(id)) cover.classList.add('scene-with-guide');
   cover.setAttribute('aria-hidden', 'true');
 
   const scene = document.createElement('img');

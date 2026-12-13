@@ -12,11 +12,11 @@ android {
     namespace 'com.kokabfodool.shell'
     compileSdk 36
     defaultConfig {
-        applicationId 'com.kokabfodool.offline'
+        applicationId 'kokab.fodool'
         minSdk 23
         targetSdk 36
-        versionCode 80
-        versionName '6.10.0'
+        versionCode 84
+        versionName '6.10.4'
     }
     signingConfigs {
         release {
