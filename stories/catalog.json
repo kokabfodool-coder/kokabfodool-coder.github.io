@@ -198,6 +198,74 @@
    "educationalValue": "التفكير العلمي والملاحظة وحماية البيئة البحرية والعمل الجماعي",
    "cover": "cover.webp",
    "titleEn": "Secrets of the Sunken City"
+  },
+  {
+   "id": "sukkara-first-jump",
+   "titleAr": "سُكَّرَةُ وَأَوَّلُ قَفْزَةٍ",
+   "ageMin": 3,
+   "ageMax": 4,
+   "theme": "الشجاعة والمثابرة",
+   "characters": [
+    "سُكَّرَة",
+    "الحلزون الصغير"
+   ],
+   "pageCount": 6,
+   "readingMinutes": 2,
+   "educationalValue": "المحاولة الهادئة وتشجيع الأصدقاء",
+   "cover": "cover.webp",
+   "titleEn": "Sukkara’s First Jump"
+  },
+  {
+   "id": "laith-rhythm-team",
+   "titleAr": "لَيْثٌ وَفَرِيقُ الإِيقَاعِ",
+   "ageMin": 5,
+   "ageMax": 6,
+   "theme": "الموسيقى والتعاون",
+   "characters": [
+    "ليث",
+    "السلحفاة",
+    "العصفور",
+    "الأرنب"
+   ],
+   "pageCount": 7,
+   "readingMinutes": 3,
+   "educationalValue": "الإصغاء للآخرين واحترام الأدوار وخفض الصوت",
+   "cover": "cover.webp",
+   "titleEn": "Laith and the Rhythm Team"
+  },
+  {
+   "id": "yara-wind-vane",
+   "titleAr": "يَارَا وَدَوَّارَةُ الرِّيحِ",
+   "ageMin": 7,
+   "ageMax": 8,
+   "theme": "العلوم والطقس",
+   "characters": [
+    "يارا",
+    "المعلّمة",
+    "أصدقاء الصف"
+   ],
+   "pageCount": 8,
+   "readingMinutes": 4,
+   "educationalValue": "الملاحظة وتسجيل البيانات وتجريب الأفكار",
+   "cover": "cover.jpg",
+   "titleEn": "Yara and the Weather Vane"
+  },
+  {
+   "id": "museum-dancing-light",
+   "titleAr": "لُغْزُ الضَّوْءِ فِي الْمَتْحَفِ",
+   "ageMin": 9,
+   "ageMax": 10,
+   "theme": "الضوء والفيزياء والتفكير العلمي",
+   "characters": [
+    "دانا",
+    "مازن",
+    "مشرفة المتحف"
+   ],
+   "pageCount": 9,
+   "readingMinutes": 5,
+   "educationalValue": "تكوين الفرضيات والتحقق بالتجربة واحترام مقتنيات المتحف",
+   "cover": "cover.jpg",
+   "titleEn": "The Mystery of the Dancing Light"
   }
  ]
 }
