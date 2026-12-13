@@ -48,6 +48,7 @@ function makeCard(item, side) {
 
 function drawConnections() {
   const field = puzzle.getBoundingClientRect();
+  const scale = field.width / puzzle.offsetWidth || 1;
   lines.replaceChildren(...connections.map(({letter, picture}, index) => {
     const start = letter.getBoundingClientRect();
     const end = picture.getBoundingClientRect();
@@ -60,9 +61,9 @@ function drawConnections() {
     const line = document.createElement('span');
     line.className = 'match-line';
     line.dataset.connection = index;
-    line.style.left = startX - field.left + 'px';
-    line.style.top = startY - field.top - 2 + 'px';
-    line.style.width = Math.hypot(dx, dy) + 'px';
+    line.style.left = (startX - field.left) / scale + 'px';
+    line.style.top = (startY - field.top) / scale - 2 + 'px';
+    line.style.width = Math.hypot(dx, dy) / scale + 'px';
     line.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
     return line;
   }));
@@ -134,7 +135,7 @@ puzzle.addEventListener('click', (event) => {
     selected = button;
     selected.setAttribute('aria-pressed', 'true');
     showFeedback(mode === "position" ? (lang === "ar" ? "اختر الكلمة التي يظهر فيها الحرف في الموضع المطلوب." : "Choose the word with that letter in the requested position.") : mode === "word-picture" ? (lang === "ar" ? "اختر الصورة المطابقة للكلمة." : "Choose the picture for the word.") : messages.choosePicture);
-    if (keyboard) pictures.querySelector('button:not(:disabled)').focus();
+    if (keyboard) pictures.querySelector('button:not(:disabled)').focus({preventScroll:true});
     return;
   }
   if (mode === "audio" && button.dataset.heard !== "yes") {
@@ -173,11 +174,11 @@ puzzle.addEventListener('click', (event) => {
     next.hidden = false;
     reviewCards.replaceChildren(...round.map(reviewCard));
     review.hidden = false;
-    if (keyboard) next.focus();
+    if (keyboard) next.focus({preventScroll:true});
   } else {
     journey.correct();
     showFeedback(item.correct, 'correct');
-    if (keyboard) letters.querySelector('button:not(:disabled)').focus();
+    if (keyboard) letters.querySelector('button:not(:disabled)').focus({preventScroll:true});
   }
 });
 

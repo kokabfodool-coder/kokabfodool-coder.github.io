@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-package=com.kokabfodool.offline
+package=kokab.fodool
 activity="$package/com.kokabfodool.shell.MainActivity"
 version=$(sed -nE "s/.*versionName '([^']+)'.*/\1/p" android-app/build.gradle)
 code=$(sed -nE "s/.*versionCode ([0-9]+).*/\1/p" android-app/build.gradle)
@@ -12,7 +12,14 @@ mkdir -p build/play-device
 adb shell wm size 390x844
 adb shell wm density 160
 adb shell input keyevent 82
-adb install downloads/apps/Kokab-Fodool-V6.7.1.apk
+if [[ ${1:-} == --journey-debug ]]; then
+  apk=$(find build/play-gradle/outputs/apk/debug -name '*.apk' -print -quit)
+else
+  # Only a Play build signed with the same key can be an upgrade fixture.
+  if [[ -n ${FUDOOL_PREVIOUS_PLAY_APK:-} ]]; then
+    adb install "$FUDOOL_PREVIOUS_PLAY_APK"
+  fi
+fi
 adb install -r "$apk"
 adb shell dumpsys package "$package" | grep -F "versionCode=$code"
 adb shell dumpsys package "$package" | grep -F "versionName=$version"
@@ -20,6 +27,11 @@ adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable
 test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+if [[ ${1:-} == --journey-debug ]]; then
+  adb logcat -T 1 chromium:V AndroidRuntime:E ActivityManager:W WebViewFactory:I '*:S' > build/play-device/webview.txt &
+  logger_pid=$!
+  trap 'kill "$logger_pid" 2>/dev/null || true' EXIT
+fi
 adb shell am start -W -n "$activity"
 
 find_label() {
@@ -99,6 +111,19 @@ with open('build/play-device/android-failure-logcat.txt', 'wb') as output:
 raise SystemExit('Offline Android view did not display: ' + label)
 PY
 }
+
+if [[ ${1:-} == --journey-debug ]]; then
+  sleep 4
+  adb exec-out screencap -p > build/play-device/start.png
+  find_label 'سيارة الحركات' no
+  adb exec-out screencap -p > build/play-device/journey.png
+  find_label 'سيارة الحركات' yes
+  find_label 'الجولة 1' no
+  adb exec-out screencap -p > build/play-device/round.png
+  adb shell input keyevent 4
+  find_label "سيارة الحركات" no
+  exit 0
+fi
 
 adb shell wm size 820x1280
 adb shell wm density 160

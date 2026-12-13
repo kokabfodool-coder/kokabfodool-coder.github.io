@@ -1,0 +1,150 @@
+name: Learning journey and parent insights
+on:
+  push:
+    branches:
+      - feature/smart-journey-parent-insights-v1
+  pull_request:
+    paths:
+      - 'assets/learning-journey-core.js'
+      - 'assets/learning-journey.css'
+      - 'assets/app-experience.js'
+      - 'play-app/**'
+      - 'en/play-app/**'
+      - 'app/family/**'
+      - 'en/app/family/**'
+      - 'offline-pack.json'
+      - 'scripts/test-learning-journey.cjs'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify age recommendations and profile-safe reporting
+        run: node scripts/test-learning-journey.cjs
+      - name: Validate browser modules
+        run: |
+          node --input-type=module --check < assets/learning-journey-core.js
+          node --input-type=module --check < assets/app-experience.js
+      - name: Check offline pack, new assets and bilingual pages
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          pack=json.loads(Path('offline-pack.json').read_text())
+          paths=pack['files']
+          assert len(paths)==len(set(paths)), 'duplicate offline paths'
+          assert '/assets/learning-journey-core.js' in paths
+          assert '/assets/learning-journey.css' in paths
+          total=0
+          for url in paths:
+              file=Path('index.html' if url=='/' else url.lstrip('/') + ('index.html' if url.endswith('/') else ''))
+              assert file.is_file(), url
+              total+=file.stat().st_size
+          assert total==pack['bytes'], (total,pack['bytes'])
+          for url in ('play-app/index.html','en/play-app/index.html',
+                      'app/family/index.html','en/app/family/index.html'):
+              page=Path(url).read_text()
+              assert '/assets/learning-journey.css?v=1' in page, url
+              assert '/assets/app-experience.js?v=10' in page, url
+              if '/family/' in url:
+                  assert 'data-learning-report' in page
+              else:
+                  assert 'data-smart-journey' in page
+          print('PASS: offline pack, JS paths and bilingual UI anchors')
+          PY
+  browser:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: python3 scripts/stage-play-assets.py build/qa build/qa-res
+      - run: node scripts/test-journey-browser.cjs
+      - run: node scripts/test-game-screen.cjs
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-screens
+          path: build/journey/
+          retention-days: 7
+      - name: Run remaining web regressions
+        if: always()
+        run: |
+          # Both V6 suites share a port, so run those sequentially.
+          run_suite() {
+            local failed=0
+            for test in "$@"; do
+              echo "Running $test"
+              timeout 420 node "$test" || failed=1
+            done
+            return "$failed"
+          }
+          run_suite scripts/test-v6*.cjs &
+          games=$!
+          failed=0
+          run_suite scripts/test-{app-settings,fudool-pages,learning-presence,manus-home-review,v5-browser}.cjs || failed=1
+          wait "$games" || failed=1
+          exit "$failed"
+  offline-debug:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Check Play identity and packaged artwork without production signing
+        run: |
+          gradle -p android-app --no-daemon assembleDebug bundleDebug
+          apk=$(find build/play-gradle/outputs/apk/debug -name '*.apk' -print -quit)
+          aab=$(find build/play-gradle/outputs/bundle/debug -name '*.aab' -print -quit)
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > build/qa-badging.txt
+          code=$(sed -nE "s/.*versionCode ([0-9]+).*/\1/p" android-app/build.gradle)
+          version=$(sed -nE "s/.*versionName '([^']+)'.*/\1/p" android-app/build.gradle)
+          test "$code" -gt 84 || { test "$code" = 84 && test "$version" = 6.10.4; }
+          grep -F "name='kokab.fodool' versionCode='$code' versionName='$version'" build/qa-badging.txt
+          grep -F "sdkVersion:'24'" build/qa-badging.txt
+          grep -F "targetSdkVersion:'36'" build/qa-badging.txt
+          mkdir -p build/verification
+          cp "$apk" build/verification/Kawkab-Fudool-debug.apk
+          cp "$aab" build/verification/Kawkab-Fudool-debug.aab
+          python3 scripts/verify-play-artifacts.py build/verification
+      - run: sudo chmod a+rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -feature -Vulkan -memory 3072 -cores 2
+          script: bash scripts/test-play-android.sh --journey-debug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-android
+          path: build/play-device/
+          retention-days: 7

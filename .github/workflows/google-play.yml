@@ -85,7 +85,7 @@ jobs:
           "$tools/zipalign" -c -P 16 -v 4 build/play/*.apk > build/play/alignment.txt
           "$tools/aapt" dump badging build/play/*.apk > build/play/apk-badging.txt
           grep -F "targetSdkVersion:'36'" build/play/apk-badging.txt
-          grep -F "name='com.kokabfodool.offline' versionCode='$CODE'" build/play/apk-badging.txt
+          grep -F "name='kokab.fodool' versionCode='$CODE' versionName='$VERSION'" build/play/apk-badging.txt
           jarsigner -verify build/play/*.aab | tee build/play/aab-signature.txt
           grep -Fx 'jar verified.' build/play/aab-signature.txt
           keytool -printcert -jarfile build/play/*.aab > build/play/aab-certificate.txt
@@ -96,7 +96,11 @@ jobs:
             -o "$RUNNER_TEMP/bundletool.jar"
           java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle="build/play/Kawkab-Fudool-$VERSION.aab"
           java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle="build/play/Kawkab-Fudool-$VERSION.aab" --module=base > build/play/aab-manifest.xml
+          grep -F 'android:minSdkVersion="24"' build/play/aab-manifest.xml
           grep -F 'android:targetSdkVersion="36"' build/play/aab-manifest.xml
+          grep -F 'package="kokab.fodool"' build/play/aab-manifest.xml
+          grep -F "android:versionCode=\"$CODE\"" build/play/aab-manifest.xml
+          grep -F "android:versionName=\"$VERSION\"" build/play/aab-manifest.xml
           python3 scripts/verify-play-artifacts.py build/play
           (cd build/play && sha256sum *.apk *.aab > SHA256SUMS)
       - name: Remove signing key
@@ -152,31 +156,3 @@ jobs:
         with:
           name: Kawkab-Fudool-Android-Device-Results
           path: build/play-device/
-
-  stage-website-apk:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/'))
-    needs: [build, browser]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: Kawkab-Fudool-Google-Play-Signed
-          path: build/play
-      - name: Stage the verified APK for the website download
-        run: |
-          set -euo pipefail
-          (cd build/play && sha256sum -c SHA256SUMS)
-          python3 scripts/stage-stories-apk.py build/play
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- downloads/apps
-          if ! git diff --cached --quiet; then
-            git commit -m 'Stage signed Fudool APK for the website'
-          fi
-          git push origin HEAD:refs/heads/${{ github.ref_name }}

@@ -1,3 +1,4 @@
+import {animatePlay,respond} from './play-feedback.js';
 import {vowelClipId} from './vowel-audio-review.js?v=2';
 import {playRecording, speak, stopSpeech, tones} from './game-voice.js?v=2';
 import {renderIceExperiment} from './ice-experiment.js?v=2';
@@ -195,7 +196,11 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
     function showFace(card, visible) {
       card.querySelector('.memory-face').hidden = !visible;
       card.querySelector('.memory-back').hidden = visible;
+      const turning=card.classList.contains('revealed')!==visible;
       card.classList.toggle('revealed', visible);
+      if(turning && grid.dataset.memoryPhase==='match'){
+        animatePlay(card,[{transform:'perspective(480px) rotateY(80deg)'},{transform:'perspective(480px) rotateY(0deg)'}],205);
+      }
       const position = card.dataset.index;
       const item = deck[Number(position) - 1];
       const label = item.type === 'sound' ? tr('اسمع بطاقة الصوت', 'Play sound card')
@@ -287,6 +292,8 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
           previous.dataset.matched = card.dataset.matched = 'true';
           showFace(previous, true);
           showFace(card, true);
+          respond(card,true);
+          animatePlay(previous,[{scale:'1'},{scale:'1.06'},{scale:'1'}]);
           matched++;
           if (matched < pairs.length) journey.effect('pair');
           say(tr('وجدت زوجًا!', 'You found a pair!'), 'correct');
@@ -295,11 +302,12 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
             grid.dataset.memoryPhase = 'complete';
             done();
             next.focus({preventScroll: true});
-            next.scrollIntoView({block: 'center'});
+
           }
           return;
         }
         busy = true;
+        respond(card,false);
         wrong();
         update();
         setTimeout(() => {
@@ -316,7 +324,8 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
       card.dataset.index = String(index + 1);
       card.disabled = type !== 'sound';
       const back = el('span', '', 'memory-back');
-      back.append(el('span', '✦', 'memory-back-star'), el('small', '?'));
+      const emblem=el('span','','memory-emblem');
+      back.append(emblem);
       let face;
       if (type === 'word') {
         face = el('span', pair.name, 'memory-face memory-word');

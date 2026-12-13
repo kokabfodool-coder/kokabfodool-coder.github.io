@@ -408,3 +408,55 @@ img.fudool-art {
   .reward-animate .world-reward-trophy { animation: none; }
   .world-trail .game-level:not(:disabled):hover .reward-level-orb { scale: 1; }
 }
+
+/* Pilot scenes: frame the original 3D illustrations in the journey, library and game header. */
+[data-game-id="vowel-drive"],[data-premium-game="vowel-drive"]{--scene-rim:#ac91f6;--focus-x:50%}
+[data-game-id="counting"],[data-premium-game="counting"]{--scene-rim:#57ceb1;--focus-x:50%}
+[data-game-id="memory"],[data-premium-game="memory"]{--scene-rim:#ffca60;--focus-x:50%}
+:is(.fudool-mission,.app-game-card,.game-shell):is([data-game-id="vowel-drive"],[data-game-id="counting"],[data-game-id="memory"],[data-premium-game="vowel-drive"],[data-premium-game="counting"],[data-premium-game="memory"]) .fudool-world-cover{
+  background:linear-gradient(155deg,#fff,var(--scene-rim));
+  padding:3px;
+  box-shadow:0 3px 0 var(--scene-rim),inset 0 1px 2px #fff;
+  box-sizing:border-box;
+}
+:is(.fudool-mission,.app-game-card,.premium-game-heading) .world-cover-scene{
+  object-position:var(--focus-x,50%) center;border-radius:inherit
+}
+:is(.fudool-mission,.app-game-card,.premium-game-heading) .world-cover-guide{
+  border-color:var(--scene-rim,#fff);outline:2px solid #fff
+}
+.fudool-mission .world-cover-guide{width:clamp(34px,27%,76px);inset-inline-start:6%;inset-block-end:7%}
+
+/* The three illustrated covers already include the guide. Retain the shared image geometry. */
+.scene-with-guide .world-cover-guide { visibility:hidden; }
+.scene-with-guide .world-cover-scene { object-position:50% 45%; }
+
+/* Shared feedback for the three pilot games. */
+.play-flight{position:fixed!important;z-index:55;pointer-events:none;width:18px;height:18px;margin:0}
+i.play-flight{background:linear-gradient(140deg,#fff8ab,#ffbb19 64%,#ed7507);clip-path:polygon(50% 0,63% 35%,100% 37%,71% 60%,81% 99%,50% 78%,19% 99%,29% 60%,0 37%,37% 35%)}
+.play-pilot .count-guide{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.play-pilot .count-lab-readout{background:linear-gradient(120deg,#fffcdf,#e5fff6);border-color:#acdcca;gap:5px}
+.play-pilot .count-lab-value{background:#087663;color:#fff;border-radius:14px;padding:2px 9px;box-shadow:inset 0 -3px #045447}
+.play-pilot .count-reset.button{min-height:44px}
+.play-pilot .count-lab .game-count{background:#fff8df;border:2px solid #f2cf83;border-radius:15px;box-shadow:0 3px #d6a457}
+.play-pilot .count-lab .count-token{border-radius:25%;background:linear-gradient(#fff,#fff5db);box-shadow:0 2px #eac484;border-color:#f3dcac}
+.play-pilot .count-lab .count-token[data-counted]{background:#cef9ec;box-shadow:inset 0 2px 3px #20786144;border-color:#16a98d}
+.play-pilot .discovery-memory{background:linear-gradient(140deg,#ffedcf,#e9b77d);border:2px solid #db9958;box-shadow:0 4px #a66637}
+.play-pilot .discovery-memory .extra-memory-card:not(.revealed){
+  background:radial-gradient(ellipse at 36% 10%,#68f5ea,#12bebc 50%,#047b88);
+  border-color:#ffdf94;box-shadow:inset 0 3px #ffffff75,0 3px #995527
+}
+.play-pilot .memory-emblem{background:url('/assets/lumaa.webp') center/cover;width:60%;max-width:55px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.play-pilot .discovery-memory .extra-memory-card.revealed:not([data-matched]){background:linear-gradient(#fffefa,#fff3d7);border-color:#f3cc83;box-shadow:0 3px #a96c35}
+.play-pilot .drive-gate[data-selected]{outline:3px solid #ffe588;outline-offset:1px}
+.play-pilot .drive-gate[data-result=correct]{outline:4px solid #04a776;background:#ddfff0}
+.play-pilot .drive-gate[data-result=wrong]{outline:3px solid #cb6345;background:#fff1dd}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-quiet-play]) .play-pilot .count-token{animation:token-arrive .24s ease-out backwards;animation-delay:calc(var(--order,0)*45ms)}
+  html:not([data-quiet-play]) .play-pilot :is(.game-option,.count-token,.extra-memory-card,.drive-gate,.button):active:not(:disabled){scale:.95}
+  html:not([data-quiet-play]) .play-pilot .count-lab-readout:has(+ .count-groups [data-counted]) .count-guide{animation:guide-hop .35s ease-out}
+}
+@keyframes token-arrive{from{opacity:.2;transform:translateY(-8px) scale(.8)}70%{transform:translateY(1px) scale(1.035)}}
+@keyframes guide-hop{50%{transform:translateY(-5px) rotate(8deg)}}
+html[data-quiet-play] .play-pilot *{animation:none!important;transition:none!important}
+html[data-quiet-play] .play-pilot *::before,html[data-quiet-play] .play-pilot *::after{animation:none!important;transition:none!important}

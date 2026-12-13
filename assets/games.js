@@ -1,6 +1,7 @@
+import {respond,collect} from './play-feedback.js';
 import {illustrate} from './learning-art.js?v=2';
 import { bindJourney, shuffle } from './game-progress.js?v=16';
-import {renderExtra,stopSpeech} from './game-extra.js?v=23';
+import {renderExtra,stopSpeech,speak} from './game-extra.js?v=23';
 
 const board = document.querySelector('[data-game]');
 const game = JSON.parse(document.getElementById('game-data').textContent);
@@ -49,6 +50,7 @@ function makeOption(choice, correct, explanation) {
   button.addEventListener('click', (event) => {
     if (solved || button.dataset.state === 'wrong') return;
     const state = correct ? 'correct' : 'wrong';
+    if(countGame){stopSpeech();respond(button,correct);}
     button.dataset.state = state;
     button.setAttribute('aria-disabled', 'true');
     feedback.dataset.state = state;
@@ -65,7 +67,7 @@ function makeOption(choice, correct, explanation) {
       option.tabIndex = -1;
     }
     next.hidden = false;
-    if (event.detail === 0) next.focus();
+    if (event.detail === 0) next.focus({preventScroll:true});
   });
   return button;
 }
@@ -79,7 +81,8 @@ function objectGroup(count, symbol, first, removed = 0, onChange=()=>{}) {
     token.setAttribute('aria-label', `${messages.object} ${first + i}`);
     token.setAttribute('aria-pressed', 'false');
     if(i>=count-removed){token.dataset.removed='true';token.setAttribute('aria-label',`${messages.object} ${first+i} · ${lang==='ar'?'محذوف':'removed'}`);token.disabled=true;}
-    token.addEventListener('click', () => {if(solved)return;token.setAttribute('aria-pressed',String(token.getAttribute('aria-pressed') === 'false'));onChange();});
+    token.addEventListener('click', () => {if(solved)return;token.setAttribute('aria-pressed',String(token.getAttribute('aria-pressed') === 'false'));onChange(token);});
+    token.style.setProperty('--order',Math.min(i,7));
     item.append(token);
     group.append(item);
   }
@@ -101,8 +104,23 @@ function renderCount([number, symbol, choices, answer, math]) {
     visual.dir = 'ltr';
     const counter=element('strong','','count-lab-value'),readout=element('div','','count-lab-readout');
     counter.setAttribute('aria-live','polite');readout.append(element('span',lang==='ar'?'عدد ما لمسته':'Objects tapped'),counter);
-    function refresh(){let n=0;for(const token of visual.querySelectorAll('.count-token')){if(token.getAttribute('aria-pressed')==='true'){token.dataset.counted=String(++n)}else delete token.dataset.counted;}counter.textContent=String(n);}
-    const reset=element('button',lang==='ar'?'ابدأ العد من جديد':'Count again','button button-white count-reset');reset.type='button';reset.addEventListener('click',()=>{if(solved)return;for(const t of visual.querySelectorAll('.count-token'))t.setAttribute('aria-pressed','false');refresh()});readout.append(reset);
+    const guide=element('img','','count-guide');
+    guide.src='/assets/lumaa.webp';guide.alt='';
+    readout.prepend(guide);
+    function refresh(tapped){
+      let n=0;
+      for(const token of visual.querySelectorAll(".count-token")){
+        if(token.getAttribute("aria-pressed")==="true")token.dataset.counted=String(++n);
+        else delete token.dataset.counted;
+      }
+      counter.textContent=String(n);
+      if(tapped){
+        collect(tapped,counter);
+        const chime=()=>journey.effect('add');
+        try {speak(String(n),lang,chime,{localOnly:true,rate:.94});}catch{chime()}
+      }
+    }
+    const reset=element('button',lang==='ar'?'ابدأ العد من جديد':'Count again','button button-white count-reset');reset.type='button';reset.addEventListener('click',()=>{if(solved)return;stopSpeech();for(const t of visual.querySelectorAll('.count-token'))t.setAttribute('aria-pressed','false');refresh()});readout.append(reset);
     let first = 1;
     for (const size of groups) {
       visual.append(objectGroup(size, symbol, first, math?.removed ?? 0,refresh));

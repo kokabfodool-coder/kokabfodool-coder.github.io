@@ -1,3 +1,4 @@
+import {settings,enabled,touch} from './play-feedback.js';
 import {activeProfile, renameProfile} from './profile-state.js?v=2';
 import {audioPreferences, listenToAudioPreferences, setAudioPreference} from './audio-settings.js?v=1';
 import {bindGameAudio} from './game-audio.js?v=7';
@@ -133,4 +134,33 @@ if (device?.emailBackupAvailable?.()) {
   import('./parent-backup.js?v=2')
     .then(module => module.mountParentBackup(parentPanel, () => label.textContent))
     .catch(() => {});
+}
+
+// Respect the existing motion control and offer touch only on supported devices.
+if(window.FudoolDevice?.tick || navigator.vibrate){
+  const row=document.createElement('label');
+  row.className='settings-check';
+  const box=document.createElement('input');
+  box.type='checkbox';
+  box.name=settings.touch;
+  box.checked=enabled(settings.touch);
+  const copy=document.createElement('span');
+  const title=document.createElement('strong');
+  title.textContent=tr('اهتزاز خفيف','Light vibration');
+  const note=document.createElement('small');
+  note.textContent=tr('عند العدّ ومطابقة البطاقات واختيار البوابات.','When counting, matching cards and choosing gates.');
+  copy.append(title,note);
+  row.append(box,copy);
+  const status=root.querySelector('[data-preferences-status]');
+  status.before(row);
+  box.addEventListener('change',()=>{
+    try{
+      localStorage.setItem(settings.touch,box.checked?'1':'0');
+      if(box.checked)touch();
+      status.textContent=tr('تم حفظ التفضيل على هذا الجهاز.','Preference saved on this device.');
+    }catch{
+      box.checked=enabled(settings.touch);
+      status.textContent=tr('تعذّر حفظ التفضيلات.','Could not save preferences.');
+    }
+  });
 }

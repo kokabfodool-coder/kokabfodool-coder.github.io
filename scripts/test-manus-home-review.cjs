@@ -40,7 +40,7 @@ const games = [
       assert.equal(await page.locator('.fudool-pages-promo a').getAttribute('href'), '/stories/');
       assert(await page.locator('.home-play-button').isVisible());
       assert(await page.locator('.hero-cutout img').evaluate(img => img.complete && img.naturalWidth > 0));
-      assert.equal(await page.locator('.download-app-bubble').evaluate(el => getComputedStyle(el).position), 'static');
+      assert.equal(await page.locator('.download-app-bubble').evaluate(el => getComputedStyle(el).position), 'fixed');
       const parentLink = page.locator('.home-discover-link[href="/grown-ups/"]');
       await parentLink.focus();
       assert(await parentLink.evaluate(el => {
@@ -51,9 +51,10 @@ const games = [
       }), `parent shortcut is not covered at ${width}`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no horizontal page overflow at ${width}`);
       if (width < 800) {
-        await page.locator('.mobile-nav summary').click();
-        assert(await page.locator('.mobile-nav nav a[href="/stories/"]').isVisible());
-        await page.locator('.mobile-nav summary').click();
+        const nav=page.locator('.site-bottom-nav');
+        assert.equal(await nav.locator('a').count(),6);
+        assert(await nav.locator('a[href="/stories/"]').isVisible());
+        assert(await page.locator('.mobile-nav').isHidden());
       }
       assert.deepEqual(pageErrors, [], `no JavaScript errors at ${width}`);
       await context.close();

@@ -76,7 +76,12 @@ async function verifyMemory(page, prefix) {
   const cards = page.locator('.extra-memory-card');
   const grid = page.locator('.discovery-memory');
   const next = page.locator(controls.next);
-  const enterMatch = () => page.locator('.memory-start').click();
+  const enterMatch = async () => {
+    try { await page.locator('.memory-start').click(); } catch (error) {
+      for(let frame=0;frame<5;frame++) console.log('Memory layout',await page.locator('.memory-start').evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>resolve([el.getBoundingClientRect().y,getComputedStyle(el).transform,el.closest('.game-board').offsetHeight,el.closest('.game-board').style.cssText])))));
+      throw error;
+    }
+  };
   const find = (id, face) => cards.locator('xpath=self::*[@data-pair="' + id + '" and @data-face="' + face + '"]');
   async function matchRound(pairs, type) {
     const started = await grid.locator('[data-matched="true"]').count() / 2;
