@@ -290,7 +290,8 @@ def show_game(text, lang, subject, curriculum):
     paths = useful_age_paths(curriculum, subject)
     assert paths, subject
     data = json.loads(GAME_DATA.search(text)[1])
-    assert len(data['levels']) == int(paths[-1][1])
+    extra = json.loads(curriculum.split('const extensions = ')[1].split(';')[0]).get(subject,{})
+    assert len(data['levels']) == int(paths[-1][1])+sum(map(len,extra.values()))
     text = re.sub(r'(<section\b[^>]*)(\sdata-level-map=)', r'\1 id="game-levels"\2', text, count=1) if 'id="game-levels"' not in text else text
     assert 'id="game-levels"' in text, subject
     rows = []
@@ -299,6 +300,8 @@ def show_game(text, lang, subject, curriculum):
     for age, last, ar, en in paths:
         last = int(last)
         bounds = str(first) if first == last else str(first) + '–' + str(last)
+        if age in extra:
+            bounds += ', ' + str(extra[age][0]) + '–' + str(extra[age][-1])
         skill = tr(lang, ar, en)
         rows.append('<li><strong><bdi>' + age.replace('-', '–') + '</bdi> ' + tr(lang, 'سنوات', 'years') +
                     '</strong>' + escape(skill) + ' <span>(' + tr(lang, 'المستويات ', 'Levels ') +

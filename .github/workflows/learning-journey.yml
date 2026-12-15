@@ -4,6 +4,7 @@ on:
     branches:
       - feature/smart-journey-parent-insights-v1
       - feature/learning-expansion-v2
+      - feature/channel-refresh-118
   pull_request:
     paths:
       - 'assets/learning-journey-core.js'
