@@ -29,6 +29,10 @@ const server=require('node:child_process').spawn('python3',['-m','http.server','
       const data=JSON.parse(document.querySelector('#match-data').textContent);
       const entries=Object.values(data.letters);
       const mode=document.querySelector('[data-match-puzzle]').dataset.mode;
+      const ar=document.documentElement.lang==='ar';
+      const labels=[...document.querySelectorAll('.match-lane > p')].map(p=>p.textContent);
+      const expected=mode==='audio' ? (ar?'الأصوات':'Sounds') : ['position','word'].includes(mode) ? (ar?'الكلمات':'Words') : (ar?'الصور':'Pictures');
+      if(labels[1]!==expected || (mode==='word-picture' && labels[0]!== (ar?'الكلمات':'Words')))throw Error('Incorrect activity labels');
       const clean=s=>s.replace(/\p{M}/gu,'');
       const answers=[];
       for(const el of cards){
