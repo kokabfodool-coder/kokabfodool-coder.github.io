@@ -1,5 +1,5 @@
 import {vowelClipId} from './vowel-audio-review.js?v=2';
-import {illustrate} from './learning-art.js?v=2';
+import {illustrate,createIllustration} from './learning-art.js?v=2';
 import {speak,stopSpeech,playRecording} from './game-extra.js?v=21';
 import { bindJourney, shuffle } from './game-progress.js?v=16';
 
@@ -38,8 +38,22 @@ function makeCard(item, side) {
     picture.className = 'game-picture';
     picture.setAttribute('aria-hidden', 'true');
     picture.textContent = mode === "word" ? item.example : mode === "position" ? item.positionCue : mode === "audio" ? "🔊" : item.picture;
-    if(item.image && (mode === null || mode === "word-picture")){const img=document.createElement("img");img.src=item.image;img.alt="";img.className="match-art";picture.replaceChildren(img);}
-    if(mode === "word" || mode === "position")picture.classList.add("match-word");else if(!picture.querySelector('img'))illustrate(picture,item.name==='الذال'&&item.example==='ذَهَب'?'art:gold':picture.textContent);
+    if (mode === 'word' || mode === 'position') {
+      picture.classList.add('match-word');
+    } else if (mode === 'audio') {
+      illustrate(picture, '🔊');
+    } else if (item.image) {
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = '';
+      img.className = 'match-art';
+      picture.replaceChildren(img);
+    } else if (item.art) {
+      picture.replaceChildren(createIllustration(item.art));
+      picture.classList.add('has-fudool-art');
+    } else {
+      illustrate(picture, item.picture);
+    }
     button.append(picture);
     button.setAttribute('aria-label', item.pictureLabel);
   }
@@ -85,7 +99,7 @@ function reviewCard(item) {
   const word = document.createElement('bdi');
   word.lang = 'ar';
   word.textContent = item.example;
-  heading.append(item.picture + ' ', word);
+  heading.append(word);
   const links = document.createElement('div');
   links.className = 'button-row';
   for (const [url, label] of [[item.lesson, messages.watch], [item.worksheet, messages.print]]) {
@@ -134,7 +148,7 @@ puzzle.addEventListener('click', (event) => {
     selected?.setAttribute('aria-pressed', 'false');
     selected = button;
     selected.setAttribute('aria-pressed', 'true');
-    showFeedback(mode === "position" ? (lang === "ar" ? "اختر الكلمة التي يظهر فيها الحرف في الموضع المطلوب." : "Choose the word with that letter in the requested position.") : mode === "word-picture" ? (lang === "ar" ? "اختر الصورة المطابقة للكلمة." : "Choose the picture for the word.") : messages.choosePicture);
+    showFeedback(mode === "position" ? (lang === "ar" ? "اختر الكلمة التي يظهر فيها الحرف في الموضع المطلوب." : "Choose the word with that letter in the requested position.") : mode === "word-picture" ? (lang === "ar" ? "اختر الصورة المطابقة للكلمة." : "Choose the picture for the word.") : mode === 'word' ? (rtl ? 'اختر الكلمة التي تبدأ بهذا الحرف.' : 'Choose the word starting with this letter.') : mode === 'audio' ? (rtl ? 'استمع ثم اختر الصوت المطابق.' : 'Listen and choose the matching sound.') : messages.choosePicture);
     if (keyboard) pictures.querySelector('button:not(:disabled)').focus({preventScroll:true});
     return;
   }
