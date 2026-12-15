@@ -34,16 +34,16 @@ for lang,prefix in [('ar',''),('en','en/')]:
         assert all(level['rounds'] for level in levels),page
         if page.parent.name == 'trace':
             dictation = levels[10:]
-            assert [len(level['rounds']) for level in dictation] == [3, 3, 3]
+            assert [len(level['rounds']) for level in dictation] == [3, 3, 3, 4, 5]
             assert all('audio' not in task for level in levels[:10] for task in level['rounds'])
-            for stage, lengths in zip(dictation, [{3}, {4}, {5, 6}]):
+            for stage, lengths in zip(dictation, [{3}, {4}, {5, 6}, {3, 4, 5, 6}, {3, 4, 5, 6}]):
                 for task in stage['rounds']:
                     assert len(task['word']) in lengths
                     assert task['kind'] == 'trace' and task['word'] not in task['prompt']
                     assert task['audio'] in paths and task['image'] in paths
         if page.parent.name == 'memory':
-            assert [stage['rounds'][0]['match'] for stage in levels[-2:]] == ['word', 'sound']
-            for stage in levels[-2:]:
+            assert [stage['rounds'][0]['match'] for stage in levels[14:16]] == ['word', 'sound']
+            for stage in levels[14:16]:
                 for task in stage['rounds']:
                     assert len({pair['id'] for pair in task['pairs']}) == len(task['pairs'])
                     if task['match'] == 'sound':
@@ -63,7 +63,7 @@ for lang,prefix in [('ar',''),('en','en/')]:
                 assert min(offers) < max(offers) and min(offers) <= task['budget']
         if page.parent.name == 'code-robo':
             directions = {(0, -1): 'U', (-1, 0): 'L', (0, 1): 'D', (1, 0): 'R'}
-            for task in levels[-1]['rounds']:
+            for task in levels[23]['rounds']:
                 coordinates = task['path']
                 commands = [directions[b[0]-a[0], b[1]-a[1]] for a, b in zip(coordinates, coordinates[1:])]
                 assert len(commands) == len(task['program'])
@@ -86,9 +86,9 @@ for lang,prefix in [('ar',''),('en','en/')]:
                 assert solutions == 1
         if page.parent.name == 'puzzle':
             assert all(task['rotate'] and task['cols'] == task['rows'] and task['image'] in paths
-                       for task in levels[-1]['rounds'])
+                       for task in levels[13]['rounds'])
         level_count+=len(levels)
-    assert level_count==306,(lang,level_count)
+    assert level_count==500,(lang,level_count)
     assert all('/'+p.parent.as_posix()+'/' in paths for p in pages)
     download=(root/(prefix+'app/index.html')).read_text()
     assert download.count('data-release-mode="unified"')==1

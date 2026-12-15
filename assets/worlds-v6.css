@@ -302,6 +302,7 @@ img.fudool-art {
 }
 .fudool-art[data-art-shape=disc-yellow] { --shape-fill: #f7c744; }
 .fudool-art[data-art-shape=disc-orange] { --shape-fill: #e9842b; }
+.fudool-art[data-art-shape=disc-red] { --shape-fill: #da282e; }
 .fudool-art[data-art-shape=up-arrow] {
   --shape-fill: #493380;
   clip-path: polygon(50% 6%, 92% 49%, 67% 49%, 67% 92%, 33% 92%, 33% 49%, 8% 49%);

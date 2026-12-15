@@ -1,6 +1,6 @@
 {
-  "version": "smart-journey-fixed-v13-20261213",
-  "bytes": 39184275,
+  "version": "learning-500-v6-11-0",
+  "bytes": 39568916,
   "files": [
     "/",
     "/app/",
@@ -1169,6 +1169,15 @@
     "/stories/sunken-city-secrets/page-09.webp",
     "/stories/sunken-city-secrets/page-10.webp",
     "/stories/sunken-city-secrets/story.json",
-    "/terms/"
+    "/terms/",
+    "/assets/match-gazelle.webp",
+    "/assets/match-player.webp",
+    "/assets/match-pyramid.webp",
+    "/assets/match-igloo.webp",
+    "/assets/match-jam.webp",
+    "/assets/match-light.webp",
+    "/assets/match-queen.webp",
+    "/assets/match-quilt.webp",
+    "/assets/match-xylophone.webp"
   ]
 }

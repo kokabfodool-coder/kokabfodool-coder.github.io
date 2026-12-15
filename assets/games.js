@@ -41,7 +41,7 @@ function makeOption(choice, correct, explanation) {
       const picture=illustrate(element('span',value,'game-picture game-picture-standalone'),value);
       picture.setAttribute('aria-hidden','true');
       button.classList.add('game-picture-choice');
-      button.setAttribute('aria-label',value==='art:pomegranate'?(lang==='ar'?'رمان':'Pomegranate'):value==='art:gold'?(lang==='ar'?'ذهب':'Gold'):value);button.append(picture);
+      button.setAttribute('aria-label',value==='art:red'?(lang==='ar'?'أحمر':'Red'):value==='art:pomegranate'?(lang==='ar'?'رمان':'Pomegranate'):value==='art:gold'?(lang==='ar'?'ذهب':'Gold'):value);button.append(picture);
     }else{
       button.textContent=value;
       if(!countGame)button.lang=abcGame?'en':lang;

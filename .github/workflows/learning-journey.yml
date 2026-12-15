@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/smart-journey-parent-insights-v1
+      - feature/learning-expansion-v2
   pull_request:
     paths:
       - 'assets/learning-journey-core.js'
@@ -24,6 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: python3 scripts/verify-curriculum.py
       - name: Verify age recommendations and profile-safe reporting
         run: node scripts/test-learning-journey.cjs
       - name: Validate browser modules
@@ -72,6 +74,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: python3 scripts/stage-play-assets.py build/qa build/qa-res
       - run: node scripts/test-journey-browser.cjs
+      - run: node scripts/test-picture-pairs.cjs
       - run: node scripts/test-game-screen.cjs
         if: always()
       - uses: actions/upload-artifact@v4

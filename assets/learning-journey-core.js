@@ -12,6 +12,8 @@ const orderByPriority = (a,b) =>
   ((a.started && !a.complete ? 0 : 1) - (b.started && !b.complete ? 0 : 1)) ||
   (a.resuming ? b.lastPlayed - a.lastPlayed : a.lastPlayed - b.lastPlayed) || (a.ratio - b.ratio) || a.order - b.order;
 
+const pathNumbers = p => p.numbers ?? Array.from({length:p.last-p.first+1},(_,i)=>p.first+i);
+
 /** Items: {id,ar,en,category,paths:[{age,first,last,ar,en}],scores,lastPlayed}. */
 export function buildLearningPlan(agePreference, items) {
   const explicitAge = allowedAges.includes(agePreference);
@@ -22,7 +24,7 @@ export function buildLearningPlan(agePreference, items) {
     if (!selected) return [];
     const scores = Array.isArray(item.scores) ? item.scores : [];
     let done = 0, threeStars = 0, stars = 0, firstOpen, reviewLevel;
-    for (let n = selected.first; n <= selected.last; n++) {
+    for (const n of pathNumbers(selected)) {
       const v = validScore(scores[n - 1]);
       if (v) { done++; stars += v; if (v === 3) threeStars++; }
       else firstOpen ??= n;
@@ -31,7 +33,7 @@ export function buildLearningPlan(agePreference, items) {
     const checkpoint = item.checkpoints?.[firstOpen - 1];
     const resuming = Number.isInteger(checkpoint?.round) && checkpoint.round >= 0 &&
       Number.isInteger(checkpoint.mistakes) && checkpoint.mistakes >= 0;
-    const total = selected.last - selected.first + 1;
+    const total = pathNumbers(selected).length;
     const complete = done === total;
     return [{...item, order, path:selected, done, total, stars, threeStars,
       resuming, reviewLevel, started:done > 0, complete, ratio:done / total,
@@ -62,7 +64,7 @@ export function buildLearningPlan(agePreference, items) {
       for (const path of Array.isArray(item.paths) ? item.paths : []) {
         if (explicitAge && path.age !== age) continue;
         const before=done;
-        for (let n=path.first; n<=path.last; n++) {
+        for (const n of pathNumbers(path)) {
           const score=validScore(scores[n-1]); total++;
           if(!score) continue;
           done++; stars+=score;
