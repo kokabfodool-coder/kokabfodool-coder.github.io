@@ -167,7 +167,7 @@ puzzle.addEventListener('click', (event) => {
   if (selected.dataset.matchKey !== button.dataset.matchKey) {
     journey.mistake();
     button.dataset.state = 'wrong';
-    showFeedback(messages.retry, 'wrong');
+    showFeedback(mode ? (rtl ? 'حاول مرة أخرى.' : 'Try again.') : messages.retry, 'wrong');
     return;
   }
 

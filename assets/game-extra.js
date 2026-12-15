@@ -36,7 +36,13 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
       }
       cue.append(table);
     }
-    if(round.cue){const content=illustrate(el('span',round.cue,'extra-cue'),round.cue);if(round.ltr)content.dir='ltr';cue.append(content);}
+    if(round.cue){const content=illustrate(el('span',round.cue,'extra-cue'),round.cue);if(round.ltr)content.dir='ltr';cue.append(content);
+      if (round.spelling) {
+        const spelling = el('bdi', round.spelling);
+        spelling.dir = 'ltr';
+        spelling.lang = 'en';
+        cue.append(spelling);
+      }}
     if(round.speech||round.tones||round.audio){
       const fallback=()=>{if(!cue.querySelector('.audio-fallback'))cue.append(el('small',tr('الصوت غير متاح. أعد المحاولة أو اطلب مساعدة الأهل.','Audio unavailable. Try again or ask a grown-up for help.'),'audio-fallback'));};
       const reviewedSource=[round.audio,round.audioFallback].find(src=>vowelClipId(src)!==null);

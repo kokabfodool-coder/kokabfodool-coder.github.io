@@ -1,6 +1,6 @@
 {
   "version": "learning-expansion-v2-20261215",
-  "bytes": 39295473,
+  "bytes": 39355682,
   "files": [
     "/",
     "/app/",
@@ -1172,6 +1172,12 @@
     "/terms/",
     "/assets/match-gazelle.webp",
     "/assets/match-player.webp",
-    "/assets/match-pyramid.webp"
+    "/assets/match-pyramid.webp",
+    "/assets/match-igloo.webp",
+    "/assets/match-jam.webp",
+    "/assets/match-light.webp",
+    "/assets/match-queen.webp",
+    "/assets/match-quilt.webp",
+    "/assets/match-xylophone.webp"
   ]
 }

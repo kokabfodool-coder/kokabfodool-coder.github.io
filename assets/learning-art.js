@@ -1,4 +1,6 @@
+const vocabularyImages = new Map(['gazelle','pyramid','player','igloo','quilt','jam','queen','xylophone','light'].map(name => ['art:' + (name === 'light' ? 'light-rays' : name), name]));
 const artwork = {
+  'art:rooster': 'rooster', 'art:red': 'disc-red',
   "🦁": "lion", "🦊": "fox", "🦆": "duck", "👑": "crown", "🐪": "camel",
   "🕊": "dove", "🐑": "sheep", "🐔": "chicken", "🐓": "chicken", "🦒": "giraffe",
   "🐟": "fish", "🐶": "dog", "🐕": "dog", "🐱": "cat", "🦋": "butterfly",
@@ -101,6 +103,16 @@ function flagId(text) {
 export function illustrate(node, value) {
   if (typeof value !== 'string') return node;
   const text = value.trim().replace(/\uFE0F/g, '');
+  if (vocabularyImages.has(text)) {
+    const image = document.createElement('img');
+    image.className = 'fudool-art';
+    image.style.objectFit = 'contain';
+    image.src = '/assets/match-' + vocabularyImages.get(text) + '.webp';
+    image.alt = '';
+    node.replaceChildren(image);
+    node.classList.add('has-fudool-art');
+    return node;
+  }
   const flag = flagId(text);
   const id = artwork[text] ?? (sprites.has(flag) ? flag : null);
   if (!id) return node;
