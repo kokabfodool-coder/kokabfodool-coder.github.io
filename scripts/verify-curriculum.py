@@ -79,7 +79,7 @@ baseline = {}
 for root in (Path('.'), Path('en')):
     games = {p.parent.name:data(p) for p in (root/'games').glob('*/index.html')}
     counts = {name:len(d['levels']) for name,d in games.items()}
-    assert len(counts) == 20 and sum(counts.values()) == 346
+    assert len(counts) == 20 and sum(counts.values()) == 500
     for page in (root/'index.html', root/'games/index.html'):
         cards = re.findall('data-game-id="([^"]+)" data-level-count="([0-9]+)"', page.read_text())
         assert {name:int(n) for name,n in cards} == counts, page
@@ -103,5 +103,5 @@ for root in (Path('.'), Path('en')):
                     check_task(game,i,task)
                 except AssertionError as error:
                     raise AssertionError((root,game,i,j,task)) from error
-    assert sum(map(sum,baseline.values())) == 1818
-    print('PASS',root,'346 levels and 1818 rounds')
+    assert sum(map(sum,baseline.values())) == 2362
+    print('PASS',root,'500 levels and 2362 rounds')

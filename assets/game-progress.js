@@ -179,7 +179,7 @@ export function bindJourney({id, levels}, board, renderRound) {
   function isOpen(index, state, path) {
     if (path && !includesLevel(path, index)) return false;
     return index === (path?.first ?? 1) - 1 ||
-      Boolean(state.scores[index - 1] || state.scores[index] || Number.isInteger(state.checkpoints[index]?.round));
+      Boolean(state.scores[path ? path.numbers[path.numbers.indexOf(index+1)-1]-1 : index-1] || state.scores[index] || Number.isInteger(state.checkpoints[index]?.round));
   }
 
   function createPathChoice() {
@@ -241,7 +241,12 @@ export function bindJourney({id, levels}, board, renderRound) {
     skill.textContent = tr(path.ar, path.en);
     const span = document.createElement('bdi');
     span.dir = 'ltr';
-    span.textContent = `${path.first}–${path.last}`;
+    const ranges = [];
+    for (const n of path.numbers) {
+      if (ranges.at(-1)?.end === n-1) ranges.at(-1).end=n;
+      else ranges.push({start:n,end:n});
+    }
+    span.textContent = ranges.map(({start,end})=>start===end?start:start+'–'+end).join(', ');
     range.replaceChildren(tr('المستويات ', 'Levels '), span);
     play.textContent = state.scores[next]
       ? tr(`راجع المستوى ${number}`, `Review level ${number}`)
@@ -264,11 +269,11 @@ export function bindJourney({id, levels}, board, renderRound) {
     const {scores, checkpoints} = state;
     const activePath = paths.length ? currentPath(state) : undefined;
     if (activePath) updatePathChoice(activePath, state);
-    const first = (activePath?.first ?? 1) - 1;
-    const last = activePath?.last ?? levels.length;
-    updateMap(map, scores.slice(first, last));
-    const buttons=levels.slice(first,last).map(({title}, offset) => {
-      const index = first + offset;
+    const numbers = activePath?.numbers ?? levels.map((_,i)=>i+1);
+    updateMap(map, numbers.map(n=>scores[n-1]));
+    const buttons=numbers.map(n => {
+      const index = n - 1;
+      const {title} = levels[index];
       const locked = !isOpen(index, state, activePath);
       const button = document.createElement('button');
       button.type = 'button';
@@ -365,7 +370,7 @@ export function bindJourney({id, levels}, board, renderRound) {
     const path = pathForLevel(level);
     const atEnd = level === (path?.last ?? levels.length) - 1;
     const allComplete = atEnd && (!path || scores.every(Boolean));
-    const pathComplete = path && atEnd && scores.slice(path.first - 1, path.last).every(Boolean);
+    const pathComplete = path && atEnd && path.numbers.every(n=>scores[n-1]);
     const total = totalStars();
     result.querySelector('h2').textContent = allComplete
       ? tr('أكملت مستويات اللعبة!', `You finished all ${levels.length} levels!`)
@@ -404,7 +409,10 @@ export function bindJourney({id, levels}, board, renderRound) {
   }
 
   document.querySelectorAll('[data-level-menu]').forEach((button) => button.addEventListener('click', () => showMap()));
-  nextLevel.addEventListener('click', () => start(level + 1));
+  nextLevel.addEventListener('click', () => {
+    const numbers = pathForLevel(level)?.numbers;
+    start(numbers ? numbers[numbers.indexOf(level+1)+1]-1 : level+1);
+  });
   result.querySelector('[data-level-replay]').addEventListener('click', () => start(level, true));
   window.addEventListener('pagehide', stopSpeech);
   window.addEventListener('pageshow', (event) => { if (event.persisted && !map.hidden) showMap(false); });

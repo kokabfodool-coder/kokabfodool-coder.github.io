@@ -38,8 +38,8 @@ if (root) {
       const path = pathsForGame(id).find(candidate => candidate.age === age);
       if (!path) continue;
       const {scores} = scoresFor(id, gameCounts.get(id), profile.id);
-      const count = path.last - path.first + 1;
-      const completed = scores.slice(path.first - 1, path.last).filter(Boolean).length;
+      const count = path.numbers.length;
+      const completed = path.numbers.map(n=>scores[n-1]).filter(Boolean).length;
       total += count;
       done += completed;
       const item = element('article', '', 'age-journey-card');

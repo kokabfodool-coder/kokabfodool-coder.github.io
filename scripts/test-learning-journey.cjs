@@ -59,20 +59,21 @@ const {resolve} = require('node:path');
     const plan=buildLearningPlan(age,curriculum);
     assert.equal(new Set(plan.missions.map(m=>m.id)).size,3);
     for(const game of curriculum){
-      assert.equal(game.paths.at(-1).last,gameCounts.get(game.id));
+      assert.equal(new Set(game.paths.flatMap(p=>p.numbers)).size,gameCounts.get(game.id));
       const path=game.paths.find(p=>p.age===age);
       if(!path){assert.equal(buildLearningPlan(age,[game]).missions.length,0);continue}
-      for(let level=path.first;level<=path.last;level++){
+      for(const level of path.numbers){
         const scores=Array(gameCounts.get(game.id)).fill(3);
         scores[level-1]=0;
         const one=buildLearningPlan(age,[{...game,scores}]);
         assert.equal(one.missions[0].nextLevel,level);
-        assert(level===path.first || scores[level-2]>0);
-        assert.equal(one.report.reduce((n,a)=>n+a.stars,0),(path.last-path.first)*3);
+        assert(level===path.first || scores[path.numbers[path.numbers.indexOf(level)-1]-1]>0);
+        assert.equal(one.report.reduce((n,a)=>n+a.stars,0),(path.numbers.length-1)*3);
         checked++;
       }
     }
   }
+  assert.equal(checked,500);
   console.log('PASS: every curriculum level',checked);
   console.log('PASS: learning journeys, next unlocked level, age filtering, parent metrics, data integrity');
 })().catch(err=>{console.error(err);process.exitCode=1});

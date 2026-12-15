@@ -94,16 +94,69 @@ const curriculum = {
   },
 };
 
+// Appended levels keep the original score and checkpoint indices stable.
+const extensions = {
+  "counting": {
+    "3-5": [ 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+    "8-10": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+  },
+  "memory": {
+    "3-5": [ 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  },
+  "puzzle": {
+    "3-5": [ 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  },
+  "spot-differences": {
+    "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  },
+  "english-abc": {
+    "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25]
+  },
+  "letter-hunt": {
+    "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25]
+  },
+  "sound-quiz": {
+    "3-5": [ 13, 14, 15, 16, 17, 18, 19, 20]
+  },
+  "code-robo": {
+    "3-5": [ 25, 26, 27, 28, 29, 30, 31, 32]
+  },
+  "planet-engineer": {
+    "3-5": [ 20, 21, 22, 23, 24, 25, 26, 27]
+  },
+  "robo-lab": {
+    "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25],
+    "8-10": [ 26, 27, 28, 29, 30, 31, 32, 33]
+  },
+  "lumaa-clock": {
+    "8-10": [ 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  },
+  "world-mishaal": {
+    "8-10": [ 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  "space-journey": {
+    "8-10": [ 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
+  "grand-challenge": {
+    "8-10": [ 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+  },
+  "fudool-shop": {
+    "8-10": [ 21, 22, 23, 24, 25, 26, 27, 28]
+  }
+};
+
 export function pathsForGame(id) {
   let first = 1;
   return Object.entries(curriculum[id] ?? {}).map(([age, [last, ar, en]]) => {
-    const path = {age, first, last, ar, en};
+    const numbers = Array.from({length:last-first+1}, (_,i)=>first+i)
+      .concat(extensions[id]?.[age] ?? []);
+    const path = {age, first, last:numbers.at(-1), numbers, ar, en};
     first = last + 1;
     return path;
   });
 }
 
-export const gameCounts = new Map(Object.keys(curriculum).map(id => [id, pathsForGame(id).at(-1).last]));
+export const gameCounts = new Map(Object.keys(curriculum).map(id => [id, Math.max(...pathsForGame(id).map(p=>p.last))]));
 
 export function ageLabel(age, ar) {
   const span = age.replace('-', '–');
@@ -120,11 +173,12 @@ export function recommendedAge(profile) {
 }
 
 export function includesLevel(path, index) {
-  return index >= path.first - 1 && index < path.last;
+  return path.numbers.includes(index+1);
 }
 
 export function nextPathLevel(path, scores) {
-  for (let index = path.first - 1; index < path.last; index++) {
+  for (const number of path.numbers) {
+    const index = number - 1;
     if (!scores[index]) return index;
   }
   return path.first - 1;
