@@ -1,276 +1,748 @@
 {
   "source": "https://www.youtube.com/@kokabfodool/shorts",
-  "checkedOn": "2026-11-22",
+  "checkedOn": "2026-12-15",
   "items": [
+    {
+      "id": "Jlwx8Uaemw4",
+      "title": "⭐ تعلّم حرف التاء بالضمة «تُ» مع لُمعة 🍎 | تُ مثل تُفَّاحَةٌ 🌈 #Shorts",
+      "url": "https://www.youtube.com/shorts/Jlwx8Uaemw4",
+      "image": "/assets/channel/Jlwx8Uaemw4.jpg",
+      "en": "Tā with damma · تُفّاحة (apple)"
+    },
+    {
+      "id": "6_PfpHXXK8o",
+      "title": "ماذا لو اختفت حقوقي؟ 🌍 | حقوق الطفل | كوكب فضول – ماذا لو؟",
+      "url": "https://www.youtube.com/shorts/6_PfpHXXK8o",
+      "image": "/assets/channel/6_PfpHXXK8o.jpg",
+      "en": "What if my rights disappeared?"
+    },
+    {
+      "id": "ZdK2GLpUzEk",
+      "title": "🌞😱 ماذا لو ظهرت شمس ثانية في السماء؟! 🌞 | لماذا أصبح للطفل ظلان؟ 🌍 #Shorts",
+      "url": "https://www.youtube.com/shorts/ZdK2GLpUzEk",
+      "image": "/assets/channel/ZdK2GLpUzEk.jpg",
+      "en": "What if we had two suns?"
+    },
+    {
+      "id": "2LKctrQ0hGs",
+      "title": "⭐ Learn Number 5 with Lumaa! 🌸 | Count Five Colorful Flowers 🌈 | Numbers for Kids #Shorts",
+      "url": "https://www.youtube.com/shorts/2LKctrQ0hGs",
+      "image": "/assets/channel/2LKctrQ0hGs.jpg",
+      "en": "Count to five with Lumaa"
+    },
+    {
+      "id": "QsMdUj_rjwc",
+      "title": "🦘😱 من يحمل صغيره في جيب طبيعي؟ 🔍 لغز حيوان مذهل مع فضّول! #Shorts",
+      "url": "https://www.youtube.com/shorts/QsMdUj_rjwc",
+      "image": "/assets/channel/QsMdUj_rjwc.jpg",
+      "en": "Who carries a baby in a pouch?"
+    },
+    {
+      "id": "4JjP_TJ52C0",
+      "title": "⭐ تعلّم حرف الباء بالضمة «بُ» مع لُمعة 🍊 | بُ مثل بُرْتُقَالَةٌ 🌈 #Shorts",
+      "url": "https://www.youtube.com/shorts/4JjP_TJ52C0",
+      "image": "/assets/channel/4JjP_TJ52C0.jpg",
+      "en": "Bā with damma · بُرتقالة (orange)"
+    },
+    {
+      "id": "k949Rd-Jz1k",
+      "title": "🥚😱 لماذا تطفو بيضة وتغرق أخرى؟ 🤖 تجربة الماء والملح مع روبو! #Shorts",
+      "url": "https://www.youtube.com/shorts/k949Rd-Jz1k",
+      "image": "/assets/channel/k949Rd-Jz1k.jpg",
+      "en": "Why does one egg float and another sink?"
+    },
+    {
+      "id": "R-rZ1tdhHvY",
+      "title": "🌍😱 ماذا لو توقفت الأرض عن الدوران؟ ☀️🌙 | سرّ الليل والنهار! 🚀 #Shorts",
+      "url": "https://www.youtube.com/shorts/R-rZ1tdhHvY",
+      "image": "/assets/channel/R-rZ1tdhHvY.jpg",
+      "en": "What if Earth stopped spinning?"
+    },
+    {
+      "id": "f2ErKYQG-vw",
+      "title": "⭐ تعلّم حرف الألف بالضمة «أُ» مع لُمعة 🎠 | أُ مثل أُرْجُوحَةٌ 🌈 #Shorts",
+      "url": "https://www.youtube.com/shorts/f2ErKYQG-vw",
+      "image": "/assets/channel/f2ErKYQG-vw.jpg",
+      "en": "Alif with damma · أُرجوحة (swing)"
+    },
+    {
+      "id": "Sd6s7BVi6K4",
+      "title": "🐴 Learn Letter H with Lumaa! ⭐ | H is for Horse 🌈 | English Alphabet for Kids #Shorts",
+      "url": "https://www.youtube.com/shorts/Sd6s7BVi6K4",
+      "image": "/assets/channel/Sd6s7BVi6K4.jpg",
+      "en": "H is for Horse"
+    },
+    {
+      "id": "Djt8HoHsrEM",
+      "title": "🤖🫧 هل يرقص الزبيب في الماء؟ 😱 تجربة علمية مذهلة مع روبو! #Shorts",
+      "url": "https://www.youtube.com/shorts/Djt8HoHsrEM",
+      "image": "/assets/channel/Djt8HoHsrEM.jpg",
+      "en": "Can raisins dance in water?"
+    },
+    {
+      "id": "DSvP_19JG1E",
+      "title": "🦎 من الحيوان الذي يغيّر لونه؟ 😱🌈 | لغز مذهل مع فضّول! 🔍 #Shorts",
+      "url": "https://www.youtube.com/shorts/DSvP_19JG1E",
+      "image": "/assets/channel/DSvP_19JG1E.jpg",
+      "en": "Which animal changes colour?"
+    },
+    {
+      "id": "pT14huKRg6k",
+      "title": "⭐ تعلّم حرف الياء يَ مع لُمعة ✋ | يَ مثل يَدٌ 🌈 الحروف العربية للأطفال #Shorts",
+      "url": "https://www.youtube.com/shorts/pT14huKRg6k",
+      "image": "/assets/channel/pT14huKRg6k.jpg",
+      "en": "Yā · يَد (hand)"
+    },
+    {
+      "id": "r0hmfCtfQHI",
+      "title": "⏳ ماذا لو عاد الزمن إلى الوراء؟ 😱🔄 | مكعبات تتحرك بالعكس! 🧩 #Shorts",
+      "url": "https://www.youtube.com/shorts/r0hmfCtfQHI",
+      "image": "/assets/channel/r0hmfCtfQHI.jpg",
+      "en": "What if time went backwards?"
+    },
+    {
+      "id": "zcCUh5pp0Es",
+      "title": "🐐 Learn Letter G with Lumaa! ⭐ | G is for Goat 🌈 | English Alphabet for Kids #Shorts",
+      "url": "https://www.youtube.com/shorts/zcCUh5pp0Es",
+      "image": "/assets/channel/zcCUh5pp0Es.jpg",
+      "en": "G is for Goat"
+    },
+    {
+      "id": "i9mthF17ImE",
+      "title": "🦫 من يبني سدًّا في النهر؟ 😱🌊 | لغز حيوان مهندس! 🔍 خمّن مع فضّول #Shorts",
+      "url": "https://www.youtube.com/shorts/i9mthF17ImE",
+      "image": "/assets/channel/i9mthF17ImE.jpg",
+      "en": "Who builds a dam in the river?"
+    },
+    {
+      "id": "7I4URrGAve0",
+      "title": "زياد والعسل المشترك | قصة للأطفال عن المشاركة | حكايات كوكب فضول",
+      "url": "https://www.youtube.com/shorts/7I4URrGAve0",
+      "image": "/assets/channel/7I4URrGAve0.jpg",
+      "en": "Ziad shares the honey"
+    },
+    {
+      "id": "04H8DQDVpU0",
+      "title": "🌹 تعلّم حرف الواو بالفتحة (وَ) مع لُمعة ⭐ | وَ مثل وَرْدَةٌ 🌈 #Shorts",
+      "url": "https://www.youtube.com/shorts/04H8DQDVpU0",
+      "image": "/assets/channel/04H8DQDVpU0.jpg",
+      "en": "Wāw · وَردة (rose)"
+    },
+    {
+      "id": "WCNzfgyXF7U",
+      "title": "العنكبوت الصغير ونجمة الشبكة ✨ قصة أطفال عن الصبر | كوكب فضول",
+      "url": "https://www.youtube.com/shorts/WCNzfgyXF7U",
+      "image": "/assets/channel/WCNzfgyXF7U.jpg",
+      "en": "The little spider and the star in the web"
+    },
+    {
+      "id": "c_Y5g3tgPNU",
+      "title": "سالم والنجمة الصغيرة 🌟 قصة قبل النوم للأطفال | كوكب فضول",
+      "url": "https://www.youtube.com/shorts/c_Y5g3tgPNU",
+      "image": "/assets/channel/c_Y5g3tgPNU.jpg",
+      "en": "Salem and the little star"
+    },
+    {
+      "id": "j2Uuda-f794",
+      "title": "🎈 كيف يطير البالون دون أجنحة؟ 😱🚀 | تجربة الصاروخ مع روبو 🤖 #Shorts",
+      "url": "https://www.youtube.com/shorts/j2Uuda-f794",
+      "image": "/assets/channel/j2Uuda-f794.jpg",
+      "en": "How can a balloon fly without wings?"
+    },
+    {
+      "id": "1WdVtAJMGoA",
+      "title": "🌙 لماذا يبدو القمر وكأنه يتبعنا؟ 😱 | سرّ غريب ستكتشفه! 🔍 | ماذا لو؟ #Shorts",
+      "url": "https://www.youtube.com/shorts/1WdVtAJMGoA",
+      "image": "/assets/channel/1WdVtAJMGoA.jpg",
+      "en": "Why does the Moon seem to follow us?"
+    },
+    {
+      "id": "gfISEI0h81Q",
+      "title": "🎈 Learn Number 4 with Lumaa! ⭐ | FOUR Colorful Balloons 🌈 | Numbers for Kids #Shorts",
+      "url": "https://www.youtube.com/shorts/gfISEI0h81Q",
+      "image": "/assets/channel/gfISEI0h81Q.jpg",
+      "en": "Four colourful balloons"
+    },
+    {
+      "id": "PhEWps0lSO8",
+      "title": "💧 هل ستبتلّ هذه الورقة؟ 😱🌿 | تجربة ماء مدهشة مع فضّول! 🔍 #Shorts",
+      "url": "https://www.youtube.com/shorts/PhEWps0lSO8",
+      "image": "/assets/channel/PhEWps0lSO8.jpg",
+      "en": "Will the paper get wet?"
+    },
+    {
+      "id": "6T3JzFqsviQ",
+      "title": "🐟 Learn Letter F with Lumaa! ⭐ | F is for Fish 🌈 | English Alphabet for Kids #Shorts",
+      "url": "https://www.youtube.com/shorts/6T3JzFqsviQ",
+      "image": "/assets/channel/6T3JzFqsviQ.jpg",
+      "en": "F is for Fish"
+    },
+    {
+      "id": "4K7qeooubgs",
+      "title": "🤖🦖 لماذا يكبر الظل؟ 😱🔦 | تجربة علمية مذهلة مع روبو | كوكب فضول #Shorts",
+      "url": "https://www.youtube.com/shorts/4K7qeooubgs",
+      "image": "/assets/channel/4K7qeooubgs.jpg",
+      "en": "Why does a shadow grow?"
+    },
+    {
+      "id": "tDMb7d2thYg",
+      "title": "🎁 حرف الهاء بالفتحة (هَ) ⭐ | هَ مثل هَدِيَّةٌ مع لُمعة 🌈 | الحروف المرحة #Shorts",
+      "url": "https://www.youtube.com/shorts/tDMb7d2thYg",
+      "image": "/assets/channel/tDMb7d2thYg.jpg",
+      "en": "Hā · هَديّة (gift)"
+    },
+    {
+      "id": "3g2H90Z8xZ0",
+      "title": "🧁 أين اختفت كعكة زيزو؟ 😱🚂 | لغز الكعكة الهاربة | حكايات كوكب فضول #Shorts",
+      "url": "https://www.youtube.com/shorts/3g2H90Z8xZ0",
+      "image": "/assets/channel/3g2H90Z8xZ0.jpg",
+      "en": "Where did Zizo’s cupcake go?"
+    },
+    {
+      "id": "u0Ipzhhtu64",
+      "title": "⭐ تعلّم الرقم 9 مع لُمعة! 🌈 | تِسْعَةٌ و9 كرات ملوّنة 🔴 | الأرقام المرحة #Shorts",
+      "url": "https://www.youtube.com/shorts/u0Ipzhhtu64",
+      "image": "/assets/channel/u0Ipzhhtu64.jpg",
+      "en": "The number 9 with nine balls"
+    },
+    {
+      "id": "tHdw0NbFtPc",
+      "title": "🌳 ماذا لو أصبحت التربة شفافة؟ 😱 | عالم سري تحت أقدامنا! 🔍 | كوكب فضول #Shorts",
+      "url": "https://www.youtube.com/shorts/tHdw0NbFtPc",
+      "image": "/assets/channel/tHdw0NbFtPc.jpg",
+      "en": "What if soil were transparent?"
+    },
+    {
+      "id": "yzD2zafwmls",
+      "title": "⭐ Learn Letter E! 🥚🐣 | E is for Egg | English Alphabet with Lumaa 🌈 #Shorts",
+      "url": "https://www.youtube.com/shorts/yzD2zafwmls",
+      "image": "/assets/channel/yzD2zafwmls.jpg",
+      "en": "E is for Egg"
+    },
+    {
+      "id": "f3wzCNgIxW0",
+      "title": "🦋 من يتذوّق بقدميه؟ 😱🔍 | حقيقة مذهلة عن الفراشات | خمّن مع فضّول! #Shorts",
+      "url": "https://www.youtube.com/shorts/f3wzCNgIxW0",
+      "image": "/assets/channel/f3wzCNgIxW0.jpg",
+      "en": "Who tastes with their feet?"
+    },
+    {
+      "id": "F8snOPAAUvU",
+      "title": "🐯 تعلّم حرف النون بالفتحة (نَ) مع لُمعة ⭐ | نَ مثل نَمِرٌ | الحروف المرحة #Shorts",
+      "url": "https://www.youtube.com/shorts/F8snOPAAUvU",
+      "image": "/assets/channel/F8snOPAAUvU.jpg",
+      "en": "Nūn · نَمِر (tiger)"
+    },
     {
       "id": "OvsQeJWUZLI",
       "title": "🤖🥁 لماذا تقفز حبات الأرز؟ 😲 | تجربة الاهتزاز والصوت مع روبو | كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/OvsQeJWUZLI",
-      "image": "/assets/shorts/OvsQeJWUZLI.webp"
+      "image": "/assets/shorts/OvsQeJWUZLI.webp",
+      "en": "Why do rice grains jump?"
     },
     {
       "id": "riKntrXWCt4",
       "title": "🌧️ تعلّم حرف الميم بالفتحة (مَ) مع لُمعة ⭐ | مَ مثل مَطَرٌ | الحروف المرحة #Shorts",
       "url": "https://www.youtube.com/shorts/riKntrXWCt4",
-      "image": "/assets/shorts/riKntrXWCt4.webp"
+      "image": "/assets/shorts/riKntrXWCt4.webp",
+      "en": "Mīm · مَطَر (rain)"
     },
     {
       "id": "fJzqUUsrQ2w",
       "title": "🐝 من يصنع العسل؟ 🍯🤔 | خمّن مع فضّول! 🔍 | ألغاز علمية ممتعة للأطفال #Shorts",
       "url": "https://www.youtube.com/shorts/fJzqUUsrQ2w",
-      "image": "/assets/shorts/fJzqUUsrQ2w.webp"
+      "image": "/assets/shorts/fJzqUUsrQ2w.webp",
+      "en": "Who makes honey?"
     },
     {
       "id": "0uw8ovsOPAs",
       "title": "⭐ تعلّم الرقم 8 مع لُمعة! 🌈 | ثمانية مكعبات ملوّنة 🧩 | الأرقام المرحة – كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/0uw8ovsOPAs",
-      "image": "/assets/shorts/0uw8ovsOPAs.webp"
+      "image": "/assets/shorts/0uw8ovsOPAs.webp",
+      "en": "The number 8 with eight blocks"
     },
     {
       "id": "1QUXvFqehiI",
       "title": "⭐ Learn Letter D with Lumaa! 🥁 | D is for Drum | English Alphabet for Kids #Shorts",
       "url": "https://www.youtube.com/shorts/1QUXvFqehiI",
-      "image": "/assets/shorts/1QUXvFqehiI.webp"
+      "image": "/assets/shorts/1QUXvFqehiI.webp",
+      "en": "D is for Drum"
     },
     {
       "id": "roJ9qoC9Or8",
       "title": "⭐ حرف اللام بالفتحة (لَ) 🍋 | لَ مثل لَيْمُونَةٌ مع لُمعة 🌈 | الحروف المرحة – كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/roJ9qoC9Or8",
-      "image": "/assets/shorts/roJ9qoC9Or8.webp"
+      "image": "/assets/shorts/roJ9qoC9Or8.webp",
+      "en": "Lām · لَيمون (lemon)"
     },
     {
       "id": "UabtR6tQMQg",
       "title": "🔢 تعلّم الرقم 3 بالإنجليزية | Number THREE 3 🌟 | كوكب فضول 🚀 #Shorts",
       "url": "https://www.youtube.com/shorts/UabtR6tQMQg",
-      "image": "/assets/shorts/UabtR6tQMQg.webp"
+      "image": "/assets/shorts/UabtR6tQMQg.webp",
+      "en": "Learn the number three"
     },
     {
       "id": "frhEsQLOgf8",
       "title": "🔍 من يطرق الشجرة بمنقاره؟ 🐦🌳 | خمّن مع فضّول! | ألغاز ومعلومات علمية للأطفال #Shorts",
       "url": "https://www.youtube.com/shorts/frhEsQLOgf8",
-      "image": "/assets/shorts/frhEsQLOgf8.webp"
+      "image": "/assets/shorts/frhEsQLOgf8.webp",
+      "en": "Who taps a tree with a beak?"
     },
     {
       "id": "66JjZQzDRk4",
       "title": "⭐ Learn Letter C with Lumaa! 🐱 | C is for Cat | English Alphabet for Kids #Shorts",
       "url": "https://www.youtube.com/shorts/66JjZQzDRk4",
-      "image": "/assets/shorts/66JjZQzDRk4.webp"
+      "image": "/assets/shorts/66JjZQzDRk4.webp",
+      "en": "C is for Cat"
     },
     {
       "id": "5hqEMRTGnfE",
       "title": "🌬️ ماذا لو اختفت الرياح فجأة؟ 😱 | سرّ طاحونة الهواء | كوكب فضول #Shorts #كوكب_فضول",
       "url": "https://www.youtube.com/shorts/5hqEMRTGnfE",
-      "image": "/assets/shorts/5hqEMRTGnfE.webp"
+      "image": "/assets/shorts/5hqEMRTGnfE.webp",
+      "en": "What if the wind disappeared?"
     },
     {
       "id": "eot4Gsx5Lq8",
       "title": "🐘 الفيل الذي أراد الطيران! 🐤 | قصة عن الثقة بالنفس وتقبّل الذات | حكايات كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/eot4Gsx5Lq8",
-      "image": "/assets/shorts/eot4Gsx5Lq8.webp"
+      "image": "/assets/shorts/eot4Gsx5Lq8.webp",
+      "en": "The elephant who wanted to fly"
     },
     {
       "id": "AUW9qH7mM_U",
       "title": "⭐ تعلّم حرف الكاف (كَ) مع لُمعة 🎂 | كَ مثل كَعْكَة | الحروف المرحة – كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/AUW9qH7mM_U",
-      "image": "/assets/shorts/AUW9qH7mM_U.webp"
+      "image": "/assets/shorts/AUW9qH7mM_U.webp",
+      "en": "Kāf · كَعكة (cake)"
     },
     {
       "id": "LzhHW6pEuwU",
       "title": "من فكرة إلى منصة تعليمية متكاملة بالذكاء الاصطناعي | كوكب فضول × Hassn Editor",
       "url": "https://www.youtube.com/shorts/LzhHW6pEuwU",
-      "image": "/assets/shorts/LzhHW6pEuwU.webp"
+      "image": "/assets/shorts/LzhHW6pEuwU.webp",
+      "en": "Making Kokab Fodool with AI"
     },
     {
       "id": "xQ_K0rDi2a4",
       "title": "🌍 اكتشف كوكب فضول! عالم من اللعب والتعلّم والقصص للأطفال 🚀 #Shorts",
       "url": "https://www.youtube.com/shorts/xQ_K0rDi2a4",
-      "image": "/assets/shorts/xQ_K0rDi2a4.webp"
+      "image": "/assets/shorts/xQ_K0rDi2a4.webp",
+      "en": "Explore games, stories and learning"
     },
     {
       "id": "qSvypgTR8Ho",
-      "title": "⭐ Learn Letter B with Lumaa! ⚽ | B is for Ball | English Alphabet for Kids | Kawkab Fudool",
+      "title": "⭐ Learn Letter B with Lumaa! ⚽ | B is for Ball | English Alphabet for Kids | Kokab Fodool",
       "url": "https://www.youtube.com/shorts/qSvypgTR8Ho",
-      "image": "/assets/shorts/qSvypgTR8Ho.webp"
+      "image": "/assets/shorts/qSvypgTR8Ho.webp",
+      "en": "B is for Ball"
     },
     {
       "id": "vD5yBVT9Kgc",
       "title": "لماذا يطفو الزيت فوق الماء؟ 🧪 | مختبر روبو | تجارب علمية للأطفال | كوكب فضول #تعليم_الأطفال #كوكب_فض",
       "url": "https://www.youtube.com/shorts/vD5yBVT9Kgc",
-      "image": "/assets/shorts/vD5yBVT9Kgc.webp"
+      "image": "/assets/shorts/vD5yBVT9Kgc.webp",
+      "en": "Why does oil float on water?"
     },
     {
       "id": "DcAX40DhFGc",
       "title": "حرف القاف قَ 🌙 قَ قَمَرٌ جَمِيلٌ | تعليم الحروف العربية للأطفال | كوكب فضول #كوكب_فضول",
       "url": "https://www.youtube.com/shorts/DcAX40DhFGc",
-      "image": "/assets/shorts/DcAX40DhFGc.webp"
+      "image": "/assets/shorts/DcAX40DhFGc.webp",
+      "en": "Qāf · قَمَر (moon)"
     },
     {
       "id": "X2LcA0C9j2s",
       "title": "من يحمل بيته فوق ظهره؟ 🐌🤔 | خمّن مع فضول | ألغاز ممتعة للأطفال #shorts #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/X2LcA0C9j2s",
-      "image": "/assets/shorts/X2LcA0C9j2s.webp"
+      "image": "/assets/shorts/X2LcA0C9j2s.webp",
+      "en": "Who carries a home on their back?"
     },
     {
       "id": "xB-xvXUslNE",
-      "title": "⭐ تعلّم الرقم 7 مع لُمعة! 🎈🌈 | سبعة بالونات ملوّنة | الأرقام المرحة – كوكب فضول #Shorts  #كوكب_فضول",
+      "title": "⭐ تعلّم الرقم 7 مع لُمعة! 🎈🌈 | سبعة بالونات ملوّنة | الأرقام المرحة – كوكب فضول #Shorts #كوكب_فضول",
       "url": "https://www.youtube.com/shorts/xB-xvXUslNE",
-      "image": "/assets/shorts/xB-xvXUslNE.webp"
+      "image": "/assets/shorts/xB-xvXUslNE.webp",
+      "en": "The number 7 with seven balloons"
     },
     {
       "id": "rB8l4Gc-pv4",
       "title": "⭐ Learn Letter A with Lumaa! 🍎 | A is for Apple | English Alphabet for Kids #Shorts",
       "url": "https://www.youtube.com/shorts/rB8l4Gc-pv4",
-      "image": "/assets/shorts/rB8l4Gc-pv4.webp"
+      "image": "/assets/shorts/rB8l4Gc-pv4.webp",
+      "en": "A is for Apple"
     },
     {
       "id": "BEX4F8zhbxY",
       "title": "🦊🦔 مظلّة الصداقة ☔🌈 | حكاية الثعلب والقنفذ عن المشاركة والمحبة | حكايات كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/BEX4F8zhbxY",
-      "image": "/assets/shorts/BEX4F8zhbxY.webp"
+      "image": "/assets/shorts/BEX4F8zhbxY.webp",
+      "en": "The umbrella of friendship"
     },
     {
       "id": "zSjE_EsA4bk",
       "title": "⭐ تعلّم حرف الفاء (فَ) مع لُمعة 🦋🌈 | فَ مثل فَرَاشَة | كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/zSjE_EsA4bk",
-      "image": "/assets/shorts/zSjE_EsA4bk.webp"
+      "image": "/assets/shorts/zSjE_EsA4bk.webp",
+      "en": "Fā · فَراشة (butterfly)"
     },
     {
       "id": "zih5X4AxPpE",
       "title": "⭐ Learn Number 2 with Lumaa! 🍎🍏 | Count Two Apples | English Numbers for Kids #Shorts",
       "url": "https://www.youtube.com/shorts/zih5X4AxPpE",
-      "image": "/assets/shorts/zih5X4AxPpE.webp"
+      "image": "/assets/shorts/zih5X4AxPpE.webp",
+      "en": "Count two apples"
     },
     {
       "id": "HYMWHsp4t8k",
       "title": "🐰🦋 الأرنب والفراشة | حكاية قصيرة عن اللطف والصداقة 💛 | حكايات كوكب فضول #Shorts #تعليم_الأطفال #كوكب",
       "url": "https://www.youtube.com/shorts/HYMWHsp4t8k",
-      "image": "/assets/shorts/HYMWHsp4t8k.webp"
+      "image": "/assets/shorts/HYMWHsp4t8k.webp",
+      "en": "The rabbit and the butterfly"
     },
     {
       "id": "4-3Upr5HF60",
       "title": "⭐ تعلّم حرف الغين (غَ) مع لُمعة ☁️🌧️ | غَ مثل غَيْمَة | كوكب فضول🌍 #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/4-3Upr5HF60",
-      "image": "/assets/shorts/4-3Upr5HF60.webp"
+      "image": "/assets/episode-ghayn-cloud.webp",
+      "en": "Arabic letter Ghayn with a cloud"
     },
     {
       "id": "vVaVshhfnq0",
       "title": "☔🦊 المظلّة الصغيرة ❤️ | قصة مؤثرة عن اللطف والصداقة 🐰✨",
       "url": "https://www.youtube.com/shorts/vVaVshhfnq0",
-      "image": "/assets/shorts/vVaVshhfnq0.webp"
+      "image": "/assets/episode-little-umbrella.webp",
+      "en": "The Little Umbrella"
     },
     {
       "id": "e5KbHoivCWk",
       "title": "🍎 | Learn Number 1 with Lumaa! 🔢",
       "url": "https://www.youtube.com/shorts/e5KbHoivCWk",
-      "image": "/assets/shorts/e5KbHoivCWk.webp"
+      "image": "/assets/cover-one-apple.webp",
+      "en": "Number 1 in English with Lumaa"
     },
     {
       "id": "qnEde0jGrnU",
       "title": "⭐ تعلّم حرف العين (عَ) مع لُمعة 🍯 | عَ مثل عَسَلٌ 😍🌈 | الحروف المرحة #Shorts #كوكب_فضول #تعليم",
       "url": "https://www.youtube.com/shorts/qnEde0jGrnU",
-      "image": "/assets/shorts/qnEde0jGrnU.webp"
+      "image": "/assets/cover-ayn-honey.webp",
+      "en": "Arabic letter Ayn with honey"
     },
     {
       "id": "Nm9QX3-qxKw",
       "title": "🦇😱 من ينام بالمقلوب؟! 🔍 خمّن مع فضّول! 🤔🌙 | كوكب فضول #Shorts #تعليم_الأطفال #kidslearning",
       "url": "https://www.youtube.com/shorts/Nm9QX3-qxKw",
-      "image": "/assets/shorts/Nm9QX3-qxKw.webp"
+      "image": "/assets/cover-upside-down-bat.webp",
+      "en": "Which animal rests upside down?"
     },
     {
       "id": "H0AL7Pdhr3o",
       "title": "🌈😱 ماذا لو اختفت الألوان فجأة؟! 🎨🌍 | هل سيصبح العالم رماديًا؟ #Shorts",
       "url": "https://www.youtube.com/shorts/H0AL7Pdhr3o",
-      "image": "/assets/shorts/H0AL7Pdhr3o.webp"
+      "image": "/assets/cover-no-colors.webp",
+      "en": "What if colors disappeared?"
     },
     {
       "id": "TnQ10RWGRsI",
       "title": "⭐ تعلّم حرف الظاء (ظَ) مع لُمعة 🦌✨ | ظَ مثل ظَبْي | كوكب فضول 🌍 #Shorts",
       "url": "https://www.youtube.com/shorts/TnQ10RWGRsI",
-      "image": "/assets/shorts/TnQ10RWGRsI.webp"
+      "image": "/assets/cover-dhaa-gazelle.webp",
+      "en": "Arabic letter Ẓaa with a gazelle"
     },
     {
       "id": "yXmpA69rxEc",
       "title": "⭐ تعلّم الرقم 6 مع لُمعة! 🔢🌈 | 6 مكعبات ملوّنة 🎲 | كوكب فضول #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/yXmpA69rxEc",
-      "image": "/assets/shorts/yXmpA69rxEc.webp"
+      "image": "/assets/cover-six-cubes.webp",
+      "en": "Arabic number 6 with six cubes"
     },
     {
       "id": "Aiz60B01vcI",
       "title": "🤖⚽ من يسقط أولًا: الكرة أم الريشة؟ 🪶😱 | تجربة مذهلة مع روبو! #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/Aiz60B01vcI",
-      "image": "/assets/shorts/Aiz60B01vcI.webp"
+      "image": "/assets/cover-ball-and-feather.webp",
+      "en": "Which falls first, the ball or the feather?"
     },
     {
       "id": "BnabqGFZzCs",
       "title": "😱 ماذا لو اختفى الاحتكاك فجأة؟ 🛝💨 | هل ستستطيع المشي؟ 🌍 #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/BnabqGFZzCs",
-      "image": "/assets/shorts/BnabqGFZzCs.webp"
+      "image": "/assets/cover-no-friction.webp",
+      "en": "What if friction disappeared?"
     },
     {
       "id": "zeZBg1S93_E",
       "title": "🦚 حرف الطاء (طَ) مع لُمعة ⭐ | طَ مثل طَاوُوس 🌈 | كوكب فضول #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/zeZBg1S93_E",
-      "image": "/assets/shorts/zeZBg1S93_E.webp"
+      "image": "/assets/cover-taa-peacock.webp",
+      "en": "Arabic letter Ṭaa with a peacock"
     },
     {
       "id": "VPa1LDB_J4c",
       "title": "🐙 من لديه ثلاثة قلوب؟ ❤️❤️❤️ 😱 | لغز مذهل مع فضّول! 🔍 #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/VPa1LDB_J4c",
-      "image": "/assets/shorts/VPa1LDB_J4c.webp"
+      "image": "/assets/cover-three-hearts.webp",
+      "en": "Which animal has three hearts?"
     },
     {
       "id": "VfjJiqpRp-U",
       "title": "🤖 لماذا يهرب الفلفل من الصابون؟ 😱💧 | تجربة روبو العجيبة! 🔬 #Shorts #كوكب_فضول #تعليم_الأطفال",
       "url": "https://www.youtube.com/shorts/VfjJiqpRp-U",
-      "image": "/assets/shorts/VfjJiqpRp-U.webp"
+      "image": "/assets/cover-pepper-and-soap.webp",
+      "en": "Why does pepper move when soap touches water?"
     },
     {
       "id": "F1sTTH8vteM",
       "title": "⭐ تعلّم الرقم 5 مع لُمعة! 🌟 | هيا نعدّ خمس نجوم! 🔢✨ | كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/F1sTTH8vteM",
-      "image": "/assets/shorts/F1sTTH8vteM.webp"
+      "image": "/assets/cover-five-stars.webp",
+      "en": "Arabic number 5 with five stars"
     },
     {
       "id": "H_FyyESCYQk",
       "title": "⭐ حرف الضاد (ضَ) مع لُمعة ✨ | ضَ مثل ضَوْء 💡 | كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/H_FyyESCYQk",
-      "image": "/assets/shorts/H_FyyESCYQk.webp"
+      "image": "/assets/cover-dad-light.webp",
+      "en": "Arabic letter Daad and light"
     },
     {
       "id": "Kp1oqqkNBws",
       "title": "☁️ ماذا لو استطعت المشي فوق الغيوم؟ 😱🌈 | مغامرة فوق السحاب! 🚀 #Shorts #كوكب_فضول #salmaelshimy",
       "url": "https://www.youtube.com/shorts/Kp1oqqkNBws",
-      "image": "/assets/shorts/Kp1oqqkNBws.webp"
+      "image": "/assets/cover-walking-on-clouds.webp",
+      "en": "What if you could walk on clouds?"
     },
     {
       "id": "rCzEahTDMzM",
       "title": "✨ من يضيء في الظلام دون مصباح؟ 😱🌙 | خمّن مع فضّول! 🔍 #Shorts",
       "url": "https://www.youtube.com/shorts/rCzEahTDMzM",
-      "image": "/assets/shorts/rCzEahTDMzM.webp"
+      "image": "/assets/cover-glow-in-the-dark.webp",
+      "en": "What glows in the dark?"
     },
     {
       "id": "n0XOVc6Crmo",
       "title": "🚀 حرف الصاد (صَ) مع لُمعة ⭐ | صَ مثل صاروخ! 🌟 | كوكب فضول #Shorts #تعليم_الأطفال #كوكب_فضول",
       "url": "https://www.youtube.com/shorts/n0XOVc6Crmo",
-      "image": "/assets/shorts/n0XOVc6Crmo.webp"
+      "image": "/assets/cover-saad-rocket.webp",
+      "en": "Arabic letter Saad with a rocket"
     },
     {
       "id": "_Mz15VJsvOM",
-      "title": "🔢 تعلّم الرقم 4 مع مشعال! 🎈🌈 | الأرقام المرحة للأطفال | كوكب فضول #Shorts  #تعليم_الأطفال #كوكب_فضول",
+      "title": "🔢 تعلّم الرقم 4 مع مشعال! 🎈🌈 | الأرقام المرحة للأطفال | كوكب فضول #Shorts #تعليم_الأطفال #كوكب_فضول",
       "url": "https://www.youtube.com/shorts/_Mz15VJsvOM",
-      "image": "/assets/shorts/_Mz15VJsvOM.webp"
+      "image": "/assets/cover-four-balloons.webp",
+      "en": "Arabic number 4 with four balloons"
     },
     {
       "id": "TirQBo94kK8",
       "title": "🐜 ماذا لو أصبحت بحجم نملة؟ 😱🌿 عالم عملاق ينتظرك! | كوكب فضول #Shorts",
       "url": "https://www.youtube.com/shorts/TirQBo94kK8",
-      "image": "/assets/shorts/TirQBo94kK8.webp"
+      "image": "/assets/cover-ant-size.webp",
+      "en": "What if you were the size of an ant?"
     },
     {
       "id": "4nWr0CiuEGE",
       "title": "🎈 روبو والبالون العجيب! 😱⚡ كيف يلتصق الورق بالبالون؟ 🤖 #Shorts #تعليم_الأطفال #كوكب_فضول",
       "url": "https://www.youtube.com/shorts/4nWr0CiuEGE",
-      "image": "/assets/shorts/4nWr0CiuEGE.webp"
+      "image": "/assets/cover-static-balloon.webp",
+      "en": "Why does paper stick to a balloon?"
+    },
+    {
+      "id": "9pIfFxMI9xQ",
+      "title": "⭐ حرف الشين (ش) مع لُمعة ☀️ | ش مثل شمس 🌞✨ | كوكب فضول #Shorts",
+      "url": "https://www.youtube.com/shorts/9pIfFxMI9xQ",
+      "image": "/assets/cover-sheen-sun.webp",
+      "en": "Arabic letter Sheen with the sun"
+    },
+    {
+      "id": "rOGZlgkZ-1s",
+      "title": "🌈 ماذا يخفي الضوء الأبيض؟ 😱🔍 | خمّن مع فضّول! #Shorts #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/rOGZlgkZ-1s",
+      "image": "/assets/cover-white-light.webp",
+      "en": "What is hidden in white light?"
+    },
+    {
+      "id": "MsXzLeIvUf8",
+      "title": "😱 ماذا لو اختفت الجاذبية فجأة؟ 🌍🚀 | كوكب فضول #Shorts #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/MsXzLeIvUf8",
+      "image": "/assets/cover-no-gravity.webp",
+      "en": "What if gravity disappeared?"
+    },
+    {
+      "id": "jOKUX4vNNT8",
+      "title": "⭐ حرف السين (س) مع لُمعة 🐠 | س مثل سمكة 🐟✨ | كوكب فضول #Shorts #barkhadabdi",
+      "url": "https://www.youtube.com/shorts/jOKUX4vNNT8",
+      "image": "/assets/cover-seen-fish.webp",
+      "en": "Arabic letter Seen with a fish"
+    },
+    {
+      "id": "5K5A40JKRKo",
+      "title": "🧲 واو! مع روبو 🤖 | كيف يعمل المغناطيس؟ 😲✨ #Shorts #كوكب_فضول #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/5K5A40JKRKo",
+      "image": "/assets/cover-magnets.webp",
+      "en": "How does a magnet work?"
+    },
+    {
+      "id": "9_ZCbb6oBhU",
+      "title": "🔢 تعلّم الرقم 3 مع لُمعة ⭐ | واحد، اثنان، ثلاثة! ✏️🌈 | كوكب فضول #Shorts #كوكب_فضول #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/9_ZCbb6oBhU",
+      "image": "/assets/cover-three-pencils.webp",
+      "en": "Arabic number 3 with three pencils"
+    },
+    {
+      "id": "Vb0x2xeR3R0",
+      "title": "🐘 من يختبئ خلف الستار؟ 🎭🔍 هل تستطيع التخمين؟ | خمّن مع فضّول! #Shorts",
+      "url": "https://www.youtube.com/shorts/Vb0x2xeR3R0",
+      "image": "/assets/cover-behind-the-curtain.webp",
+      "en": "Who is hiding behind the curtain?"
+    },
+    {
+      "id": "XlUZS3X_Q-s",
+      "title": "🦒 تعلّم حرف الزاي (ز) مع لُمعة ⭐ | زَ مثل زَرَافَة 🌈 | كوكب فضول #Shorts",
+      "url": "https://www.youtube.com/shorts/XlUZS3X_Q-s",
+      "image": "/assets/cover-zay-giraffe.webp",
+      "en": "Arabic letter Zay with a giraffe"
+    },
+    {
+      "id": "KH2yEk3uOXI",
+      "title": "🧊 لماذا يذوب الثلج؟ 💧🤖 اكتشف السر مع روبو! | كوكب فضول #Shorts #كوكب_فضول #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/KH2yEk3uOXI",
+      "image": "/assets/cover-melting-ice.webp",
+      "en": "Why does ice melt?"
+    },
+    {
+      "id": "NgMmrN91IWw",
+      "title": "🍞 تعلّم حرف الراء (ر) مع لُمعة ⭐ | رَ مثل رَغِيف 🌈 | كوكب فضول #Shorts #كوكب_فضول #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/NgMmrN91IWw",
+      "image": "/assets/cover-raa-bread.webp",
+      "en": "Arabic letter Raa with a loaf of bread"
+    },
+    {
+      "id": "Jkgz1wLJ_Wk",
+      "title": "🐾 من ترك هذه الآثار؟ 🔍🐰 هل تستطيع اكتشاف الحيوان؟ 🤔 | خمّن مع فضّول! #Shorts #تعليم_الأطفال #كوكب",
+      "url": "https://www.youtube.com/shorts/Jkgz1wLJ_Wk",
+      "image": "/assets/cover-mystery-footprints.webp",
+      "en": "Who left these footprints?"
+    },
+    {
+      "id": "0wKH7MYeqVM",
+      "title": "🌟 تعلّم حرف الذال (ذ) مع لُمعة ⭐ | ذَ مثل ذَهَب 🪙✨ | كوكب فضول #Shorts #كوكب_فضول #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/0wKH7MYeqVM",
+      "image": "/assets/cover-dhaal-gold.webp",
+      "en": "Arabic letter Dhaal with gold"
+    },
+    {
+      "id": "4kr7v9vzri4",
+      "title": "🤖🎨 كيف نصنع اللون الأخضر؟ 💚 تجربة مذهلة مع روبو! | كوكب فضول #Shorts #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/4kr7v9vzri4",
+      "image": "/assets/cover-mixing-green.webp",
+      "en": "How do we make green?"
+    },
+    {
+      "id": "t9MWgW_m31I",
+      "title": "🔢 تعلم الرقم ١ (واحد) للأطفال 🌟 | الأرقام المرحة | كوكب فضول",
+      "url": "https://www.youtube.com/shorts/t9MWgW_m31I",
+      "image": "/assets/cover-one.webp",
+      "en": "Arabic number 1 | One"
+    },
+    {
+      "id": "q9LaDeYqlPU",
+      "title": "🚪💎 أي باب يخفي الكنز؟ 🔍 هل تستطيع اكتشافه؟ 🤔 | خمّن مع فضّول! #Shorts #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/q9LaDeYqlPU",
+      "image": "/assets/cover-treasure-door.webp",
+      "en": "Which door hides the treasure?"
+    },
+    {
+      "id": "8OW3aSgZ1qQ",
+      "title": "🐔 تعلّم حرف الدال (د) مع لُمعة ⭐ | دَ مثل دَجَاجَة | كوكب فضول #Shorts #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/8OW3aSgZ1qQ",
+      "image": "/assets/cover-daal-chicken.webp",
+      "en": "Arabic letter Daal with a hen"
+    },
+    {
+      "id": "2cfTL5FAKvg",
+      "title": "🔢 تعلّم الرقم 2 مع لُمعة ⭐ | واحد، اثنان! ✏️✏️ | كوكب فضول #Shorts #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/2cfTL5FAKvg",
+      "image": "/assets/cover-two-pencils.webp",
+      "en": "Arabic number 2 with two pencils"
+    },
+    {
+      "id": "7qWu7UPMd_c",
+      "title": "🚗 ما الشيء الناقص في السيارة؟ 🔍🤔 هل تستطيع اكتشافه؟ | خمّن مع فضّول! #Shorts",
+      "url": "https://www.youtube.com/shorts/7qWu7UPMd_c",
+      "image": "/assets/cover-missing-car-part.webp",
+      "en": "What part is missing from the car?"
+    },
+    {
+      "id": "JrDgzbz01rw",
+      "title": "🐑 تعلّم حرف الخاء (خ) مع لُمعة ⭐ | خَ مثل خَرُوف 🐑 | كوكب فضول #Shorts",
+      "url": "https://www.youtube.com/shorts/JrDgzbz01rw",
+      "image": "/assets/cover-khaa-sheep.webp",
+      "en": "Arabic letter Khaa with a sheep"
+    },
+    {
+      "id": "il4DPdmCBw4",
+      "title": "🐑 من صاحب هذا الصوت؟ 🔊 هل تستطيع التخمين؟ 🤔 | خمّن مع فضّول! #Shorts #كوكب_فضول #تعليم_الأطفال",
+      "url": "https://www.youtube.com/shorts/il4DPdmCBw4",
+      "image": "/assets/cover-mystery-sound.webp",
+      "en": "Which animal made that sound?"
+    },
+    {
+      "id": "LcOD71xUF5U",
+      "title": "⭐ أين اختفت النجمة؟ ☁️🔍 هل تستطيع اكتشافها؟ | خمّن مع فضّول! #Shorts",
+      "url": "https://www.youtube.com/shorts/LcOD71xUF5U",
+      "image": "/assets/cover-missing-star.webp",
+      "en": "Where did the star go?"
+    },
+    {
+      "id": "P3HzQxIt6JU",
+      "title": "🐦 تعلّم حرف الحاء (ح) مع لُمعة ⭐ | حَ مثل حَمَامَة 🕊️ | كوكب فضول #Shorts #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/P3HzQxIt6JU",
+      "image": "/assets/cover-haa-dove.webp",
+      "en": "Arabic letter Ḥaa with a dove"
+    },
+    {
+      "id": "IDY0GPsF7ak",
+      "title": "🦊 من صاحب هذا الذيل؟ 🔍 هل تستطيع التخمين؟ | خمّن مع فضّول! #Shorts",
+      "url": "https://www.youtube.com/shorts/IDY0GPsF7ak",
+      "image": "/assets/cover-mystery-tail.webp",
+      "en": "Whose tail is this?"
+    },
+    {
+      "id": "fAjnYuQbdVs",
+      "title": "🔤 تعلّم حرف الجيم جَ بالفتحة 🐪 | جَ مثل جَمَل | كوكب فضول #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/fAjnYuQbdVs",
+      "image": "/assets/cover-jeem-camel.webp",
+      "en": "Arabic letter Jeem with a camel"
+    },
+    {
+      "id": "TPHwUroHbRc",
+      "title": "🔤 تعلّم حرف الثاء ثَ بالفتحة 🦊 | ثَ مثل ثَعْلَب | كوكب فضول #تعليم_الأطفال #كوكب_فضول",
+      "url": "https://www.youtube.com/shorts/TPHwUroHbRc",
+      "image": "/assets/cover-thaa-fox.webp",
+      "en": "Arabic letter Thaa with a fox"
+    },
+    {
+      "id": "vI5cfUL1qQ8",
+      "title": "🔤 تعلّم حرف التاء تَ بالفتحة 👑 | تَ مثل تَاج | كوكب فضول",
+      "url": "https://www.youtube.com/shorts/vI5cfUL1qQ8",
+      "image": "/assets/cover-taa-crown.webp",
+      "en": "Arabic letter Taa with a crown"
+    },
+    {
+      "id": "eD2G0v9IdJc",
+      "title": "🔤 تعلّم حرف الباء بَ بالفتحة 🐥 | بَ مثل بَطَّة | كوكب فضول",
+      "url": "https://www.youtube.com/shorts/eD2G0v9IdJc",
+      "image": "/assets/cover-baa-duck.webp",
+      "en": "Arabic letter Baa with a duck"
+    },
+    {
+      "id": "jWGpJk12uvY",
+      "title": "🔤 تعلّم حرف الألف أَ بالفتحة 🦁 | أَ مثل أَسَد | كوكب فضول",
+      "url": "https://www.youtube.com/shorts/jWGpJk12uvY",
+      "image": "/assets/cover-alif-lion.webp",
+      "en": "Arabic letter Alif with a lion"
     }
   ]
 }

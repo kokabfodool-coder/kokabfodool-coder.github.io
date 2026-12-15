@@ -117,6 +117,78 @@
             "image": "/assets/episode-ghayn-cloud.webp",
             "title": "حرف الغين غَ مع غَيْمَة",
             "video": "https://www.youtube.com/shorts/4-3Upr5HF60"
+          },
+          {
+            "route": "/series/arabic-letters/video-7a536a455f45734134626b/",
+            "image": "/assets/shorts/zSjE_EsA4bk.webp",
+            "title": "فَ مثل فَراشة",
+            "video": "https://www.youtube.com/shorts/zSjE_EsA4bk"
+          },
+          {
+            "route": "/series/arabic-letters/video-4463415834304468464763/",
+            "image": "/assets/shorts/DcAX40DhFGc.webp",
+            "title": "قَ مثل قَمَر",
+            "video": "https://www.youtube.com/shorts/DcAX40DhFGc"
+          },
+          {
+            "route": "/series/arabic-letters/video-415557397148376d4d5f55/",
+            "image": "/assets/shorts/AUW9qH7mM_U.webp",
+            "title": "كَ مثل كَعكة",
+            "video": "https://www.youtube.com/shorts/AUW9qH7mM_U"
+          },
+          {
+            "route": "/series/arabic-letters/video-726f4a39716f43394f7238/",
+            "image": "/assets/shorts/roJ9qoC9Or8.webp",
+            "title": "لَ مثل لَيمون",
+            "video": "https://www.youtube.com/shorts/roJ9qoC9Or8"
+          },
+          {
+            "route": "/series/arabic-letters/video-72694b6e74725857437434/",
+            "image": "/assets/shorts/riKntrXWCt4.webp",
+            "title": "مَ مثل مَطَر",
+            "video": "https://www.youtube.com/shorts/riKntrXWCt4"
+          },
+          {
+            "route": "/series/arabic-letters/video-4638736e4f504141557655/",
+            "image": "/assets/channel/F8snOPAAUvU.jpg",
+            "title": "نَ مثل نَمِر",
+            "video": "https://www.youtube.com/shorts/F8snOPAAUvU"
+          },
+          {
+            "route": "/series/arabic-letters/video-74444d6237643274685967/",
+            "image": "/assets/channel/tDMb7d2thYg.jpg",
+            "title": "هَ مثل هَديّة",
+            "video": "https://www.youtube.com/shorts/tDMb7d2thYg"
+          },
+          {
+            "route": "/series/arabic-letters/video-3034483844514456705530/",
+            "image": "/assets/channel/04H8DQDVpU0.jpg",
+            "title": "وَ مثل وَردة",
+            "video": "https://www.youtube.com/shorts/04H8DQDVpU0"
+          },
+          {
+            "route": "/series/arabic-letters/video-7054313468754b5267366b/",
+            "image": "/assets/channel/pT14huKRg6k.jpg",
+            "title": "يَ مثل يَد",
+            "video": "https://www.youtube.com/shorts/pT14huKRg6k"
+          },
+          {
+            "route": "/series/arabic-letters/video-663245724b5951472d7677/",
+            "image": "/assets/channel/f2ErKYQG-vw.jpg",
+            "title": "أُ مثل أُرجوحة",
+            "video": "https://www.youtube.com/shorts/f2ErKYQG-vw"
+          },
+          {
+            "route": "/series/arabic-letters/video-344a6a505f544a35324330/",
+            "image": "/assets/channel/4JjP_TJ52C0.jpg",
+            "title": "بُ مثل بُرتقالة",
+            "video": "https://www.youtube.com/shorts/4JjP_TJ52C0"
+          },
+          {
+            "route": "/series/arabic-letters/video-4a6c7778385561656d7734/",
+            "image": "/assets/channel/Jlwx8Uaemw4.jpg",
+            "title": "تُ مثل تُفّاحة",
+            "video": "https://www.youtube.com/shorts/Jlwx8Uaemw4"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLCpjZ-qYSMDw"
@@ -236,6 +308,78 @@
             "image": "/assets/episode-ghayn-cloud.webp",
             "title": "Arabic letter Ghayn with a cloud",
             "video": "https://www.youtube.com/shorts/4-3Upr5HF60"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-7a536a455f45734134626b/",
+            "image": "/assets/shorts/zSjE_EsA4bk.webp",
+            "title": "Fā · فَراشة (butterfly)",
+            "video": "https://www.youtube.com/shorts/zSjE_EsA4bk"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-4463415834304468464763/",
+            "image": "/assets/shorts/DcAX40DhFGc.webp",
+            "title": "Qāf · قَمَر (moon)",
+            "video": "https://www.youtube.com/shorts/DcAX40DhFGc"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-415557397148376d4d5f55/",
+            "image": "/assets/shorts/AUW9qH7mM_U.webp",
+            "title": "Kāf · كَعكة (cake)",
+            "video": "https://www.youtube.com/shorts/AUW9qH7mM_U"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-726f4a39716f43394f7238/",
+            "image": "/assets/shorts/roJ9qoC9Or8.webp",
+            "title": "Lām · لَيمون (lemon)",
+            "video": "https://www.youtube.com/shorts/roJ9qoC9Or8"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-72694b6e74725857437434/",
+            "image": "/assets/shorts/riKntrXWCt4.webp",
+            "title": "Mīm · مَطَر (rain)",
+            "video": "https://www.youtube.com/shorts/riKntrXWCt4"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-4638736e4f504141557655/",
+            "image": "/assets/channel/F8snOPAAUvU.jpg",
+            "title": "Nūn · نَمِر (tiger)",
+            "video": "https://www.youtube.com/shorts/F8snOPAAUvU"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-74444d6237643274685967/",
+            "image": "/assets/channel/tDMb7d2thYg.jpg",
+            "title": "Hā · هَديّة (gift)",
+            "video": "https://www.youtube.com/shorts/tDMb7d2thYg"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-3034483844514456705530/",
+            "image": "/assets/channel/04H8DQDVpU0.jpg",
+            "title": "Wāw · وَردة (rose)",
+            "video": "https://www.youtube.com/shorts/04H8DQDVpU0"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-7054313468754b5267366b/",
+            "image": "/assets/channel/pT14huKRg6k.jpg",
+            "title": "Yā · يَد (hand)",
+            "video": "https://www.youtube.com/shorts/pT14huKRg6k"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-663245724b5951472d7677/",
+            "image": "/assets/channel/f2ErKYQG-vw.jpg",
+            "title": "Alif with damma · أُرجوحة (swing)",
+            "video": "https://www.youtube.com/shorts/f2ErKYQG-vw"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-344a6a505f544a35324330/",
+            "image": "/assets/channel/4JjP_TJ52C0.jpg",
+            "title": "Bā with damma · بُرتقالة (orange)",
+            "video": "https://www.youtube.com/shorts/4JjP_TJ52C0"
+          },
+          {
+            "route": "/en/series/arabic-letters/video-4a6c7778385561656d7734/",
+            "image": "/assets/channel/Jlwx8Uaemw4.jpg",
+            "title": "Tā with damma · تُفّاحة (apple)",
+            "video": "https://www.youtube.com/shorts/Jlwx8Uaemw4"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLCpjZ-qYSMDw"
@@ -280,6 +424,24 @@
             "image": "/assets/cover-six-cubes.webp",
             "title": "الرقم ٦ مع ستة مكعبات",
             "video": "https://www.youtube.com/shorts/yXmpA69rxEc"
+          },
+          {
+            "route": "/series/arabic-numbers/video-78422d78765855736c4e45/",
+            "image": "/assets/shorts/xB-xvXUslNE.webp",
+            "title": "الرقم 7 مع سبعة بالونات",
+            "video": "https://www.youtube.com/shorts/xB-xvXUslNE"
+          },
+          {
+            "route": "/series/arabic-numbers/video-307577386f76734f504173/",
+            "image": "/assets/shorts/0uw8ovsOPAs.webp",
+            "title": "الرقم 8 مع ثمانية مكعبات",
+            "video": "https://www.youtube.com/shorts/0uw8ovsOPAs"
+          },
+          {
+            "route": "/series/arabic-numbers/video-753049707a686874753634/",
+            "image": "/assets/channel/u0Ipzhhtu64.jpg",
+            "title": "الرقم 9 مع تسع كرات",
+            "video": "https://www.youtube.com/shorts/u0Ipzhhtu64"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLCpjZ-qYSMDw"
@@ -321,6 +483,24 @@
             "image": "/assets/cover-six-cubes.webp",
             "title": "Arabic number 6 with six cubes",
             "video": "https://www.youtube.com/shorts/yXmpA69rxEc"
+          },
+          {
+            "route": "/en/series/arabic-numbers/video-78422d78765855736c4e45/",
+            "image": "/assets/shorts/xB-xvXUslNE.webp",
+            "title": "The number 7 with seven balloons",
+            "video": "https://www.youtube.com/shorts/xB-xvXUslNE"
+          },
+          {
+            "route": "/en/series/arabic-numbers/video-307577386f76734f504173/",
+            "image": "/assets/shorts/0uw8ovsOPAs.webp",
+            "title": "The number 8 with eight blocks",
+            "video": "https://www.youtube.com/shorts/0uw8ovsOPAs"
+          },
+          {
+            "route": "/en/series/arabic-numbers/video-753049707a686874753634/",
+            "image": "/assets/channel/u0Ipzhhtu64.jpg",
+            "title": "The number 9 with nine balls",
+            "video": "https://www.youtube.com/shorts/u0Ipzhhtu64"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLCpjZ-qYSMDw"
@@ -336,6 +516,90 @@
             "title": "الرقم 1 بالإنجليزية مع لُمعة",
             "category": "numbers",
             "video": "https://www.youtube.com/shorts/e5KbHoivCWk"
+          },
+          {
+            "route": "/series/english-fun/video-7a69683558344178507045/",
+            "image": "/assets/shorts/zih5X4AxPpE.webp",
+            "title": "الرقم 2 بالإنجليزية · Two",
+            "video": "https://www.youtube.com/shorts/zih5X4AxPpE",
+            "category": "numbers"
+          },
+          {
+            "route": "/series/english-fun/video-7242386c3447632d707634/",
+            "image": "/assets/shorts/rB8l4Gc-pv4.webp",
+            "title": "حرف A مع التفاحة",
+            "video": "https://www.youtube.com/shorts/rB8l4Gc-pv4",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-715376797067545238486f/",
+            "image": "/assets/shorts/qSvypgTR8Ho.webp",
+            "title": "حرف B مع الكرة",
+            "video": "https://www.youtube.com/shorts/qSvypgTR8Ho",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-36364a6a5a517a44526b34/",
+            "image": "/assets/shorts/66JjZQzDRk4.webp",
+            "title": "حرف C مع القطة",
+            "video": "https://www.youtube.com/shorts/66JjZQzDRk4",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-55616274523674514d5167/",
+            "image": "/assets/shorts/UabtR6tQMQg.webp",
+            "title": "الرقم 3 بالإنجليزية · Three",
+            "video": "https://www.youtube.com/shorts/UabtR6tQMQg",
+            "category": "numbers"
+          },
+          {
+            "route": "/series/english-fun/video-3151555876467165686949/",
+            "image": "/assets/shorts/1QUXvFqehiI.webp",
+            "title": "حرف D مع الطبلة",
+            "video": "https://www.youtube.com/shorts/1QUXvFqehiI",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-797a44327a6166776d6c73/",
+            "image": "/assets/channel/yzD2zafwmls.jpg",
+            "title": "حرف E مع البيضة",
+            "video": "https://www.youtube.com/shorts/yzD2zafwmls",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-3654334a7a467173766951/",
+            "image": "/assets/channel/6T3JzFqsviQ.jpg",
+            "title": "حرف F مع السمكة",
+            "video": "https://www.youtube.com/shorts/6T3JzFqsviQ",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-6766495345493068383151/",
+            "image": "/assets/channel/gfISEI0h81Q.jpg",
+            "title": "الرقم 4 بالإنجليزية · Four",
+            "video": "https://www.youtube.com/shorts/gfISEI0h81Q",
+            "category": "numbers"
+          },
+          {
+            "route": "/series/english-fun/video-7a63435568357070304573/",
+            "image": "/assets/channel/zcCUh5pp0Es.jpg",
+            "title": "حرف G مع الماعز",
+            "video": "https://www.youtube.com/shorts/zcCUh5pp0Es",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-5364367337425669364b34/",
+            "image": "/assets/channel/Sd6s7BVi6K4.jpg",
+            "title": "حرف H مع الحصان",
+            "video": "https://www.youtube.com/shorts/Sd6s7BVi6K4",
+            "category": "letters"
+          },
+          {
+            "route": "/series/english-fun/video-324c4b6374725130684773/",
+            "image": "/assets/channel/2LKctrQ0hGs.jpg",
+            "title": "الرقم 5 بالإنجليزية · Five",
+            "video": "https://www.youtube.com/shorts/2LKctrQ0hGs",
+            "category": "numbers"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLU6piO0KbPBw"
@@ -348,6 +612,90 @@
             "title": "Number 1 in English with Lumaa",
             "category": "numbers",
             "video": "https://www.youtube.com/shorts/e5KbHoivCWk"
+          },
+          {
+            "route": "/en/series/english-fun/video-7a69683558344178507045/",
+            "image": "/assets/shorts/zih5X4AxPpE.webp",
+            "title": "Count two apples",
+            "video": "https://www.youtube.com/shorts/zih5X4AxPpE",
+            "category": "numbers"
+          },
+          {
+            "route": "/en/series/english-fun/video-7242386c3447632d707634/",
+            "image": "/assets/shorts/rB8l4Gc-pv4.webp",
+            "title": "A is for Apple",
+            "video": "https://www.youtube.com/shorts/rB8l4Gc-pv4",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-715376797067545238486f/",
+            "image": "/assets/shorts/qSvypgTR8Ho.webp",
+            "title": "B is for Ball",
+            "video": "https://www.youtube.com/shorts/qSvypgTR8Ho",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-36364a6a5a517a44526b34/",
+            "image": "/assets/shorts/66JjZQzDRk4.webp",
+            "title": "C is for Cat",
+            "video": "https://www.youtube.com/shorts/66JjZQzDRk4",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-55616274523674514d5167/",
+            "image": "/assets/shorts/UabtR6tQMQg.webp",
+            "title": "Learn the number three",
+            "video": "https://www.youtube.com/shorts/UabtR6tQMQg",
+            "category": "numbers"
+          },
+          {
+            "route": "/en/series/english-fun/video-3151555876467165686949/",
+            "image": "/assets/shorts/1QUXvFqehiI.webp",
+            "title": "D is for Drum",
+            "video": "https://www.youtube.com/shorts/1QUXvFqehiI",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-797a44327a6166776d6c73/",
+            "image": "/assets/channel/yzD2zafwmls.jpg",
+            "title": "E is for Egg",
+            "video": "https://www.youtube.com/shorts/yzD2zafwmls",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-3654334a7a467173766951/",
+            "image": "/assets/channel/6T3JzFqsviQ.jpg",
+            "title": "F is for Fish",
+            "video": "https://www.youtube.com/shorts/6T3JzFqsviQ",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-6766495345493068383151/",
+            "image": "/assets/channel/gfISEI0h81Q.jpg",
+            "title": "Four colourful balloons",
+            "video": "https://www.youtube.com/shorts/gfISEI0h81Q",
+            "category": "numbers"
+          },
+          {
+            "route": "/en/series/english-fun/video-7a63435568357070304573/",
+            "image": "/assets/channel/zcCUh5pp0Es.jpg",
+            "title": "G is for Goat",
+            "video": "https://www.youtube.com/shorts/zcCUh5pp0Es",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-5364367337425669364b34/",
+            "image": "/assets/channel/Sd6s7BVi6K4.jpg",
+            "title": "H is for Horse",
+            "video": "https://www.youtube.com/shorts/Sd6s7BVi6K4",
+            "category": "letters"
+          },
+          {
+            "route": "/en/series/english-fun/video-324c4b6374725130684773/",
+            "image": "/assets/channel/2LKctrQ0hGs.jpg",
+            "title": "Count to five with Lumaa",
+            "video": "https://www.youtube.com/shorts/2LKctrQ0hGs",
+            "category": "numbers"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLU6piO0KbPBw"
@@ -358,10 +706,34 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-3157645674414a4d476f41/",
+            "image": "/assets/channel/1WdVtAJMGoA.jpg",
+            "title": "لماذا يبدو القمر وكأنه يتبعنا؟",
+            "video": "https://www.youtube.com/shorts/1WdVtAJMGoA"
+          },
+          {
             "route": "/series/mishal/water-resources/",
             "image": "/assets/episode-water-resources.webp",
             "title": "ماذا لو انقطعت المياه؟",
             "video": "https://www.youtube.com/watch?v=5aRGITaRNe0"
+          },
+          {
+            "route": "/series/mishal/longitude/",
+            "image": "/assets/episode-longitude.webp",
+            "title": "ما خطوط الطول؟",
+            "video": "https://www.youtube.com/watch?v=rBCZ2sTVLyg"
+          },
+          {
+            "route": "/series/mishal/uae-constitution/",
+            "image": "/assets/episode-uae-constitution.webp",
+            "title": "ما الدستور الإماراتي؟",
+            "video": "https://www.youtube.com/watch?v=IevhGFPhpns"
+          },
+          {
+            "route": "/series/mishal/road-to-union/",
+            "image": "/assets/episode-road-to-union.webp",
+            "title": "التعاون والطريق إلى اتحاد الإمارات",
+            "video": "https://www.youtube.com/watch?v=eZFBARKbowA"
           },
           {
             "route": "/series/mishal/protect-our-environment/",
@@ -374,24 +746,6 @@
             "image": "/assets/episode-sheikh-zayed.webp",
             "title": "لغز الصندوق والشيخ زايد",
             "video": "https://www.youtube.com/watch?v=s46SrK0PZbE"
-          },
-          {
-            "route": "/series/mishal/road-to-union/",
-            "image": "/assets/episode-road-to-union.webp",
-            "title": "التعاون والطريق إلى اتحاد الإمارات",
-            "video": "https://www.youtube.com/watch?v=eZFBARKbowA"
-          },
-          {
-            "route": "/series/mishal/uae-constitution/",
-            "image": "/assets/episode-uae-constitution.webp",
-            "title": "ما الدستور الإماراتي؟",
-            "video": "https://www.youtube.com/watch?v=IevhGFPhpns"
-          },
-          {
-            "route": "/series/mishal/longitude/",
-            "image": "/assets/episode-longitude.webp",
-            "title": "ما خطوط الطول؟",
-            "video": "https://www.youtube.com/watch?v=rBCZ2sTVLyg"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLP9OXkUK0ZbI"
@@ -399,10 +753,34 @@
       "en": {
         "episodes": [
           {
+            "route": "/en/series/mishal/video-3157645674414a4d476f41/",
+            "image": "/assets/channel/1WdVtAJMGoA.jpg",
+            "title": "Why does the Moon seem to follow us?",
+            "video": "https://www.youtube.com/shorts/1WdVtAJMGoA"
+          },
+          {
             "route": "/en/series/mishal/water-resources/",
             "image": "/assets/episode-water-resources.webp",
             "title": "What if the water ran out?",
             "video": "https://www.youtube.com/watch?v=5aRGITaRNe0"
+          },
+          {
+            "route": "/en/series/mishal/longitude/",
+            "image": "/assets/episode-longitude.webp",
+            "title": "What are lines of longitude?",
+            "video": "https://www.youtube.com/watch?v=rBCZ2sTVLyg"
+          },
+          {
+            "route": "/en/series/mishal/uae-constitution/",
+            "image": "/assets/episode-uae-constitution.webp",
+            "title": "What is the UAE Constitution?",
+            "video": "https://www.youtube.com/watch?v=IevhGFPhpns"
+          },
+          {
+            "route": "/en/series/mishal/road-to-union/",
+            "image": "/assets/episode-road-to-union.webp",
+            "title": "Working together on the road to UAE union",
+            "video": "https://www.youtube.com/watch?v=eZFBARKbowA"
           },
           {
             "route": "/en/series/mishal/protect-our-environment/",
@@ -415,24 +793,6 @@
             "image": "/assets/episode-sheikh-zayed.webp",
             "title": "The mystery box and Sheikh Zayed",
             "video": "https://www.youtube.com/watch?v=s46SrK0PZbE"
-          },
-          {
-            "route": "/en/series/mishal/road-to-union/",
-            "image": "/assets/episode-road-to-union.webp",
-            "title": "Working together on the road to UAE union",
-            "video": "https://www.youtube.com/watch?v=eZFBARKbowA"
-          },
-          {
-            "route": "/en/series/mishal/uae-constitution/",
-            "image": "/assets/episode-uae-constitution.webp",
-            "title": "What is the UAE Constitution?",
-            "video": "https://www.youtube.com/watch?v=IevhGFPhpns"
-          },
-          {
-            "route": "/en/series/mishal/longitude/",
-            "image": "/assets/episode-longitude.webp",
-            "title": "What are lines of longitude?",
-            "video": "https://www.youtube.com/watch?v=rBCZ2sTVLyg"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLP9OXkUK0ZbI"
@@ -443,28 +803,52 @@
       "ar": {
         "episodes": [
           {
-            "route": "/series/robo/mixing-green/",
-            "image": "/assets/cover-mixing-green.webp",
-            "title": "كيف نصنع اللون الأخضر؟",
-            "video": "https://www.youtube.com/shorts/4kr7v9vzri4"
+            "route": "/series/robo/video-6b39343952642d4a7a316b/",
+            "image": "/assets/channel/k949Rd-Jz1k.jpg",
+            "title": "لماذا تطفو بيضة وتغرق أخرى؟",
+            "video": "https://www.youtube.com/shorts/k949Rd-Jz1k"
           },
           {
-            "route": "/series/robo/melting-ice/",
-            "image": "/assets/cover-melting-ice.webp",
-            "title": "لماذا يذوب الثلج؟",
-            "video": "https://www.youtube.com/shorts/KH2yEk3uOXI"
+            "route": "/series/robo/video-446a7438486f487372454d/",
+            "image": "/assets/channel/Djt8HoHsrEM.jpg",
+            "title": "هل يرقص الزبيب في الماء؟",
+            "video": "https://www.youtube.com/shorts/Djt8HoHsrEM"
           },
           {
-            "route": "/series/robo/magnets/",
-            "image": "/assets/cover-magnets.webp",
-            "title": "كيف يعمل المغناطيس؟",
-            "video": "https://www.youtube.com/shorts/5K5A40JKRKo"
+            "route": "/series/robo/video-6a32557564612d66373934/",
+            "image": "/assets/channel/j2Uuda-f794.jpg",
+            "title": "كيف يطير البالون دون أجنحة؟",
+            "video": "https://www.youtube.com/shorts/j2Uuda-f794"
           },
           {
-            "route": "/series/robo/static-balloon/",
-            "image": "/assets/cover-static-balloon.webp",
-            "title": "لماذا ينجذب الورق إلى البالون؟",
-            "video": "https://www.youtube.com/shorts/4nWr0CiuEGE"
+            "route": "/series/robo/video-506845577073306c534f38/",
+            "image": "/assets/channel/PhEWps0lSO8.jpg",
+            "title": "هل ستبتلّ الورقة؟",
+            "video": "https://www.youtube.com/shorts/PhEWps0lSO8"
+          },
+          {
+            "route": "/series/robo/video-344b3771656f6f75626773/",
+            "image": "/assets/channel/4K7qeooubgs.jpg",
+            "title": "لماذا يكبر الظل؟",
+            "video": "https://www.youtube.com/shorts/4K7qeooubgs"
+          },
+          {
+            "route": "/series/robo/video-4f767351654a57555a4c49/",
+            "image": "/assets/shorts/OvsQeJWUZLI.webp",
+            "title": "لماذا تقفز حبات الأرز؟",
+            "video": "https://www.youtube.com/shorts/OvsQeJWUZLI"
+          },
+          {
+            "route": "/series/robo/video-76443579425654394b6763/",
+            "image": "/assets/shorts/vD5yBVT9Kgc.webp",
+            "title": "لماذا يطفو الزيت فوق الماء؟",
+            "video": "https://www.youtube.com/shorts/vD5yBVT9Kgc"
+          },
+          {
+            "route": "/series/robo/ball-and-feather/",
+            "image": "/assets/cover-ball-and-feather.webp",
+            "title": "أيهما يسقط أولًا، الكرة أم الريشة؟",
+            "video": "https://www.youtube.com/shorts/Aiz60B01vcI"
           },
           {
             "route": "/series/robo/pepper-and-soap/",
@@ -473,10 +857,28 @@
             "video": "https://www.youtube.com/shorts/VfjJiqpRp-U"
           },
           {
-            "route": "/series/robo/ball-and-feather/",
-            "image": "/assets/cover-ball-and-feather.webp",
-            "title": "أيهما يسقط أولًا، الكرة أم الريشة؟",
-            "video": "https://www.youtube.com/shorts/Aiz60B01vcI"
+            "route": "/series/robo/static-balloon/",
+            "image": "/assets/cover-static-balloon.webp",
+            "title": "لماذا ينجذب الورق إلى البالون؟",
+            "video": "https://www.youtube.com/shorts/4nWr0CiuEGE"
+          },
+          {
+            "route": "/series/robo/magnets/",
+            "image": "/assets/cover-magnets.webp",
+            "title": "كيف يعمل المغناطيس؟",
+            "video": "https://www.youtube.com/shorts/5K5A40JKRKo"
+          },
+          {
+            "route": "/series/robo/melting-ice/",
+            "image": "/assets/cover-melting-ice.webp",
+            "title": "لماذا يذوب الثلج؟",
+            "video": "https://www.youtube.com/shorts/KH2yEk3uOXI"
+          },
+          {
+            "route": "/series/robo/mixing-green/",
+            "image": "/assets/cover-mixing-green.webp",
+            "title": "كيف نصنع اللون الأخضر؟",
+            "video": "https://www.youtube.com/shorts/4kr7v9vzri4"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLQd2O1Icr8f8"
@@ -484,28 +886,52 @@
       "en": {
         "episodes": [
           {
-            "route": "/en/series/robo/mixing-green/",
-            "image": "/assets/cover-mixing-green.webp",
-            "title": "How do we make green?",
-            "video": "https://www.youtube.com/shorts/4kr7v9vzri4"
+            "route": "/en/series/robo/video-6b39343952642d4a7a316b/",
+            "image": "/assets/channel/k949Rd-Jz1k.jpg",
+            "title": "Why does one egg float and another sink?",
+            "video": "https://www.youtube.com/shorts/k949Rd-Jz1k"
           },
           {
-            "route": "/en/series/robo/melting-ice/",
-            "image": "/assets/cover-melting-ice.webp",
-            "title": "Why does ice melt?",
-            "video": "https://www.youtube.com/shorts/KH2yEk3uOXI"
+            "route": "/en/series/robo/video-446a7438486f487372454d/",
+            "image": "/assets/channel/Djt8HoHsrEM.jpg",
+            "title": "Can raisins dance in water?",
+            "video": "https://www.youtube.com/shorts/Djt8HoHsrEM"
           },
           {
-            "route": "/en/series/robo/magnets/",
-            "image": "/assets/cover-magnets.webp",
-            "title": "How does a magnet work?",
-            "video": "https://www.youtube.com/shorts/5K5A40JKRKo"
+            "route": "/en/series/robo/video-6a32557564612d66373934/",
+            "image": "/assets/channel/j2Uuda-f794.jpg",
+            "title": "How can a balloon fly without wings?",
+            "video": "https://www.youtube.com/shorts/j2Uuda-f794"
           },
           {
-            "route": "/en/series/robo/static-balloon/",
-            "image": "/assets/cover-static-balloon.webp",
-            "title": "Why does paper stick to a balloon?",
-            "video": "https://www.youtube.com/shorts/4nWr0CiuEGE"
+            "route": "/en/series/robo/video-506845577073306c534f38/",
+            "image": "/assets/channel/PhEWps0lSO8.jpg",
+            "title": "Will the paper get wet?",
+            "video": "https://www.youtube.com/shorts/PhEWps0lSO8"
+          },
+          {
+            "route": "/en/series/robo/video-344b3771656f6f75626773/",
+            "image": "/assets/channel/4K7qeooubgs.jpg",
+            "title": "Why does a shadow grow?",
+            "video": "https://www.youtube.com/shorts/4K7qeooubgs"
+          },
+          {
+            "route": "/en/series/robo/video-4f767351654a57555a4c49/",
+            "image": "/assets/shorts/OvsQeJWUZLI.webp",
+            "title": "Why do rice grains jump?",
+            "video": "https://www.youtube.com/shorts/OvsQeJWUZLI"
+          },
+          {
+            "route": "/en/series/robo/video-76443579425654394b6763/",
+            "image": "/assets/shorts/vD5yBVT9Kgc.webp",
+            "title": "Why does oil float on water?",
+            "video": "https://www.youtube.com/shorts/vD5yBVT9Kgc"
+          },
+          {
+            "route": "/en/series/robo/ball-and-feather/",
+            "image": "/assets/cover-ball-and-feather.webp",
+            "title": "Which falls first, the ball or the feather?",
+            "video": "https://www.youtube.com/shorts/Aiz60B01vcI"
           },
           {
             "route": "/en/series/robo/pepper-and-soap/",
@@ -514,10 +940,28 @@
             "video": "https://www.youtube.com/shorts/VfjJiqpRp-U"
           },
           {
-            "route": "/en/series/robo/ball-and-feather/",
-            "image": "/assets/cover-ball-and-feather.webp",
-            "title": "Which falls first, the ball or the feather?",
-            "video": "https://www.youtube.com/shorts/Aiz60B01vcI"
+            "route": "/en/series/robo/static-balloon/",
+            "image": "/assets/cover-static-balloon.webp",
+            "title": "Why does paper stick to a balloon?",
+            "video": "https://www.youtube.com/shorts/4nWr0CiuEGE"
+          },
+          {
+            "route": "/en/series/robo/magnets/",
+            "image": "/assets/cover-magnets.webp",
+            "title": "How does a magnet work?",
+            "video": "https://www.youtube.com/shorts/5K5A40JKRKo"
+          },
+          {
+            "route": "/en/series/robo/melting-ice/",
+            "image": "/assets/cover-melting-ice.webp",
+            "title": "Why does ice melt?",
+            "video": "https://www.youtube.com/shorts/KH2yEk3uOXI"
+          },
+          {
+            "route": "/en/series/robo/mixing-green/",
+            "image": "/assets/cover-mixing-green.webp",
+            "title": "How do we make green?",
+            "video": "https://www.youtube.com/shorts/4kr7v9vzri4"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLQd2O1Icr8f8"
@@ -528,10 +972,94 @@
       "ar": {
         "episodes": [
           {
-            "route": "/series/guess/mystery-tail/",
-            "image": "/assets/cover-mystery-tail.webp",
-            "title": "من صاحب هذا الذيل؟",
-            "video": "https://www.youtube.com/shorts/IDY0GPsF7ak"
+            "route": "/series/guess/video-51734d64556a5f726a7763/",
+            "image": "/assets/channel/QsMdUj_rjwc.jpg",
+            "title": "من يحمل صغيره في جيب؟",
+            "video": "https://www.youtube.com/shorts/QsMdUj_rjwc"
+          },
+          {
+            "route": "/series/guess/video-445376505f31394a473145/",
+            "image": "/assets/channel/DSvP_19JG1E.jpg",
+            "title": "من الحيوان الذي يغيّر لونه؟",
+            "video": "https://www.youtube.com/shorts/DSvP_19JG1E"
+          },
+          {
+            "route": "/series/guess/video-69396d7468463137496d45/",
+            "image": "/assets/channel/i9mthF17ImE.jpg",
+            "title": "من يبني سدًّا في النهر؟",
+            "video": "https://www.youtube.com/shorts/i9mthF17ImE"
+          },
+          {
+            "route": "/series/guess/video-3367324839305a38785a30/",
+            "image": "/assets/channel/3g2H90Z8xZ0.jpg",
+            "title": "أين اختفت كعكة زيزو؟",
+            "video": "https://www.youtube.com/shorts/3g2H90Z8xZ0"
+          },
+          {
+            "route": "/series/guess/video-6633777a434e6749785730/",
+            "image": "/assets/channel/f3wzCNgIxW0.jpg",
+            "title": "من يتذوّق بقدميه؟",
+            "video": "https://www.youtube.com/shorts/f3wzCNgIxW0"
+          },
+          {
+            "route": "/series/guess/video-664a7a7155557372513277/",
+            "image": "/assets/shorts/fJzqUUsrQ2w.webp",
+            "title": "من يصنع العسل؟",
+            "video": "https://www.youtube.com/shorts/fJzqUUsrQ2w"
+          },
+          {
+            "route": "/series/guess/video-6672684573514c4f676638/",
+            "image": "/assets/shorts/frhEsQLOgf8.webp",
+            "title": "من يطرق الشجرة بمنقاره؟",
+            "video": "https://www.youtube.com/shorts/frhEsQLOgf8"
+          },
+          {
+            "route": "/series/guess/video-58324c63413043396a3273/",
+            "image": "/assets/shorts/X2LcA0C9j2s.webp",
+            "title": "من يحمل بيته فوق ظهره؟",
+            "video": "https://www.youtube.com/shorts/X2LcA0C9j2s"
+          },
+          {
+            "route": "/series/guess/upside-down-bat/",
+            "image": "/assets/cover-upside-down-bat.webp",
+            "title": "أي حيوان يستريح بالمقلوب؟",
+            "video": "https://www.youtube.com/shorts/Nm9QX3-qxKw"
+          },
+          {
+            "route": "/series/guess/three-hearts/",
+            "image": "/assets/cover-three-hearts.webp",
+            "title": "أي حيوان لديه ثلاثة قلوب؟",
+            "video": "https://www.youtube.com/shorts/VPa1LDB_J4c"
+          },
+          {
+            "route": "/series/guess/glow-in-the-dark/",
+            "image": "/assets/cover-glow-in-the-dark.webp",
+            "title": "من يضيء في الظلام؟",
+            "video": "https://www.youtube.com/shorts/rCzEahTDMzM"
+          },
+          {
+            "route": "/series/guess/white-light/",
+            "image": "/assets/cover-white-light.webp",
+            "title": "ماذا يخفي الضوء الأبيض؟",
+            "video": "https://www.youtube.com/shorts/rOGZlgkZ-1s"
+          },
+          {
+            "route": "/series/guess/behind-the-curtain/",
+            "image": "/assets/cover-behind-the-curtain.webp",
+            "title": "من يختبئ خلف الستار؟",
+            "video": "https://www.youtube.com/shorts/Vb0x2xeR3R0"
+          },
+          {
+            "route": "/series/guess/treasure-door/",
+            "image": "/assets/cover-treasure-door.webp",
+            "title": "أي باب يخفي الكنز؟",
+            "video": "https://www.youtube.com/shorts/q9LaDeYqlPU"
+          },
+          {
+            "route": "/series/guess/mystery-footprints/",
+            "image": "/assets/cover-mystery-footprints.webp",
+            "title": "من ترك هذه الآثار؟",
+            "video": "https://www.youtube.com/shorts/Jkgz1wLJ_Wk"
           },
           {
             "route": "/series/guess/missing-star/",
@@ -552,46 +1080,10 @@
             "video": "https://www.youtube.com/shorts/7qWu7UPMd_c"
           },
           {
-            "route": "/series/guess/treasure-door/",
-            "image": "/assets/cover-treasure-door.webp",
-            "title": "أي باب يخفي الكنز؟",
-            "video": "https://www.youtube.com/shorts/q9LaDeYqlPU"
-          },
-          {
-            "route": "/series/guess/mystery-footprints/",
-            "image": "/assets/cover-mystery-footprints.webp",
-            "title": "من ترك هذه الآثار؟",
-            "video": "https://www.youtube.com/shorts/Jkgz1wLJ_Wk"
-          },
-          {
-            "route": "/series/guess/behind-the-curtain/",
-            "image": "/assets/cover-behind-the-curtain.webp",
-            "title": "من يختبئ خلف الستار؟",
-            "video": "https://www.youtube.com/shorts/Vb0x2xeR3R0"
-          },
-          {
-            "route": "/series/guess/white-light/",
-            "image": "/assets/cover-white-light.webp",
-            "title": "ماذا يخفي الضوء الأبيض؟",
-            "video": "https://www.youtube.com/shorts/rOGZlgkZ-1s"
-          },
-          {
-            "route": "/series/guess/glow-in-the-dark/",
-            "image": "/assets/cover-glow-in-the-dark.webp",
-            "title": "من يضيء في الظلام؟",
-            "video": "https://www.youtube.com/shorts/rCzEahTDMzM"
-          },
-          {
-            "route": "/series/guess/three-hearts/",
-            "image": "/assets/cover-three-hearts.webp",
-            "title": "أي حيوان لديه ثلاثة قلوب؟",
-            "video": "https://www.youtube.com/shorts/VPa1LDB_J4c"
-          },
-          {
-            "route": "/series/guess/upside-down-bat/",
-            "image": "/assets/cover-upside-down-bat.webp",
-            "title": "أي حيوان يستريح بالمقلوب؟",
-            "video": "https://www.youtube.com/shorts/Nm9QX3-qxKw"
+            "route": "/series/guess/mystery-tail/",
+            "image": "/assets/cover-mystery-tail.webp",
+            "title": "من صاحب هذا الذيل؟",
+            "video": "https://www.youtube.com/shorts/IDY0GPsF7ak"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLLROQvcofPTI"
@@ -599,10 +1091,94 @@
       "en": {
         "episodes": [
           {
-            "route": "/en/series/guess/mystery-tail/",
-            "image": "/assets/cover-mystery-tail.webp",
-            "title": "Whose tail is this?",
-            "video": "https://www.youtube.com/shorts/IDY0GPsF7ak"
+            "route": "/en/series/guess/video-51734d64556a5f726a7763/",
+            "image": "/assets/channel/QsMdUj_rjwc.jpg",
+            "title": "Who carries a baby in a pouch?",
+            "video": "https://www.youtube.com/shorts/QsMdUj_rjwc"
+          },
+          {
+            "route": "/en/series/guess/video-445376505f31394a473145/",
+            "image": "/assets/channel/DSvP_19JG1E.jpg",
+            "title": "Which animal changes colour?",
+            "video": "https://www.youtube.com/shorts/DSvP_19JG1E"
+          },
+          {
+            "route": "/en/series/guess/video-69396d7468463137496d45/",
+            "image": "/assets/channel/i9mthF17ImE.jpg",
+            "title": "Who builds a dam in the river?",
+            "video": "https://www.youtube.com/shorts/i9mthF17ImE"
+          },
+          {
+            "route": "/en/series/guess/video-3367324839305a38785a30/",
+            "image": "/assets/channel/3g2H90Z8xZ0.jpg",
+            "title": "Where did Zizo’s cupcake go?",
+            "video": "https://www.youtube.com/shorts/3g2H90Z8xZ0"
+          },
+          {
+            "route": "/en/series/guess/video-6633777a434e6749785730/",
+            "image": "/assets/channel/f3wzCNgIxW0.jpg",
+            "title": "Who tastes with their feet?",
+            "video": "https://www.youtube.com/shorts/f3wzCNgIxW0"
+          },
+          {
+            "route": "/en/series/guess/video-664a7a7155557372513277/",
+            "image": "/assets/shorts/fJzqUUsrQ2w.webp",
+            "title": "Who makes honey?",
+            "video": "https://www.youtube.com/shorts/fJzqUUsrQ2w"
+          },
+          {
+            "route": "/en/series/guess/video-6672684573514c4f676638/",
+            "image": "/assets/shorts/frhEsQLOgf8.webp",
+            "title": "Who taps a tree with a beak?",
+            "video": "https://www.youtube.com/shorts/frhEsQLOgf8"
+          },
+          {
+            "route": "/en/series/guess/video-58324c63413043396a3273/",
+            "image": "/assets/shorts/X2LcA0C9j2s.webp",
+            "title": "Who carries a home on their back?",
+            "video": "https://www.youtube.com/shorts/X2LcA0C9j2s"
+          },
+          {
+            "route": "/en/series/guess/upside-down-bat/",
+            "image": "/assets/cover-upside-down-bat.webp",
+            "title": "Which animal rests upside down?",
+            "video": "https://www.youtube.com/shorts/Nm9QX3-qxKw"
+          },
+          {
+            "route": "/en/series/guess/three-hearts/",
+            "image": "/assets/cover-three-hearts.webp",
+            "title": "Which animal has three hearts?",
+            "video": "https://www.youtube.com/shorts/VPa1LDB_J4c"
+          },
+          {
+            "route": "/en/series/guess/glow-in-the-dark/",
+            "image": "/assets/cover-glow-in-the-dark.webp",
+            "title": "What glows in the dark?",
+            "video": "https://www.youtube.com/shorts/rCzEahTDMzM"
+          },
+          {
+            "route": "/en/series/guess/white-light/",
+            "image": "/assets/cover-white-light.webp",
+            "title": "What is hidden in white light?",
+            "video": "https://www.youtube.com/shorts/rOGZlgkZ-1s"
+          },
+          {
+            "route": "/en/series/guess/behind-the-curtain/",
+            "image": "/assets/cover-behind-the-curtain.webp",
+            "title": "Who is hiding behind the curtain?",
+            "video": "https://www.youtube.com/shorts/Vb0x2xeR3R0"
+          },
+          {
+            "route": "/en/series/guess/treasure-door/",
+            "image": "/assets/cover-treasure-door.webp",
+            "title": "Which door hides the treasure?",
+            "video": "https://www.youtube.com/shorts/q9LaDeYqlPU"
+          },
+          {
+            "route": "/en/series/guess/mystery-footprints/",
+            "image": "/assets/cover-mystery-footprints.webp",
+            "title": "Who left these footprints?",
+            "video": "https://www.youtube.com/shorts/Jkgz1wLJ_Wk"
           },
           {
             "route": "/en/series/guess/missing-star/",
@@ -623,46 +1199,10 @@
             "video": "https://www.youtube.com/shorts/7qWu7UPMd_c"
           },
           {
-            "route": "/en/series/guess/treasure-door/",
-            "image": "/assets/cover-treasure-door.webp",
-            "title": "Which door hides the treasure?",
-            "video": "https://www.youtube.com/shorts/q9LaDeYqlPU"
-          },
-          {
-            "route": "/en/series/guess/mystery-footprints/",
-            "image": "/assets/cover-mystery-footprints.webp",
-            "title": "Who left these footprints?",
-            "video": "https://www.youtube.com/shorts/Jkgz1wLJ_Wk"
-          },
-          {
-            "route": "/en/series/guess/behind-the-curtain/",
-            "image": "/assets/cover-behind-the-curtain.webp",
-            "title": "Who is hiding behind the curtain?",
-            "video": "https://www.youtube.com/shorts/Vb0x2xeR3R0"
-          },
-          {
-            "route": "/en/series/guess/white-light/",
-            "image": "/assets/cover-white-light.webp",
-            "title": "What is hidden in white light?",
-            "video": "https://www.youtube.com/shorts/rOGZlgkZ-1s"
-          },
-          {
-            "route": "/en/series/guess/glow-in-the-dark/",
-            "image": "/assets/cover-glow-in-the-dark.webp",
-            "title": "What glows in the dark?",
-            "video": "https://www.youtube.com/shorts/rCzEahTDMzM"
-          },
-          {
-            "route": "/en/series/guess/three-hearts/",
-            "image": "/assets/cover-three-hearts.webp",
-            "title": "Which animal has three hearts?",
-            "video": "https://www.youtube.com/shorts/VPa1LDB_J4c"
-          },
-          {
-            "route": "/en/series/guess/upside-down-bat/",
-            "image": "/assets/cover-upside-down-bat.webp",
-            "title": "Which animal rests upside down?",
-            "video": "https://www.youtube.com/shorts/Nm9QX3-qxKw"
+            "route": "/en/series/guess/mystery-tail/",
+            "image": "/assets/cover-mystery-tail.webp",
+            "title": "Whose tail is this?",
+            "video": "https://www.youtube.com/shorts/IDY0GPsF7ak"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLLROQvcofPTI"
@@ -673,22 +1213,46 @@
       "ar": {
         "episodes": [
           {
-            "route": "/series/what-if/no-gravity/",
-            "image": "/assets/cover-no-gravity.webp",
-            "title": "ماذا لو اختفت الجاذبية؟",
-            "video": "https://www.youtube.com/shorts/MsXzLeIvUf8"
+            "route": "/series/what-if/video-365f5066704858584b386f/",
+            "image": "/assets/channel/6_PfpHXXK8o.jpg",
+            "title": "ماذا لو اختفت حقوقي؟",
+            "video": "https://www.youtube.com/shorts/6_PfpHXXK8o"
           },
           {
-            "route": "/series/what-if/ant-size/",
-            "image": "/assets/cover-ant-size.webp",
-            "title": "ماذا لو أصبحت بحجم نملة؟",
-            "video": "https://www.youtube.com/shorts/TirQBo94kK8"
+            "route": "/series/what-if/video-5a644b32474c70557a456b/",
+            "image": "/assets/channel/ZdK2GLpUzEk.jpg",
+            "title": "ماذا لو ظهرت شمس ثانية؟",
+            "video": "https://www.youtube.com/shorts/ZdK2GLpUzEk"
           },
           {
-            "route": "/series/what-if/walking-on-clouds/",
-            "image": "/assets/cover-walking-on-clouds.webp",
-            "title": "ماذا لو مشيت فوق الغيوم؟",
-            "video": "https://www.youtube.com/shorts/Kp1oqqkNBws"
+            "route": "/series/what-if/video-522d725a31746468487659/",
+            "image": "/assets/channel/R-rZ1tdhHvY.jpg",
+            "title": "ماذا لو توقفت الأرض عن الدوران؟",
+            "video": "https://www.youtube.com/shorts/R-rZ1tdhHvY"
+          },
+          {
+            "route": "/series/what-if/video-7230686d66437466514849/",
+            "image": "/assets/channel/r0hmfCtfQHI.jpg",
+            "title": "ماذا لو عاد الزمن إلى الوراء؟",
+            "video": "https://www.youtube.com/shorts/r0hmfCtfQHI"
+          },
+          {
+            "route": "/series/what-if/video-74486477304e6246745063/",
+            "image": "/assets/channel/tHdw0NbFtPc.jpg",
+            "title": "ماذا لو أصبحت التربة شفافة؟",
+            "video": "https://www.youtube.com/shorts/tHdw0NbFtPc"
+          },
+          {
+            "route": "/series/what-if/video-356871454d5254476e6645/",
+            "image": "/assets/shorts/5hqEMRTGnfE.webp",
+            "title": "ماذا لو اختفت الرياح؟",
+            "video": "https://www.youtube.com/shorts/5hqEMRTGnfE"
+          },
+          {
+            "route": "/series/what-if/no-colors/",
+            "image": "/assets/cover-no-colors.webp",
+            "title": "ماذا لو اختفت الألوان؟",
+            "video": "https://www.youtube.com/shorts/H0AL7Pdhr3o"
           },
           {
             "route": "/series/what-if/no-friction/",
@@ -697,10 +1261,22 @@
             "video": "https://www.youtube.com/shorts/BnabqGFZzCs"
           },
           {
-            "route": "/series/what-if/no-colors/",
-            "image": "/assets/cover-no-colors.webp",
-            "title": "ماذا لو اختفت الألوان؟",
-            "video": "https://www.youtube.com/shorts/H0AL7Pdhr3o"
+            "route": "/series/what-if/walking-on-clouds/",
+            "image": "/assets/cover-walking-on-clouds.webp",
+            "title": "ماذا لو مشيت فوق الغيوم؟",
+            "video": "https://www.youtube.com/shorts/Kp1oqqkNBws"
+          },
+          {
+            "route": "/series/what-if/ant-size/",
+            "image": "/assets/cover-ant-size.webp",
+            "title": "ماذا لو أصبحت بحجم نملة؟",
+            "video": "https://www.youtube.com/shorts/TirQBo94kK8"
+          },
+          {
+            "route": "/series/what-if/no-gravity/",
+            "image": "/assets/cover-no-gravity.webp",
+            "title": "ماذا لو اختفت الجاذبية؟",
+            "video": "https://www.youtube.com/shorts/MsXzLeIvUf8"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLUj7wVfSWIE8"
@@ -708,22 +1284,46 @@
       "en": {
         "episodes": [
           {
-            "route": "/en/series/what-if/no-gravity/",
-            "image": "/assets/cover-no-gravity.webp",
-            "title": "What if gravity disappeared?",
-            "video": "https://www.youtube.com/shorts/MsXzLeIvUf8"
+            "route": "/en/series/what-if/video-365f5066704858584b386f/",
+            "image": "/assets/channel/6_PfpHXXK8o.jpg",
+            "title": "What if my rights disappeared?",
+            "video": "https://www.youtube.com/shorts/6_PfpHXXK8o"
           },
           {
-            "route": "/en/series/what-if/ant-size/",
-            "image": "/assets/cover-ant-size.webp",
-            "title": "What if you were the size of an ant?",
-            "video": "https://www.youtube.com/shorts/TirQBo94kK8"
+            "route": "/en/series/what-if/video-5a644b32474c70557a456b/",
+            "image": "/assets/channel/ZdK2GLpUzEk.jpg",
+            "title": "What if we had two suns?",
+            "video": "https://www.youtube.com/shorts/ZdK2GLpUzEk"
           },
           {
-            "route": "/en/series/what-if/walking-on-clouds/",
-            "image": "/assets/cover-walking-on-clouds.webp",
-            "title": "What if you could walk on clouds?",
-            "video": "https://www.youtube.com/shorts/Kp1oqqkNBws"
+            "route": "/en/series/what-if/video-522d725a31746468487659/",
+            "image": "/assets/channel/R-rZ1tdhHvY.jpg",
+            "title": "What if Earth stopped spinning?",
+            "video": "https://www.youtube.com/shorts/R-rZ1tdhHvY"
+          },
+          {
+            "route": "/en/series/what-if/video-7230686d66437466514849/",
+            "image": "/assets/channel/r0hmfCtfQHI.jpg",
+            "title": "What if time went backwards?",
+            "video": "https://www.youtube.com/shorts/r0hmfCtfQHI"
+          },
+          {
+            "route": "/en/series/what-if/video-74486477304e6246745063/",
+            "image": "/assets/channel/tHdw0NbFtPc.jpg",
+            "title": "What if soil were transparent?",
+            "video": "https://www.youtube.com/shorts/tHdw0NbFtPc"
+          },
+          {
+            "route": "/en/series/what-if/video-356871454d5254476e6645/",
+            "image": "/assets/shorts/5hqEMRTGnfE.webp",
+            "title": "What if the wind disappeared?",
+            "video": "https://www.youtube.com/shorts/5hqEMRTGnfE"
+          },
+          {
+            "route": "/en/series/what-if/no-colors/",
+            "image": "/assets/cover-no-colors.webp",
+            "title": "What if colors disappeared?",
+            "video": "https://www.youtube.com/shorts/H0AL7Pdhr3o"
           },
           {
             "route": "/en/series/what-if/no-friction/",
@@ -732,10 +1332,22 @@
             "video": "https://www.youtube.com/shorts/BnabqGFZzCs"
           },
           {
-            "route": "/en/series/what-if/no-colors/",
-            "image": "/assets/cover-no-colors.webp",
-            "title": "What if colors disappeared?",
-            "video": "https://www.youtube.com/shorts/H0AL7Pdhr3o"
+            "route": "/en/series/what-if/walking-on-clouds/",
+            "image": "/assets/cover-walking-on-clouds.webp",
+            "title": "What if you could walk on clouds?",
+            "video": "https://www.youtube.com/shorts/Kp1oqqkNBws"
+          },
+          {
+            "route": "/en/series/what-if/ant-size/",
+            "image": "/assets/cover-ant-size.webp",
+            "title": "What if you were the size of an ant?",
+            "video": "https://www.youtube.com/shorts/TirQBo94kK8"
+          },
+          {
+            "route": "/en/series/what-if/no-gravity/",
+            "image": "/assets/cover-no-gravity.webp",
+            "title": "What if gravity disappeared?",
+            "video": "https://www.youtube.com/shorts/MsXzLeIvUf8"
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLUj7wVfSWIE8"
@@ -745,6 +1357,72 @@
       "id": "short-stories",
       "ar": {
         "episodes": [
+          {
+            "route": "/series/short-stories/video-45784a443936384f454e49/",
+            "image": "/assets/channel/ExJD968OENI.jpg",
+            "title": "ريان والعصفور الصغير",
+            "video": "https://www.youtube.com/watch?v=ExJD968OENI"
+          },
+          {
+            "route": "/series/short-stories/video-6f525043674562546e6934/",
+            "image": "/assets/channel/oRPCgEbTni4.jpg",
+            "title": "دلفين الصغير وكنز البحر",
+            "video": "https://www.youtube.com/watch?v=oRPCgEbTni4"
+          },
+          {
+            "route": "/series/short-stories/video-4f5054354e57666f6f6f38/",
+            "image": "/assets/channel/OPT5NWfooo8.jpg",
+            "title": "يوسف والكوب المكسور",
+            "video": "https://www.youtube.com/watch?v=OPT5NWfooo8"
+          },
+          {
+            "route": "/series/short-stories/video-705f2d4f7467516d367245/",
+            "image": "/assets/channel/p_-OtgQm6rE.jpg",
+            "title": "ليان والبذرة الصغيرة",
+            "video": "https://www.youtube.com/watch?v=p_-OtgQm6rE"
+          },
+          {
+            "route": "/series/short-stories/video-3366645a6d397937613530/",
+            "image": "/assets/channel/3fdZm9y7a50.jpg",
+            "title": "نور واللعبة الضائعة",
+            "video": "https://www.youtube.com/watch?v=3fdZm9y7a50"
+          },
+          {
+            "route": "/series/short-stories/video-3749345552724741766530/",
+            "image": "/assets/channel/7I4URrGAve0.jpg",
+            "title": "زياد والعسل المشترك",
+            "video": "https://www.youtube.com/shorts/7I4URrGAve0"
+          },
+          {
+            "route": "/series/short-stories/video-57434e7a66677958463755/",
+            "image": "/assets/channel/WCNzfgyXF7U.jpg",
+            "title": "العنكبوت الصغير ونجمة الشبكة",
+            "video": "https://www.youtube.com/shorts/WCNzfgyXF7U"
+          },
+          {
+            "route": "/series/short-stories/video-635f593567337467504e55/",
+            "image": "/assets/channel/c_Y5g3tgPNU.jpg",
+            "title": "سالم والنجمة الصغيرة",
+            "video": "https://www.youtube.com/shorts/c_Y5g3tgPNU"
+          },
+          {
+            "route": "/series/short-stories/video-656f7434477378354c7138/",
+            "image": "/assets/shorts/eot4Gsx5Lq8.webp",
+            "title": "الفيل الذي أراد الطيران",
+            "video": "https://www.youtube.com/shorts/eot4Gsx5Lq8"
+          },
+          {
+            "route": "/series/short-stories/video-4245583446387a68627859/",
+            "image": "/assets/shorts/BEX4F8zhbxY.webp",
+            "title": "مظلّة الصداقة",
+            "video": "https://www.youtube.com/shorts/BEX4F8zhbxY"
+          },
+          {
+            "route": "/series/short-stories/video-48594d574873703474386b/",
+            "image": "/assets/shorts/HYMWHsp4t8k.webp",
+            "title": "الأرنب والفراشة",
+            "video": "https://www.youtube.com/shorts/HYMWHsp4t8k"
+          },
           {
             "route": "/series/short-stories/little-umbrella/",
             "image": "/assets/episode-little-umbrella.webp",
@@ -757,6 +1435,72 @@
       "en": {
         "episodes": [
           {
+            "route": "/en/series/short-stories/video-45784a443936384f454e49/",
+            "image": "/assets/channel/ExJD968OENI.jpg",
+            "title": "Rayan and the little bird",
+            "video": "https://www.youtube.com/watch?v=ExJD968OENI"
+          },
+          {
+            "route": "/en/series/short-stories/video-6f525043674562546e6934/",
+            "image": "/assets/channel/oRPCgEbTni4.jpg",
+            "title": "Little Dolphin and the treasure of the sea",
+            "video": "https://www.youtube.com/watch?v=oRPCgEbTni4"
+          },
+          {
+            "route": "/en/series/short-stories/video-4f5054354e57666f6f6f38/",
+            "image": "/assets/channel/OPT5NWfooo8.jpg",
+            "title": "Yusuf and the broken cup",
+            "video": "https://www.youtube.com/watch?v=OPT5NWfooo8"
+          },
+          {
+            "route": "/en/series/short-stories/video-705f2d4f7467516d367245/",
+            "image": "/assets/channel/p_-OtgQm6rE.jpg",
+            "title": "Layan and the tiny seed",
+            "video": "https://www.youtube.com/watch?v=p_-OtgQm6rE"
+          },
+          {
+            "route": "/en/series/short-stories/video-3366645a6d397937613530/",
+            "image": "/assets/channel/3fdZm9y7a50.jpg",
+            "title": "Nour and the missing toy",
+            "video": "https://www.youtube.com/watch?v=3fdZm9y7a50"
+          },
+          {
+            "route": "/en/series/short-stories/video-3749345552724741766530/",
+            "image": "/assets/channel/7I4URrGAve0.jpg",
+            "title": "Ziad shares the honey",
+            "video": "https://www.youtube.com/shorts/7I4URrGAve0"
+          },
+          {
+            "route": "/en/series/short-stories/video-57434e7a66677958463755/",
+            "image": "/assets/channel/WCNzfgyXF7U.jpg",
+            "title": "The little spider and the star in the web",
+            "video": "https://www.youtube.com/shorts/WCNzfgyXF7U"
+          },
+          {
+            "route": "/en/series/short-stories/video-635f593567337467504e55/",
+            "image": "/assets/channel/c_Y5g3tgPNU.jpg",
+            "title": "Salem and the little star",
+            "video": "https://www.youtube.com/shorts/c_Y5g3tgPNU"
+          },
+          {
+            "route": "/en/series/short-stories/video-656f7434477378354c7138/",
+            "image": "/assets/shorts/eot4Gsx5Lq8.webp",
+            "title": "The elephant who wanted to fly",
+            "video": "https://www.youtube.com/shorts/eot4Gsx5Lq8"
+          },
+          {
+            "route": "/en/series/short-stories/video-4245583446387a68627859/",
+            "image": "/assets/shorts/BEX4F8zhbxY.webp",
+            "title": "The umbrella of friendship",
+            "video": "https://www.youtube.com/shorts/BEX4F8zhbxY"
+          },
+          {
+            "route": "/en/series/short-stories/video-48594d574873703474386b/",
+            "image": "/assets/shorts/HYMWHsp4t8k.webp",
+            "title": "The rabbit and the butterfly",
+            "video": "https://www.youtube.com/shorts/HYMWHsp4t8k"
+          },
+          {
             "route": "/en/series/short-stories/little-umbrella/",
             "image": "/assets/episode-little-umbrella.webp",
             "title": "The Little Umbrella",
@@ -764,6 +1508,53 @@
           }
         ],
         "playlist": "https://www.youtube.com/playlist?list=PLMGFo8Uo4eIw"
+      }
+    },
+    {
+      "id": "welcome",
+      "ar": {
+        "episodes": [
+          {
+            "route": "/series/welcome/video-754a585176657473715773/",
+            "image": "/assets/channel/uJXQvetsqWs.jpg",
+            "title": "اكتشفوا كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=uJXQvetsqWs"
+          },
+          {
+            "route": "/series/welcome/video-4c7a684857367045757755/",
+            "image": "/assets/shorts/LzhHW6pEuwU.webp",
+            "title": "كيف صنعنا كوكب فضول بالذكاء الاصطناعي؟",
+            "video": "https://www.youtube.com/shorts/LzhHW6pEuwU"
+          },
+          {
+            "route": "/series/welcome/video-78515f4b30724469326134/",
+            "image": "/assets/shorts/xQ_K0rDi2a4.webp",
+            "title": "جولة في عالم اللعب والتعلّم",
+            "video": "https://www.youtube.com/shorts/xQ_K0rDi2a4"
+          }
+        ]
+      },
+      "en": {
+        "episodes": [
+          {
+            "route": "/en/series/welcome/video-754a585176657473715773/",
+            "image": "/assets/channel/uJXQvetsqWs.jpg",
+            "title": "Discover Kokab Fodool",
+            "video": "https://www.youtube.com/watch?v=uJXQvetsqWs"
+          },
+          {
+            "route": "/en/series/welcome/video-4c7a684857367045757755/",
+            "image": "/assets/shorts/LzhHW6pEuwU.webp",
+            "title": "Making Kokab Fodool with AI",
+            "video": "https://www.youtube.com/shorts/LzhHW6pEuwU"
+          },
+          {
+            "route": "/en/series/welcome/video-78515f4b30724469326134/",
+            "image": "/assets/shorts/xQ_K0rDi2a4.webp",
+            "title": "Explore games, stories and learning",
+            "video": "https://www.youtube.com/shorts/xQ_K0rDi2a4"
+          }
+        ]
       }
     }
   ]

@@ -652,3 +652,8 @@ ul, ol { margin: 0; }
 @media(prefers-reduced-motion:reduce){.game-board .fudool-art{transition:none;animation:none!important;transform:none!important}}
 
 .player-encouragement{color:#473593;font-weight:700;line-height:1.55;overflow-wrap:anywhere;margin-block:.25rem .65rem;text-align:center}
+
+/* Show the centre portrait within each YouTube landscape thumbnail. */
+:is(.episode-art,.v5-episode-art,.video-cover):has(img[src^="/assets/channel/"]) {overflow:hidden}
+:is(.episode-art,.v5-episode-art,.video-cover) img[src^="/assets/channel/"] {clip-path:inset(0 28.9%);transform:scale(2.36);object-fit:contain}
+:is(.episode-art,.v5-episode-art,.video-cover) img:is([src="/assets/channel/uJXQvetsqWs.jpg"],[src="/assets/channel/ExJD968OENI.jpg"],[src="/assets/channel/oRPCgEbTni4.jpg"],[src="/assets/channel/OPT5NWfooo8.jpg"],[src="/assets/channel/p_-OtgQm6rE.jpg"],[src="/assets/channel/3fdZm9y7a50.jpg"]) {clip-path:none;transform:none;object-fit:contain}

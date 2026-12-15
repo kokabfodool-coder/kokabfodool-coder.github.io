@@ -123,3 +123,8 @@
 .v5-nav .v5-pages-icon{width:35px;height:35px;flex:none;object-fit:contain;border-radius:50%;display:block}
 @media(max-width:700px){.v5-nav .v5-pages-icon{width:30px;height:30px}}
 @media(max-width:340px){.v5-nav .v5-pages-icon{width:28px;height:28px}}
+
+/* Show the centre portrait within each YouTube landscape thumbnail. */
+:is(.episode-art,.v5-episode-art,.video-cover):has(img[src^="/assets/channel/"]) {overflow:hidden}
+:is(.episode-art,.v5-episode-art,.video-cover) img[src^="/assets/channel/"] {clip-path:inset(0 28.9%);transform:scale(2.36);object-fit:contain}
+:is(.episode-art,.v5-episode-art,.video-cover) img:is([src="/assets/channel/uJXQvetsqWs.jpg"],[src="/assets/channel/ExJD968OENI.jpg"],[src="/assets/channel/oRPCgEbTni4.jpg"],[src="/assets/channel/OPT5NWfooo8.jpg"],[src="/assets/channel/p_-OtgQm6rE.jpg"],[src="/assets/channel/3fdZm9y7a50.jpg"]) {clip-path:none;transform:none;object-fit:contain}
