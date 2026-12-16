@@ -36,7 +36,8 @@ adb shell am start -W -n "$activity"
 
 find_label() {
   local label=$1 tap=$2 node_class=${3:-}
-  python3 - "$label" "$tap" "$node_class" <<'PY'
+  local scroll_target=${4:-bottom}
+  python3 - "$label" "$tap" "$node_class" "$scroll_target" <<'PY'
 import re
 import subprocess
 import sys
@@ -44,7 +45,7 @@ import time
 import unicodedata
 import xml.etree.ElementTree as ET
 
-label, tap, node_class = sys.argv[1:]
+label, tap, node_class, scroll_target = sys.argv[1:]
 def normalize(text):
     return ''.join(c for c in unicodedata.normalize('NFKD', text)
                    if not unicodedata.combining(c) and unicodedata.category(c) != 'Cf').strip()
@@ -99,7 +100,8 @@ for attempt in range(15):
                 time.sleep(.5)
                 continue
     if attempt in (3,6,9,12):
-        subprocess.run(['adb','shell','input','swipe','193', '1110' if story_reader else '725','193','370','350'],check=True)
+        start_y, end_y = ('370', '725') if scroll_target == 'top' else ('1110' if story_reader else '725', '370')
+        subprocess.run(['adb','shell','input','swipe','193',start_y,'193',end_y,'350'],check=True)
     time.sleep(1)
 print('Visible controls:', visible, flush=True)
 # Preserve the actual failed screen and WebView accessibility tree for diagnosis.
@@ -179,7 +181,7 @@ find_label 'الحروف العربية' yes
 find_label 'صفحة 1' no
 adb exec-out screencap -p > build/play-device/android-offline-pdf.png
 find_label 'رجوع إلى التطبيق' yes
-find_label 'الصوت واسم اللاعب' yes
+find_label 'الصوت واسم اللاعب' yes '' top
 find_label 'اسم اللاعب' no
 find_label 'مستويات الصوت' no
 find_label 'حقل اسم اللاعب' yes android.widget.EditText
