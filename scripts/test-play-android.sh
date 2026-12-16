@@ -67,12 +67,14 @@ for attempt in range(15):
                 x1,y1,x2,y2 = map(int,re.findall(r'\d+',node.get('bounds','')))
                 if x2 <= x1 or y2 <= y1:
                     continue
-                captions = [normalize(node.get(key, '')) for key in ('text', 'content-desc')]
+                captions = [normalize(node.get(key, '')) for key in ('text', 'content-desc', 'hint')]
                 visible.extend(text for text in captions if text)
                 exact = needle in captions
                 if label in ('الحكايات','الحلقات','الرئيسية') and not exact: continue
                 if node_class:
                     if node.get('class') != node_class or node.get('enabled') != 'true':
+                        continue
+                    if not any(needle in text for text in captions):
                         continue
                     exact = True
                 elif not any(needle in text for text in captions):
@@ -185,9 +187,10 @@ find_label 'العودة إلى المزيد' yes
 find_label 'الصوت واسم اللاعب' yes '' top
 find_label 'اسم اللاعب' no
 find_label 'مستويات الصوت' no
-find_label 'حقل اسم اللاعب' yes android.widget.EditText
+find_label 'اسم اللاعب' yes android.widget.EditText top
 adb shell input text 'Fudool'
-find_label 'حفظ الاسم' yes
+adb shell input keyevent 4
+find_label 'حفظ الاسم' yes '' top
 find_label 'حُفظ اسم اللاعب' no
 adb exec-out screencap -p > build/play-device/android-offline-settings.png
 find_label 'الرئيسية' yes
