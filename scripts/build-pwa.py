@@ -74,7 +74,8 @@ for p in root.rglob('index.html'):
 for p in assets.glob('*.js'):
     s=p.read_text()
     s=re.sub(r'(game-progress\.js\?v=)\d+',lambda m:m[1]+'16',s)
-    s=re.sub(r'(game-extra\.js\?v=)\d+',lambda m:m[1]+'21',s)
+    s=re.sub(r'(game-extra\.js\?v=)\d+',lambda m:m[1]+'26',s)
+    s=re.sub(r'(trace-assessment\.js\?v=)\d+',lambda m:m[1]+'7',s)
     s=re.sub(r'(game-age-paths\.js\?v=)\d+',lambda m:m[1]+'6',s)
     p.write_text(s)
 level_counts = {}
@@ -90,6 +91,8 @@ for p in root.rglob('index.html'):
     if '.git' in p.parts or 'build' in p.parts:continue
     s=p.read_text()
     s=re.sub(r'(/assets/pwa\.(?:js|css))(?:\?v=\d+)?(?=["\'])',lambda m:m[1]+'?v=2',s)
+    s=re.sub(r'(/assets/site\.css)(?:\?v=\d+)?(?=["\'])',lambda m:m[1]+'?v=14',s)
+    s=re.sub(r'(/assets/immersive-games\.css\?v=)\d+',lambda m:m[1]+'3',s)
     if re.fullmatch(r'(?:en/)?games/[^/]+/index\.html',p.as_posix()):
         s=re.sub(r'<link rel="stylesheet" href="/assets/game-age-paths\.css\?v=\d+"\s*/?>\n?', '', s)
         s=s.replace('</head>',age_style+'</head>',1)
@@ -99,7 +102,7 @@ for p in root.rglob('index.html'):
     s=re.sub(r'(data-game-id="([a-z-]+)" data-level-count=")\d+',lambda m:m[1]+str(level_counts[m[2]]),s)
     s=re.sub(r'(/assets/age-journey\.js\?v=)\d+',lambda m:m[1]+'11',s)
     # Bump entry points whose imports were changed.
-    for name,ver in [('games',22),('letter-match',19),('vowel-drive',22),('interactive-games',15),('planet-adventures',14),('sound-world',9),('game-progress',16),('app-experience',9)]:
+    for name,ver in [('games',27),('letter-match',19),('vowel-drive',23),('interactive-games',15),('planet-adventures',14),('sound-world',9),('game-progress',16),('app-experience',9)]:
         s=re.sub(r'(/assets/'+name+r'\.js\?v=)\d+',lambda m:m[1]+str(ver),s)
     p.write_text(s)
 # Pack includes the current canonical app/game pages, all local media and code required by the games.
@@ -127,6 +130,24 @@ for p in assets.rglob('*'):
         continue
     if p.is_file() and p.suffix.lower() in {'.js','.css','.svg','.webp','.png','.jpg','.jpeg','.mp3','.ogg','.wav','.woff2','.json'}:
         files['/'+urllib.parse.quote(p.as_posix(),safe='/')]=p
+# Include same-origin CSS and JavaScript linked directly from packed pages,
+# including game-specific stylesheets that live beside a game instead of assets/.
+root_path = root.resolve()
+for page in list(files.values()):
+    if page.suffix.lower() != '.html':
+        continue
+    for resource_url in re.findall(r'(?:src|href)=["\']([^"\']+\.(?:js|css)(?:\?[^"\']*)?)["\']', page.read_text(), re.I):
+        parsed = urllib.parse.urlsplit(resource_url)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            continue
+        if parsed.path.startswith('/'):
+            resource = root_path / urllib.parse.unquote(parsed.path.lstrip('/'))
+            url = parsed.path
+        else:
+            resource = (page.parent / urllib.parse.unquote(parsed.path)).resolve()
+            url = '/' + resource.relative_to(root_path).as_posix()
+        if resource.is_file():
+            files[url] = resource
 h=hashlib.sha256();total=0
 for url,p in sorted(files.items()):
     assert p.is_file(),(url,p)

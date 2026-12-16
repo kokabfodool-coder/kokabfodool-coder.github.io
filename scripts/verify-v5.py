@@ -63,7 +63,7 @@ for lang,prefix in [('ar',''),('en','en/')]:
                 assert min(offers) < max(offers) and min(offers) <= task['budget']
         if page.parent.name == 'code-robo':
             directions = {(0, -1): 'U', (-1, 0): 'L', (0, 1): 'D', (1, 0): 'R'}
-            for task in levels[23]['rounds']:
+            for task in levels[29]['rounds']:
                 coordinates = task['path']
                 commands = [directions[b[0]-a[0], b[1]-a[1]] for a, b in zip(coordinates, coordinates[1:])]
                 assert len(commands) == len(task['program'])
@@ -86,9 +86,9 @@ for lang,prefix in [('ar',''),('en','en/')]:
                 assert solutions == 1
         if page.parent.name == 'puzzle':
             assert all(task['rotate'] and task['cols'] == task['rows'] and task['image'] in paths
-                       for task in levels[13]['rounds'])
+                       for task in levels[-1]['rounds'])
         level_count+=len(levels)
-    assert level_count==500,(lang,level_count)
+    assert level_count==521,(lang,level_count)
     assert all('/'+p.parent.as_posix()+'/' in paths for p in pages)
     download=(root/(prefix+'app/index.html')).read_text()
     assert download.count('data-release-mode="unified"')==1

@@ -1,6 +1,6 @@
 import {vowelClipId} from './vowel-audio-review.js?v=2';
 import {illustrate,createIllustration} from './learning-art.js?v=2';
-import {speak,stopSpeech,playRecording} from './game-extra.js?v=21';
+import {speak,stopSpeech,playRecording} from './game-extra.js?v=26';
 import { bindJourney, shuffle } from './game-progress.js?v=16';
 
 const game = document.querySelector('[data-letter-match]');

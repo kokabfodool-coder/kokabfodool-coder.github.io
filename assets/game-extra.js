@@ -3,18 +3,21 @@ import {vowelClipId} from './vowel-audio-review.js?v=2';
 import {playRecording, speak, stopSpeech, tones} from './game-voice.js?v=2';
 import {renderIceExperiment} from './ice-experiment.js?v=2';
 export {playRecording, speak, stopSpeech} from './game-voice.js?v=2';
-import {drawGuide,evaluateTrace} from './trace-assessment.js?v=5';
+import {drawGuide,evaluateTrace} from './trace-assessment.js?v=7';
 import {drawWritingReview, startingMarker} from './writing-review.js?v=1';
 import {createIllustration,illustrate} from './learning-art.js?v=2';
 import {shuffle} from './game-progress.js?v=16';
 const ar=document.documentElement.lang==='ar';
 const tr=(a,b)=>ar?a:b;
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
+const isRoboLab=(()=>{try{return JSON.parse(document.getElementById('game-data')?.textContent||'{}').id==='robo-lab';}catch{return false;}})();
+const reportRoboLabAnswer=state=>{if(isRoboLab)document.dispatchEvent(new CustomEvent('robo-lab-answer',{detail:{state}}));};
 export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}){
   const {kind}=round;let finished=false;
+  options.dataset.roundKind=kind;
   const say=(text,state='')=>{feedback.textContent=text;feedback.dataset.state=state;};
-  const done=()=>{if(finished)return;finished=true;journey.solve();say(tr('أحسنت! أكملت الجولة.','Well done! Round complete.'),'correct');next.hidden=false;next.disabled=false;};
-  const wrong=()=>{journey.mistake();say(tr('حاول مرة أخرى.','Try again.'),'wrong');};
+  const done=()=>{if(finished)return;finished=true;journey.solve();say(tr('أحسنت! أكملت الجولة.','Well done! Round complete.'),'correct');reportRoboLabAnswer('correct');next.hidden=false;next.disabled=false;};
+  const wrong=()=>{journey.mistake();say(tr('حاول مرة أخرى.','Try again.'),'wrong');reportRoboLabAnswer('wrong');};
   const button=(label,handler,cls='game-option')=>{const b=el('button',label,cls);b.type='button';b.addEventListener('click',handler);return b;};
   if(kind==='quiz'){
     if (round.table) {
@@ -362,6 +365,8 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
   }
   if (kind === 'puzzle') {
     const {cols, rows, image, rotate} = round;
+    const fallbackImage = '/assets/games/puzzle/puzzle-01.webp';
+    let puzzleImage = image;
     const total = cols * rows;
     const order = shuffle(Array.from({length: total}, (_, i) => i));
     if (order.every((piece, slot) => piece === slot)) [order[0], order[1]] = [order[1], order[0]];
@@ -371,7 +376,7 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
 
     const preview = el('img', '', 'extra-puzzle-preview discovery-preview');
     preview.classList.toggle('rotating-puzzle-preview', Boolean(rotate));
-    preview.src = image;
+    preview.src = puzzleImage;
     preview.alt = tr('الصورة الأصلية', 'Original picture');
     const panel = el('div', '', 'puzzle-reference');
     const toggle = button(tr('إخفاء الصورة', 'Hide picture'), () => {
@@ -447,7 +452,7 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
         const pieceLabel = tr('قطعة ', 'Piece ') + (piece + 1);
         tile.setAttribute('aria-label', rotate ? pieceLabel + ' · ' + angle + '°' : pieceLabel);
         const art = rotate ? el('span', '', 'puzzle-piece-art') : tile;
-        art.style.backgroundImage = 'url("' + image + '")';
+        art.style.backgroundImage = 'url("' + puzzleImage + '")';
         const fullWidth = cols * scaleX;
         const fullHeight = rows * scaleY;
         art.style.backgroundSize = (fullWidth * 100) + '% ' + (fullHeight * 100) + '%';
@@ -467,6 +472,17 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
     }
 
     preview.addEventListener('load', () => { sizePuzzle(); draw(selected); });
+    preview.addEventListener('error', () => {
+      if (puzzleImage === fallbackImage) {
+        preview.alt = tr('تعذر تحميل صورة البازل. أعد المحاولة لاحقًا.','The puzzle picture could not be loaded. Please try again later.');
+        return;
+      }
+      puzzleImage = fallbackImage;
+      preview.alt = tr('صورة بديلة للبازل','Alternative puzzle picture');
+      preview.src = puzzleImage;
+      sizePuzzle();
+      draw(selected);
+    });
     sizePuzzle();
     draw();
     return;
@@ -530,7 +546,7 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
     let marker;
     let strokes = [], pointer = null, ink = '#6b4bc3';
     const ctx = canvas.getContext('2d');
-    const instructions = tr('تُقبل الكتابة عند تجاوز 75%.', 'A score above 75% passes.');
+    const instructions = tr('معيار النجاح: غطِّ معظم المسار المنقّط، وحافظ على قرب خطك منه؛ لا يلزم تطابق دقيق.', 'Pass by covering most of the dotted path and keeping your line close; an exact match is not required.');
     function resetResult() {
       if (!assessment.dataset.result) return;
       delete assessment.dataset.result;

@@ -106,15 +106,17 @@ function alignWord(canvas, ink, target) {
 
 export function traceGrade(coverage, precision) {
   const percent = Math.round(Math.min(coverage, precision) * 1000) / 10;
-  return {percent, pass: percent > 75};
+  // Handwriting naturally varies in width and placement. This is a forgiving
+  // shape check, not a pixel-perfect path test.
+  return {percent, pass: coverage >= 0.58 && precision >= 0.45};
 }
 
 export function evaluateTrace(guide, inkCanvas) {
   const raw = maskOf(inkCanvas);
   const ink = guide.word ? alignWord(inkCanvas, raw, guide.box) : raw;
   const inkDistance = distance(ink);
-  const coverRadius = guide.word ? 6 : 4.5;
-  const precisionRadius = guide.word ? 7 : 5.5;
+  const coverRadius = guide.word ? 10 : 9;
+  const precisionRadius = guide.word ? 13 : 12;
   let covered = 0, inside = 0, inkTotal = 0;
   const missed = [];
   for (let i = 0; i < size; i++) {

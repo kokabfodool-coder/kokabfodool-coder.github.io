@@ -50,3 +50,37 @@
 .code-lab[data-complete=true]{border-color:#459d75;background:#d9f7e4}
 @media(max-width:480px){.market-checkout{gap:.35rem}.market-receipt,.market-register{padding:.4rem}.market-coins{gap:.55rem}.market-shelf{gap:.3rem}.market-line{font-size:.7rem}.market-heading{font-size:.78rem}.code-lab{padding:.35rem}.code-grid.robo-maze{width:min(100%,280px)}.market-actions .button{font-size:.76rem;padding:.4rem .65rem}.code-arrow small{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.code-rover,.market-coin{transition:none!important;animation:none!important}}
+
+/* Code Robo: keep the direction pad beside (not over) the visible program. */
+[data-immersive="maze"] .code-lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:.5rem}
+[data-immersive="maze"] .code-lab-head{grid-column:1/-1}
+[data-immersive="maze"] .code-grid.robo-maze{grid-column:1;grid-row:2;width:min(100%,min(330px,42vh));align-self:center}
+[data-immersive="maze"] .code-program{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+[data-immersive="maze"] .code-keypad{grid-column:2;grid-row:3;width:100%;align-self:start;gap:.25rem}
+[data-immersive="maze"] .code-keypad .code-arrow{min-height:clamp(40px,7vh,57px)}
+[data-immersive="maze"] .code-program .market-actions{margin-block-start:auto}
+@media(max-width:560px){
+ [data-immersive="maze"] .code-lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.35rem;gap:.35rem}
+ [data-immersive="maze"] .code-grid.robo-maze{width:min(100%,42vw,34vh);border-width:3px}
+ [data-immersive="maze"] .code-program{padding:.3rem}
+ [data-immersive="maze"] .code-chip{min-width:23px;height:27px;font-size:1rem}
+ [data-immersive="maze"] .code-keypad .code-arrow{min-height:39px;padding:.15rem}
+ [data-immersive="maze"] .code-arrow strong{font-size:1.35rem}
+ [data-immersive="maze"] .code-arrow small{font-size:.56rem}
+}
+@media(max-width:360px){[data-immersive="maze"] .code-lab{grid-template-columns:minmax(0,1fr)}[data-immersive="maze"] .code-grid.robo-maze,[data-immersive="maze"] .code-program,[data-immersive="maze"] .code-keypad{grid-column:1;grid-row:auto}[data-immersive="maze"] .code-grid.robo-maze{width:min(100%,48vh)} }
+/* The renderer owns keypad placement as a sibling; flatten only this game's wrappers. */
+[data-game-theme="code-robo"] .game-cue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.45rem}
+[data-game-theme="code-robo"] .code-lab,[data-game-theme="code-robo"] .game-options{display:contents}
+[data-game-theme="code-robo"] .code-lab-head{grid-column:1/-1;grid-row:1}
+[data-game-theme="code-robo"] .code-grid.robo-maze{grid-column:1;grid-row:2;width:min(100%,min(330px,42vh))}
+[data-game-theme="code-robo"] .code-program{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+[data-game-theme="code-robo"] .code-keypad{grid-column:2;grid-row:3;width:100%;align-self:start}
+[data-game-theme="code-robo"] .game-options>.market-actions{grid-column:1/-1;grid-row:4}
+@media(max-width:560px){
+ [data-game-theme="code-robo"] .code-grid.robo-maze{width:min(100%,42vw,34vh)}
+ [data-game-theme="code-robo"] .code-keypad .code-arrow{min-height:39px;padding:.15rem}
+ [data-game-theme="code-robo"] .code-arrow strong{font-size:1.35rem}
+ [data-game-theme="code-robo"] .code-arrow small{font-size:.56rem}
+}
+@media(max-width:360px){[data-game-theme="code-robo"] .game-cue{grid-template-columns:minmax(0,1fr)}[data-game-theme="code-robo"] .code-grid.robo-maze,[data-game-theme="code-robo"] .code-program,[data-game-theme="code-robo"] .code-keypad,[data-game-theme="code-robo"] .code-lab-head{grid-column:1;grid-row:auto}[data-game-theme="code-robo"] .code-grid.robo-maze{width:min(100%,48vh)}}

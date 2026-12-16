@@ -34,6 +34,14 @@ let steeringPointer = null;
 const audio = new Audio();
 audio.preload = 'none';
 watchInstructionAudio(audio);
+// Repaired clips have measured peaks from -9.2 to -1.9 dBFS. Apply attenuation
+// only (never boost) to the loudest ones, targeting a -5 dBFS peak ceiling.
+// This changes playback level, not the recordings or their pronunciation.
+const repairedPeakDb = new Map([[8,-2.8],[11,-4.3],[12,-4.5],[14,-7.3],[22,-3.8],[23,-6.5],[25,-3.2],[35,-3.5],[36,-4.2],[38,-2.3],[52,-2.6],[53,-6.2],[58,-3.2],[70,-3.2],[74,-8.0],[75,-6.1],[80,-9.2],[83,-6.4]]);
+function applyClipLevel(id){
+  const peakDb=repairedPeakDb.get(id);
+  audio.volume=peakDb===undefined?1:Math.min(1,10**((-5-peakDb)/20));
+}
 let playback = 0;
 let driveTimer;
 const routeMeter=document.createElement('div');routeMeter.className='drive-route-meter';routeMeter.setAttribute('aria-label',tr('تقدم الرحلة','Journey progress'));scene.before(routeMeter);
@@ -66,6 +74,7 @@ async function hear(){
   listenLabel.textContent=tr('جارٍ التحميل…','Loading…');
   const source=driveAudioSource(target.audio);
   if(audio.getAttribute('src')!==source)audio.src=source;
+  applyClipLevel(target.audio);
   audio.currentTime=0;
   try{await audio.play();if(request!==playback)return;listenLabel.textContent=tr('أعد الاستماع','Listen again');adult.open=false;}
   catch{if(request!==playback)return;listen.disabled=true;listenLabel.textContent=tr('الصوت غير متاح — تدريب بصري','Audio unavailable — visual practice');showVisual(target);adult.open=true;}

@@ -1,7 +1,7 @@
 import {respond,collect} from './play-feedback.js';
 import {illustrate} from './learning-art.js?v=2';
 import { bindJourney, shuffle } from './game-progress.js?v=16';
-import {renderExtra,stopSpeech,speak} from './game-extra.js?v=23';
+import {renderExtra,stopSpeech,speak} from './game-extra.js?v=26';
 
 const board = document.querySelector('[data-game]');
 const game = JSON.parse(document.getElementById('game-data').textContent);

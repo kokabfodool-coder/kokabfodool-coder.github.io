@@ -159,9 +159,9 @@ ul, ol { margin: 0; }
 .round-arrow { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tone); color: var(--tone-strong); font-size: .87rem; }
 .episode-card a { display: flex; flex-direction: column; height: 100%; }
 .episode-art { overflow: hidden; position: relative; aspect-ratio: 16/9; border-start-start-radius: calc(var(--radius) - 1px); border-start-end-radius: calc(var(--radius) - 1px); background: radial-gradient(ellipse at 50% 4%, #ffffffa6, transparent 70%), var(--tone); }
-.episode-grid:has(.portrait-cover) .episode-art { aspect-ratio: 5/6; }
-.episode-art img { position: absolute; inset: 0; margin: auto; inline-size: 100%; block-size: 100%; object-fit: contain; }
-.portrait-cover img { inline-size: auto; block-size: 92%; max-inline-size: 94%; border-radius: 9px; box-shadow: 0 4px 13px #21183d30; }
+.episode-grid:has(.portrait-cover) .episode-art { aspect-ratio: 2/3; }
+.episode-art img { position: absolute; inset: 0; margin: auto; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.portrait-cover img { inline-size: 100%; block-size: 100%; max-inline-size: none; border-radius: 0; object-fit: cover; box-shadow: none; }
 .art-play { display: grid; place-items: center; flex: none; inline-size: clamp(25px,3.3vw,36px); aspect-ratio: 1; border-radius: 50%; color: var(--tone-strong); background: var(--tone); font-size: .81rem; }
 .episode-card a:hover .art-play { color: #fff; background: var(--tone-strong); }
 .episode-caption { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: .55rem; padding: .7rem .74rem .85rem; }
@@ -679,3 +679,13 @@ ul, ol { margin: 0; }
 .guide-list img{width:62px;height:62px;object-fit:cover;border-radius:12px}
 @media(max-width:700px){.app-tour{display:block}.app-tour figure{display:none}}
 @media(prefers-reduced-motion:no-preference){.guide-list a:hover{background:#f8f5ff}}
+
+/* Episode library: put the series before its episodes; use one portrait crop for every cover source. */
+.episode-series-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); gap:clamp(.75rem,2vw,1.15rem); }
+.episode-series-card { overflow:hidden; }
+.episode-series-card > a { display:flex; flex-direction:column; height:100%; }
+.episode-series-art { position:relative; overflow:hidden; aspect-ratio:2/3; background:var(--tone,#f0edf8); }
+.episode-series-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.episode-series-caption { display:flex; align-items:center; gap:.55rem; padding:.8rem; min-height:76px; }
+.episode-series-caption h2 { flex:1; font-size:clamp(1rem,2.5vw,1.2rem); }
+.episode-series-count { color:var(--muted); font-size:.8rem; white-space:nowrap; }

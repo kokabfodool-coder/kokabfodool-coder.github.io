@@ -1,0 +1,76 @@
+/* The two comparison pictures must remain visible together on narrow screens. */
+.game-shell[data-game-theme="spot-differences"] [data-game] .game-cue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: .35rem;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(.25rem, 1.2vw, .6rem);
+}
+.game-shell[data-game-theme="spot-differences"] .new-total {
+  margin: 0;
+  font-size: clamp(.78rem, 2.5vw, 1rem);
+  line-height: 1.2;
+}
+.game-shell[data-game-theme="spot-differences"] .planet-spot-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.25rem, 1vw, .55rem);
+  width: min(100%, 760px);
+  max-width: none;
+  margin-inline: auto;
+}
+.game-shell[data-game-theme="spot-differences"] .planet-spot-wrap section {
+  min-width: 0;
+  container-type: inline-size;
+}
+.game-shell[data-game-theme="spot-differences"] .planet-spot-wrap h3 {
+  min-height: 2.2em;
+  margin: .1rem 0 .25rem;
+  font-size: clamp(.65rem, 2.5vw, .9rem);
+  line-height: 1.15;
+  text-align: center;
+}
+.game-shell[data-game-theme="spot-differences"] .planet-spot-grid {
+  width: 100%;
+  aspect-ratio: 1;
+  gap: clamp(1px, .45vw, 3px);
+  padding: clamp(2px, .55vw, 5px);
+  overflow: visible;
+}
+.game-shell[data-game-theme="spot-differences"] .planet-spot-cell {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(.55rem, 17cqi, 1.65rem);
+  line-height: 1;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.game-shell[data-game-theme="spot-differences"] button.planet-spot-cell {
+  -webkit-tap-highlight-color: transparent;
+}
+.game-shell[data-game-theme="spot-differences"] button.planet-spot-cell:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -2px;
+}
+@media (max-width: 480px) {
+  .game-shell[data-game-theme="spot-differences"] .planet-spot-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+  .game-shell[data-game-theme="spot-differences"] .planet-spot-wrap h3 {
+    font-size: clamp(.62rem, 2.6vw, .78rem);
+  }
+}
+@media (max-width: 360px) {
+  .game-shell[data-game-theme="spot-differences"] .game-board { padding: .55rem; }
+  .game-shell[data-game-theme="spot-differences"] .planet-spot-wrap { gap: .2rem; }
+  .game-shell[data-game-theme="spot-differences"] .planet-spot-grid { gap: 1px; padding: 2px; }
+}

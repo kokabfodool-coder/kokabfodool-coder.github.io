@@ -79,7 +79,7 @@ baseline = {}
 for root in (Path('.'), Path('en')):
     games = {p.parent.name:data(p) for p in (root/'games').glob('*/index.html')}
     counts = {name:len(d['levels']) for name,d in games.items()}
-    assert len(counts) == 20 and sum(counts.values()) == 500
+    assert len(counts) == 20 and sum(counts.values()) == 521
     for page in (root/'index.html', root/'games/index.html'):
         cards = re.findall('data-game-id="([^"]+)" data-level-count="([0-9]+)"', page.read_text())
         assert {name:int(n) for name,n in cards} == counts, page
@@ -103,5 +103,43 @@ for root in (Path('.'), Path('en')):
                     check_task(game,i,task)
                 except AssertionError as error:
                     raise AssertionError((root,game,i,j,task)) from error
-    assert sum(map(sum,baseline.values())) == 2362
-    print('PASS',root,'500 levels and 2362 rounds')
+    assert sum(map(sum,baseline.values())) == 2394
+    print('PASS',root,'521 levels and 2394 rounds')
+
+def robo_signature(level):
+    return tuple((task.get('kind'),task.get('size'),tuple(map(tuple,task.get('path',[]))),
+                  tuple(map(tuple,task.get('walls',[]))),task.get('limit'),tuple(task.get('program',[])))
+                 for task in level['rounds'])
+
+ar_robo = data(Path('games/code-robo/index.html'))['levels']
+en_robo = data(Path('en/games/code-robo/index.html'))['levels']
+assert len(ar_robo) == len(en_robo) == 36
+assert all(robo_signature(a) == robo_signature(e) for a,e in zip(ar_robo,en_robo))
+
+labels = {'Triangle':'مثلث','Square':'مربع','Circle':'دائرة','Rhombus':'مُعين','Rectangle':'مستطيل'}
+ar_planet = data(Path('games/planet-engineer/index.html'))['levels']
+en_planet = data(Path('en/games/planet-engineer/index.html'))['levels']
+for level, (ar_level,en_level) in enumerate(zip(ar_planet[:5],en_planet[:5]),1):
+    assert [t['kind'] for t in ar_level['rounds']] == [t['kind'] for t in en_level['rounds']]
+    for ar_task,en_task in zip(ar_level['rounds'],en_level['rounds']):
+        if en_task['kind'] == 'quiz':
+            assert ar_task['cue'] == en_task['cue']
+            assert ar_task['choices'] == [labels[x] for x in en_task['choices']]
+            assert ar_task['answer'] == labels[en_task['answer']]
+        elif en_task['kind'] == 'pattern':
+            for key in ('sequence','choices','answer'):
+                assert ar_task[key] == en_task[key],(level,key)
+
+for game, keys in {'sound-quiz':('audio','soundId','answer','choices'),
+                   'spot-differences':('before','after','differences','cols')}.items():
+    ar_levels = data(Path(f'games/{game}/index.html'))['levels']
+    en_levels = data(Path(f'en/games/{game}/index.html'))['levels']
+    assert len(ar_levels) == len(en_levels)
+    for level,(ar_level,en_level) in enumerate(zip(ar_levels,en_levels),1):
+        for ar_task,en_task in zip(ar_level['rounds'],en_level['rounds']):
+            for key in keys:
+                if key == 'choices' and game == 'sound-quiz':
+                    assert [(c['id'],c.get('art')) for c in ar_task[key]] == [(c['id'],c.get('art')) for c in en_task[key]],(game,level,key)
+                else:
+                    assert ar_task[key] == en_task[key],(game,level,key)
+print('PASS bilingual parity for Robo maps, core sound/difference data, and Planet Engineer levels 1–5')
