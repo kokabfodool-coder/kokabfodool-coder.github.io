@@ -1,0 +1,21 @@
+name: Channel sync
+on:
+  push:
+    branches: [feature/daily-channel-612]
+permissions:
+  contents: read
+  pages: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh api repos/$GITHUB_REPOSITORY/pages --jq '.build_type' || true
+          curl -fsSL --retry 2 'https://www.youtube.com/feeds/videos.xml?channel_id=UCeq2UrVt3XakxjVu-Oh9Tyw' -o videos.xml
+          head -c 900 videos.xml
+        env:
+          GH_TOKEN: ${{github.token}}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channel-feed
+          path: videos.xml
