@@ -42,9 +42,9 @@ const curriculum = {
     '8-10': [17, 'نفّذ تجربة، وسجّل القياسات واستدلّ بها', 'Run a test, record measurements and explain the results'],
   },
   puzzle: {
-    '3-5': [4, 'ركّب صورًا من 4 أو 6 قطع', 'Rebuild pictures with 4 or 6 pieces'],
+    '3-5': [6, 'ركّب صورًا من 4 أو 6 قطع', 'Rebuild pictures with 4 or 6 pieces'],
     '6-7': [7, 'ركّب صورًا من 9 قطع', 'Rebuild 9-piece pictures'],
-    '8-10': [14, 'ركّب الصور ودوّر القطع لتلائم أماكنها', 'Rebuild pictures and rotate pieces to fit'],
+    '8-10': [24, 'ركّب الصور ودوّر القطع لتلائم أماكنها', 'Rebuild pictures and rotate pieces to fit'],
   },
   'sound-quiz': {
     '3-5': [3, 'تعرّف إلى أصوات الحيوانات والحديقة', 'Recognize animal and garden sounds'],
@@ -62,9 +62,9 @@ const curriculum = {
     '8-10': [14, 'احسب وقت الوصول والمدة بين توقيتين', 'Calculate arrival times and elapsed minutes'],
   },
   'code-robo': {
-    '3-5': [5, 'حرّك روبو على شبكة صغيرة', 'Move Robo on a small grid'],
-    '6-7': [12, 'رتّب أوامر الاتجاه على مسارات أطول', 'Sequence direction commands on longer paths'],
-    '8-10': [24, 'خطّط حول الحواجز وأصلح الأوامر الخاطئة', 'Plan around obstacles and debug commands'],
+    '3-5': [13, 'حرّك روبو على شبكة صغيرة', 'Move Robo on a small grid'],
+    '6-7': [28, 'رتّب أوامر الاتجاه على مسارات أطول', 'Sequence direction commands on longer paths'],
+    '8-10': [36, 'خطّط حول الحواجز وأصلح الأوامر الخاطئة', 'Plan around obstacles and debug commands'],
   },
   'world-mishaal': {
     '6-7': [15, 'تعرّف إلى الأعلام والبلدان والمعالم', 'Recognize flags, countries and landmarks'],
@@ -103,11 +103,10 @@ const extensions = {
   "memory": {
     "3-5": [ 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
   },
-  "puzzle": {
-    "3-5": [ 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
-  },
   "spot-differences": {
-    "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+    "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    "6-7": [ 31, 32, 33],
+    "8-10": [ 34, 35, 36]
   },
   "english-abc": {
     "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25]
@@ -116,10 +115,8 @@ const extensions = {
     "3-5": [ 18, 19, 20, 21, 22, 23, 24, 25]
   },
   "sound-quiz": {
-    "3-5": [ 13, 14, 15, 16, 17, 18, 19, 20]
-  },
-  "code-robo": {
-    "3-5": [ 25, 26, 27, 28, 29, 30, 31, 32]
+    "3-5": [ 13, 14, 15, 16, 17, 18, 19, 20],
+    "6-7": [ 21, 22, 23, 24, 25, 26, 27, 28]
   },
   "planet-engineer": {
     "3-5": [ 20, 21, 22, 23, 24, 25, 26, 27]

@@ -76,6 +76,17 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'game map overflow '+lang+' '+id);
     await map.locator('button.game-level:not(:disabled)').first().click();
     await page.waitForFunction(()=>[...document.querySelectorAll('.game-board')].some(b=>!b.hidden&&!b.matches('.game-levels,.game-result')));
+    if(id==='vowel-drive'){
+     const audioUrl='/assets/vowel-drive-audio-v3/1.mp3?v=2';
+     const requestPromise=page.waitForRequest(request=>request.url().includes(audioUrl),{timeout:10000});
+     const responsePromise=page.waitForResponse(response=>response.url().includes(audioUrl),{timeout:10000});
+     assert.equal(await page.locator('[data-drive-listen]').isEnabled(),true);
+     await page.locator('[data-drive-listen]').click();
+     const [request,response]=await Promise.all([requestPromise,responsePromise]);
+     assert.equal(new URL(request.url()).searchParams.get('v'),'2');
+     assert.equal(response.status(),200);
+     await page.waitForFunction(()=>document.querySelector('[data-drive-listen-label]')?.textContent.trim()===(document.documentElement.lang==='ar'?'أعد الاستماع':'Listen again'),{timeout:10000});
+    }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'game play overflow '+lang+' '+id);
     if(['vowel-drive','counting','robo-lab','space-journey','grand-challenge'].includes(id))await page.screenshot({path:'build/v5-screenshots/'+lang+'-game-'+id+'.png',fullPage:true});
    }
@@ -104,6 +115,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    const seriesCards=page.locator('.episode-series-card');
    assert.equal(await seriesCards.count(),catalog.series.length);
    assert.equal(await seriesCards.locator('img').count(),0);
+   assert.equal(await seriesCards.locator('img, picture, svg').count(),0);
+   assert.equal(await seriesCards.locator('.episode-series-description').count(),catalog.series.length);
+   const seriesDescriptions=await seriesCards.locator('.episode-series-description').allTextContents();
+   assert(seriesDescriptions.every(description=>description.trim().length>=30),JSON.stringify(seriesDescriptions));
+   assert.equal(await seriesCards.locator('a[aria-describedby]').count(),catalog.series.length);
    const seriesRoutes=await page.locator('.episode-series-card > a').evaluateAll(links=>links.map(link=>new URL(link.href).pathname));
    assert.equal(seriesRoutes.length,catalog.series.length);
    assert(seriesRoutes.every(route=>route.startsWith(`${prefix}/series/`)),JSON.stringify(seriesRoutes));

@@ -1,9 +1,9 @@
 import {animatePlay,respond} from './play-feedback.js';
 import {vowelClipId} from './vowel-audio-review.js?v=2';
-import {playRecording, speak, stopSpeech, tones} from './game-voice.js?v=2';
+import {playRecording, speak, stopSpeech, tones} from './game-voice.js?v=3';
 import {renderIceExperiment} from './ice-experiment.js?v=2';
 export {playRecording, speak, stopSpeech} from './game-voice.js?v=2';
-import {drawGuide,evaluateTrace} from './trace-assessment.js?v=7';
+import {drawGuide,evaluateTrace} from './trace-assessment.js?v=8';
 import {drawWritingReview, startingMarker} from './writing-review.js?v=1';
 import {createIllustration,illustrate} from './learning-art.js?v=2';
 import {shuffle} from './game-progress.js?v=16';
@@ -640,9 +640,11 @@ export function renderExtra(round,{cue,options,feedback,next,journey,makeOption}
       review.hidden = false;
       if (!score.pass) {
         journey.mistake();
-        tip.textContent = dictation
-          ? tr('راجع الأجزاء البرتقالية ثم أعد الكتابة.', 'Practise the orange areas, then try writing again.')
-          : tr('راجع الأجزاء البرتقالية واتبع المسار المنقّط.', 'Check the orange areas and follow the dotted guide.');
+        tip.textContent = score.missingPart
+          ? tr('اكتب جميع أجزاء الكلمة ولا تنسَ نقاط الحروف، ثم أعد المحاولة.', 'Write every part of the word, including all letter dots, then try again.')
+          : dictation
+            ? tr('راجع الأجزاء البرتقالية ثم أعد الكتابة.', 'Practise the orange areas, then try writing again.')
+            : tr('راجع الأجزاء البرتقالية واتبع المسار المنقّط.', 'Check the orange areas and follow the dotted guide.');
         say(tr('حاول مرة أخرى.', 'Try again.'), 'wrong');
         return;
       }

@@ -47,7 +47,7 @@ const origin='http://127.0.0.1:8327',shell='https://appassets.androidplatform.ne
  const banner=await b.newPage({viewport:{width:1024,height:500}});
  const ar=lang==='ar';
  await banner.goto(origin+"/assets/");
- await banner.setContent(`<html dir="${ar?'rtl':'ltr'}"><style>@font-face{font-family:app;src:url(${origin}/assets/${ar?'noto-arabic-bold':'nunito'}.woff2)}body{margin:0;display:flex;align-items:center;justify-content:space-evenly; background:linear-gradient(130deg,#241258,#5033ad);font:700 34px app,sans-serif;color:#ffdb6f;text-align:center}strong{font-size:58px;color:white;display:block;line-height:1.6}img{border-radius:80px;width:324px}</style><img src="${origin}/assets/app-icon-512.png"><div><strong>${ar?'كوكب فضول':'Kokab Fodool'}</strong>${ar?'٢٠ لعبة و٥٠٠ مستوى':'20 games · 500 levels'}<br>${ar?'بالعربية والإنجليزية':'Arabic and English'}</div></html>`);
+ await banner.setContent(`<html dir="${ar?'rtl':'ltr'}"><style>@font-face{font-family:app;src:url(${origin}/assets/${ar?'noto-arabic-bold':'nunito'}.woff2)}body{margin:0;display:flex;align-items:center;justify-content:space-evenly; background:linear-gradient(130deg,#241258,#5033ad);font:700 34px app,sans-serif;color:#ffdb6f;text-align:center}strong{font-size:58px;color:white;display:block;line-height:1.6}img{border-radius:80px;width:324px}</style><img src="${origin}/assets/app-icon-512.png"><div><strong>${ar?'كوكب فضول':'Kokab Fodool'}</strong>${ar?'٢٠ لعبة و٥٢١ مستوى':'20 games · 521 levels'}<br>${ar?'بالعربية والإنجليزية':'Arabic and English'}</div></html>`);
  await banner.evaluate(()=>document.fonts.ready);
  await banner.screenshot({path:'build/journey/feature-'+lang+'.png'});
  await banner.close();

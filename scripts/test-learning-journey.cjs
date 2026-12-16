@@ -73,7 +73,7 @@ const {resolve} = require('node:path');
       }
     }
   }
-  assert.equal(checked,500);
+  assert.equal(checked,521);
   console.log('PASS: every curriculum level',checked);
   console.log('PASS: learning journeys, next unlocked level, age filtering, parent metrics, data integrity');
 })().catch(err=>{console.error(err);process.exitCode=1});

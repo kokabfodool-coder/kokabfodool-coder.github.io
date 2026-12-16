@@ -6,7 +6,7 @@ const {chromium} = require('playwright');
 const root = process.env.FUDOOL_TEST_ROOT ?? '.';
 const origin = 'http://127.0.0.1:8767';
 const server = spawn('python3', ['-m', 'http.server', '8767', '--bind', '127.0.0.1', '--directory', root], {stdio: 'ignore'});
-const entries = {'robo-lab': 15, memory: 13, 'fudool-shop': 18, 'code-robo': 22, puzzle: 12};
+const entries = {'robo-lab': 15, memory: 13, 'fudool-shop': 18, 'code-robo': 30, puzzle: 22};
 const controls = {
   next: '[data-next]',
   completed: '[data-level-result]:not([hidden])',

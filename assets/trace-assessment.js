@@ -95,6 +95,10 @@ function alignWord(canvas, ink, target) {
   const source = bounds(ink, width, height);
   if (!source) return ink;
 
+  // Do not magnify a tap or a single letter part into a full-sized word.
+  // Real handwriting should span a meaningful portion of both dimensions.
+  if (source.w < target.w * 0.12 || source.h < target.h * 0.12) return ink;
+
   // Match position and overall size while keeping the proportions of the handwriting.
   const scale = Math.min(target.w / source.w, target.h / source.h);
   const w = Math.min(target.w, source.w * scale * 1.25);
@@ -131,14 +135,18 @@ export function evaluateTrace(guide, inkCanvas) {
   }
 
   let coverage = covered / guide.total;
+  const partCoverage = guide.word ? guide.parts.map(part =>
+    part.filter(i => inkDistance[i] <= coverRadius).length / part.length) : [];
+  const missingPart = partCoverage.some(value => value < 0.25);
   if (guide.word) {
     // Give detached letter shapes and dots a share of the score even when they are small.
-    const meanPart = guide.parts.reduce((total, part) =>
-      total + part.filter(i => inkDistance[i] <= coverRadius).length / part.length, 0) / guide.parts.length;
+    const meanPart = partCoverage.reduce((total, value) => total + value, 0) / partCoverage.length;
     coverage = coverage * 0.3 + meanPart * 0.7;
+    // A strong main stroke must not compensate for omitting a whole letter part or dot.
+    if (missingPart) coverage = Math.min(coverage, 0.579);
   }
   const precision = inkTotal ? inside / inkTotal : 0;
-  return {coverage, precision, missed, ...traceGrade(coverage, precision)};
+  return {coverage, precision, missed, missingPart, ...traceGrade(coverage, precision)};
 }
 
 

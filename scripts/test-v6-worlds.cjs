@@ -117,7 +117,7 @@ async function validateMaps(browser, language, width) {
   }
   assert.deepEqual(errors, [], language + ' ' + width);
   await page.close();
-  console.log('PASS', language, width, '20 games and all 500 levels open under their allowed age groups');
+  console.log('PASS', language, width, '20 games and all 521 levels open under their allowed age groups');
 }
 
 async function validateDriving(browser, language) {
@@ -386,7 +386,11 @@ async function validateMemory(browser, language) {
 }
 
 async function waitForWritingBoard(page) {
-  await page.waitForFunction(() => document.querySelector('.trace-metrics')?.textContent.includes('75%'));
+  await page.waitForFunction(() => {
+    const model = document.querySelector('.trace-model, .trace-word-board');
+    const metric = document.querySelector('.trace-metrics');
+    return !!model && !!metric && model.getBoundingClientRect().width > 0 && metric.textContent.trim().length > 0;
+  });
 }
 
 async function verifyDictationAudio(page) {
@@ -456,17 +460,17 @@ async function validateWriting(browser, language) {
     assert(await check.isDisabled());
 
     const thresholds = await page.evaluate(async () => {
-      const {traceGrade} = await import('/assets/trace-assessment.js?v=2');
-      return [traceGrade(.749, 1), traceGrade(.75, 1), traceGrade(.751, 1), traceGrade(1, .751)];
+      const {traceGrade} = await import('/assets/trace-assessment.js?v=8');
+      return [traceGrade(.579, 1), traceGrade(.58, 1), traceGrade(.581, 1), traceGrade(1, .449), traceGrade(1, .45)];
     });
     assert.deepEqual(thresholds, [
-      {percent: 74.9, pass: false}, {percent: 75, pass: false},
-      {percent: 75.1, pass: true}, {percent: 75.1, pass: true},
+      {percent: 57.9, pass: false}, {percent: 58, pass: true}, {percent: 58.1, pass: true},
+      {percent: 44.9, pass: false}, {percent: 45, pass: true},
     ]);
 
     // Compare incomplete and complete strokes. The boundary is checked separately above.
     const alif = [[294, 42], [308, 79], [307, 102], [304, 123], [306, 145], [305, 165], [309, 187], [310, 261]];
-    await draw([alif.slice(0, -2)]);
+    await draw([alif.slice(0, 3)]);
     assert(await score() < 75);
     assert(await next.isHidden());
     await page.locator('.trace-actions .button-white').last().click();
@@ -581,7 +585,7 @@ async function validateOffline(browser) {
   let browser;
   try {
     assert.equal(Object.keys(games).length, 20);
-    assert.equal(Object.values(games).reduce((total, count) => total + count, 0), 500);
+    assert.equal(Object.values(games).reduce((total, count) => total + count, 0), 521);
     for (let i = 0; i < 30; i++) {
       try {
         if ((await fetch(origin)).ok) break;

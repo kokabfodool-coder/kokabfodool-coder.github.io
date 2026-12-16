@@ -167,6 +167,8 @@ function reader(story) {
     const {frame, image, text} = folio();
     const counter = node('span');
     counter.className = 'pages-counter';
+    counter.setAttribute('role', 'status');
+    counter.setAttribute('aria-live', 'polite');
     const controls = node('div');
     controls.className = 'pages-actions';
     const previous = button('السابق', () => move(-1));
