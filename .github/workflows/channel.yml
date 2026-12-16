@@ -1,21 +1,55 @@
 name: Channel sync
 on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch:
   push:
     branches: [feature/daily-channel-612]
 permissions:
   contents: read
-  pages: read
+concurrency:
+  group: channel-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  check:
+  preview:
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          gh api repos/$GITHUB_REPOSITORY/pages --jq '.build_type' || true
-          curl -fsSL --retry 2 'https://www.youtube.com/feeds/videos.xml?channel_id=UCeq2UrVt3XakxjVu-Oh9Tyw' -o videos.xml
-          head -c 900 videos.xml
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python3 scripts/test-channel.py
+      - run: python3 scripts/channel_sync.py
+      - run: git add . && python3 scripts/verify-seo.py && python3 scripts/verify-learning-presence.py && python3 scripts/verify-v5.py
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - name: Read official channel and stage new lessons
+        run: |
+          curl -fsSL --max-time 45 --retry 3 'https://www.youtube.com/feeds/videos.xml?channel_id=UCeq2UrVt3XakxjVu-Oh9Tyw' -o "$RUNNER_TEMP/videos.xml"
+          python3 scripts/channel_sync.py --feed "$RUNNER_TEMP/videos.xml"
+          git add assets/channel assets/app-learning-v5.json assets/shorts-catalog.json scripts/youtube-public.json offline-pack.json sitemap.xml video-sitemap.xml index.html episodes series shorts play-app en
+          python3 scripts/verify-seo.py
+          python3 scripts/verify-learning-presence.py
+          python3 scripts/verify-v5.py
+          python3 scripts/verify-curriculum.py
+      - name: Publish validated changes and request a Pages build
         env:
-          GH_TOKEN: ${{github.token}}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: channel-feed
-          path: videos.xml
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync public Kokab Fodool videos'
+            git push origin HEAD:main
+          fi
+          # Token-authored pushes do not trigger Pages automatically. Retry missed deployments.
+          if ! curl -fsS --max-time 20 "https://kokabfodool.com/assets/app-learning-v5.json?v=$(git rev-parse HEAD)" | cmp -s - assets/app-learning-v5.json; then
+            gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
+          fi

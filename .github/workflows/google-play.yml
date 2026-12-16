@@ -156,3 +156,28 @@ jobs:
         with:
           name: Kawkab-Fudool-Android-Device-Results
           path: build/play-device/
+
+  signed-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          path: build/play
+      - run: sudo chmod a+rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -feature -Vulkan -memory 3072 -cores 2
+          script: bash scripts/test-play-android.sh --channel
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Kawkab-Fudool-Android-Device-Results-smoke
+          path: build/play-device/

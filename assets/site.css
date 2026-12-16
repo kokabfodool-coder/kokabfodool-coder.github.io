@@ -657,3 +657,25 @@ ul, ol { margin: 0; }
 :is(.episode-art,.v5-episode-art,.video-cover):has(img[src^="/assets/channel/"]) {overflow:hidden}
 :is(.episode-art,.v5-episode-art,.video-cover) img[src^="/assets/channel/"] {clip-path:inset(0 28.9%);transform:scale(2.36);object-fit:contain}
 :is(.episode-art,.v5-episode-art,.video-cover) img:is([src="/assets/channel/uJXQvetsqWs.jpg"],[src="/assets/channel/ExJD968OENI.jpg"],[src="/assets/channel/oRPCgEbTni4.jpg"],[src="/assets/channel/OPT5NWfooo8.jpg"],[src="/assets/channel/p_-OtgQm6rE.jpg"],[src="/assets/channel/3fdZm9y7a50.jpg"]) {clip-path:none;transform:none;object-fit:contain}
+
+.family-install{box-sizing:border-box;display:flex;align-items:center;gap:12px;text-align:start;margin:20px auto;width:min(95%,620px);padding:14px;border-radius:22px;background:#f2ecff;color:#38205b;border:1px solid #d5c3fc;flex-wrap:wrap}
+.family-install img{border-radius:14px}
+.family-install div{flex:1;min-width:130px}
+.family-install p{margin:3px 0 8px;font-size:.92rem;line-height:1.6}
+.family-install button{border:0;background:white;border-radius:50%;font-size:24px;color:#4d2584;align-self:flex-start;width:40px;height:40px;cursor:pointer}
+.family-install .button{padding:9px 14px;min-height:44px;font-size:1rem}
+.app-tour{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:center;gap:24px;margin:22px auto}
+.app-tour a{display:block;text-decoration:none;text-align:center}
+.app-tour img{display:block;width:100%;border-radius:18px}
+.app-tour figure{margin:0;text-align:center}
+.app-tour summary{cursor:pointer;font-weight:800;padding:10px}
+.app-device-grid figure{margin:0}
+.app-device-grid button{background:none;border:0;cursor:zoom-in;width:100%}
+.preview-dialog{padding:10px;border-radius:18px;border:0;max-width:94vw}
+.preview-dialog img{max-height:74vh;display:block;margin:auto;max-width:100%}
+.preview-dialog::backdrop{background:#16092fcc}
+.guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px;margin-block:18px}
+.guide-list a{background:white;border:1px solid #e3d7fc;border-radius:18px;padding:16px;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.guide-list img{width:62px;height:62px;object-fit:cover;border-radius:12px}
+@media(max-width:700px){.app-tour{display:block}.app-tour figure{display:none}}
+@media(prefers-reduced-motion:no-preference){.guide-list a:hover{background:#f8f5ff}}

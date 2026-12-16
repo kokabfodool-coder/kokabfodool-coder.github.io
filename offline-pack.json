@@ -1,6 +1,6 @@
 {
-  "version": "channel-118-6.11.1",
-  "bytes": 40819896,
+  "version": "daily-31f23f2ff7eedf56",
+  "bytes": 40845058,
   "files": [
     "/",
     "/app/",
@@ -1217,6 +1217,7 @@
     "/assets/channel/7I4URrGAve0.jpg",
     "/assets/channel/WCNzfgyXF7U.jpg",
     "/assets/channel/c_Y5g3tgPNU.jpg",
-    "/assets/channel/uJXQvetsqWs.jpg"
+    "/assets/channel/uJXQvetsqWs.jpg",
+    "/assets/play-qr.svg"
   ]
 }

@@ -70,6 +70,7 @@ public class MainActivity extends Activity {
                 Uri u=req.getUrl();
                 if (allowedBackupRequest(req)) return null;
                 if(!"https".equals(u.getScheme())||!host.equals(u.getHost()))return error(403,"Blocked");
+                if (!req.isForMainFrame() && "GET".equals(req.getMethod()) && u.getPath()!=null && u.getPath().startsWith("/channel-live/")) return channel(u.getPath());
                 return local(u,req.getRequestHeaders());
             }
             @Override public void onPageFinished(WebView view, String url) {
@@ -220,6 +221,37 @@ public class MainActivity extends Activity {
     private boolean allowedPage(String p){
         if(p==null)return false;
         return p.equals("/")||p.equals("/en/")||p.matches("^/(en/)?(play-app|games|app|privacy|terms|faq|stories)(/.*)?$");
+    }
+    // Fetch only our public catalogue and new thumbnails. Never forward WebView headers.
+    private WebResourceResponse channel(String path) {
+        boolean json="/channel-live/catalog".equals(path);
+        if (!json && !path.matches("/channel-live/[A-Za-z0-9_-]{11}[.]jpg")) return error(404,"Not Found");
+        String suffix=json ? "app-learning-v5.json" : "channel/"+path.substring(path.lastIndexOf('/')+1);
+        String type=json?"application/json":"image/jpeg";
+        java.net.HttpURLConnection request=null;
+        try {
+            request=(java.net.HttpURLConnection)new java.net.URL("https://kokabfodool.com/assets/"+suffix).openConnection();
+            request.setInstanceFollowRedirects(false);
+            request.setConnectTimeout(4500);
+            request.setReadTimeout(6500);
+            request.setRequestProperty("User-Agent","KokabFodool-Catalog");
+            request.setUseCaches(false);
+            if(request.getResponseCode()!=200)return error(503,"Unavailable");
+            ByteArrayOutputStream body=new ByteArrayOutputStream();
+            try(InputStream input=request.getInputStream()){
+                byte[] buf=new byte[8192]; int size;
+                while((size=input.read(buf))!=-1){
+                    if(body.size()+size>1500000)return error(413,"Too large");
+                    body.write(buf,0,size);
+                }
+            }
+            byte[] bytes=body.toByteArray();
+            if(!json && (bytes.length<2 || bytes[0]!=(byte)255 || bytes[1]!=(byte)216))return error(415,"Bad image");
+            return new WebResourceResponse(type,json?"UTF-8":null,200,"OK",
+                Collections.singletonMap("Cache-Control",json?"no-store":"private, max-age=604800"),
+                new ByteArrayInputStream(bytes));
+        }catch(IOException failure){return error(503,"Unavailable");}
+        finally{if(request!=null)request.disconnect();}
     }
     private static WebResourceResponse error(int code,String message){
         return new WebResourceResponse("text/plain","UTF-8",code,message,Collections.emptyMap(),new ByteArrayInputStream(message.getBytes(java.nio.charset.StandardCharsets.UTF_8)));

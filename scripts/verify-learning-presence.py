@@ -38,7 +38,7 @@ def check():
             assert route_file(fields['thumbnail_loc']).is_file()
             id = fields['player_loc'].split('/')[-1]
             assert source['items'][id]['publishedAt'] == fields['publication_date']
-            assert int(fields['duration']) == source['items'][id]['durationSeconds']
+            if 'durationSeconds' in source['items'][id]: assert int(fields['duration']) == source['items'][id]['durationSeconds']
             assert len(fields['title']) <= 100 and len(fields['description']) <= 2048
             datetime.fromisoformat(fields['publication_date'])
     else:

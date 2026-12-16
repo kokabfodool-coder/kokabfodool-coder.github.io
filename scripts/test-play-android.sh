@@ -69,6 +69,7 @@ for attempt in range(15):
                 captions = [normalize(node.get(key, '')) for key in ('text', 'content-desc')]
                 visible.extend(text for text in captions if text)
                 exact = needle in captions
+                if label in ('الحكايات','الحلقات','الرئيسية') and not exact: continue
                 if node_class:
                     if node.get('class') != node_class or node.get('enabled') != 'true':
                         continue
@@ -81,7 +82,7 @@ for attempt in range(15):
                 center_y = (y1+y2)//2
                 if story_cover and clickable:
                     center_y = min(center_y, y1+35)
-                if tap == 'yes' and label not in ('الألعاب', 'المزيد', 'صفحات') and center_y >= (1130 if story_reader else 740):
+                if tap == 'yes' and label not in ('الألعاب', 'المزيد', 'الحكايات', 'الحلقات', 'الرئيسية') and center_y >= (1130 if story_reader else 740):
                     behind_navigation = True
                     continue
                 priority = (not clickable, not exact) if story_cover else (not exact, not clickable)
@@ -125,13 +126,26 @@ if [[ ${1:-} == --journey-debug ]]; then
   exit 0
 fi
 
+if [[ ${1:-} == --channel ]]; then
+  sleep 4
+  find_label 'الحلقات' yes
+  find_label 'فيديو في المكتبة' no
+  adb exec-out screencap -p > build/play-device/videos.png
+  find_label 'الحكايات' yes
+  find_label 'فضّول وسرّ الحديقة' no
+  find_label 'الرئيسية' yes
+  find_label 'سيارة الحركات' yes
+  find_label 'الجولة 1' no
+  exit 0
+fi
+
 adb shell wm size 820x1280
 adb shell wm density 160
 adb shell am force-stop "$package"
 adb shell am start -W -n "$activity"
-find_label 'صفحات' no
+find_label 'الحكايات' no
 adb exec-out screencap -p > build/play-device/android-home-safe-bars.png
-find_label 'صفحات' yes
+find_label 'الحكايات' yes
 adb shell input swipe 385 1090 385 490 300
 find_label 'فضّول وسرّ الحديقة' yes
 find_label '1/9' no
