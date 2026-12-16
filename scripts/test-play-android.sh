@@ -181,6 +181,7 @@ find_label 'الحروف العربية' yes
 find_label 'صفحة 1' no
 adb exec-out screencap -p > build/play-device/android-offline-pdf.png
 find_label 'رجوع إلى التطبيق' yes
+find_label 'العودة إلى المزيد' yes
 find_label 'الصوت واسم اللاعب' yes '' top
 find_label 'اسم اللاعب' no
 find_label 'مستويات الصوت' no
