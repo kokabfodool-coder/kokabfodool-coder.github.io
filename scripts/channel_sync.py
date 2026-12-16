@@ -41,7 +41,7 @@ def rows(xml):
         assert title and len(title)<=180
         short='/shorts/' in item.find('{*}link').get('href','')
         desc=item.findtext('{*}group/{*}description','')
-        summary=' '.join(s.strip() for s in desc.splitlines() if not re.search(r'https?://|#|@|اشترك|subscribe',s,re.I))[:260]
+        summary=' '.join(s.strip() for s in desc.splitlines() if not re.search(r'https?://|#|@|اشترك|subscribe',s,re.I)).replace('Kawkab Fudool','Kokab Fodool')[:260]
         yield vid,title,date,short,summary
 def recount(images=()):
     pack=json.loads(PACK.read_text())
@@ -100,6 +100,7 @@ def update(xml):
     groups={s['id']:s for s in app['series']}
     assert meta['channel']==CHANNEL and meta['childDirectedDesignationVerified']
     seen=set(meta['items'])
+    timestamps={r[0]:r[2] for r in rows(xml)}
     fresh=sorted([x for x in rows(xml) if x[0] not in seen],key=lambda x:x[2])
     print(len(fresh),'new videos')
     if not fresh:return
@@ -116,7 +117,7 @@ def update(xml):
         info=meta['items'][vid]=dict(publishedAt=date,uploadDate=date,youtubeTitle=title,embeddable=True)
         video='https://www.youtube.com/'+('shorts/' if short else 'watch?v=')+vid
         text=title.split('#')[0].strip()[:95] or title[:95]
-        if any(x['title']==text for x in groups[g]['ar']['episodes']):text=text[:80]+' · '+date[:10]+' '+vid[:3]
+        if any(x['title']==text for z in groups.values() for l in ('ar','en') for x in z[l]['episodes']):text=text[:73]+' · '+date[:10]+' '+vid
         if short:shorts['items'].insert(0,dict(id=vid,title=title,url=video,image=img,en=text))
         for lang in ['ar','en']:
             route=B['to_route'](lang,'series/'+g+'/video-'+vid.encode().hex())
@@ -143,7 +144,7 @@ def update(xml):
                 path.write_text(graph_update(s[:pos]+card+s[pos:],listing))
     for lang in ['ar','en']:
         catalog={e['video'][-11:]:e for z in groups.values() for e in z[lang]['episodes']}
-        latest=sorted(catalog,key=lambda k:meta['items'][k]['publishedAt'],reverse=True)[:4]
+        latest=sorted(catalog,key=lambda k:timestamps.get(k,meta['items'][k]['publishedAt']),reverse=True)[:4]
         page=B['target'](B['to_route'](lang,'play-app'));s=page.read_text()
         reels=''.join('<button class="v5-episode" type="button" data-v5-episode="'+('/'.join(e['route'].strip('/').split('/')[-2:]))+'"><span class="v5-episode-art"><img src="'+e['image']+'" loading="lazy" alt=""><span class="v5-play-circle">▶</span></span><strong dir="auto">'+escape(e['title'])+'</strong></button>' for e in map(catalog.get,latest))
         s=re.sub(r'(id="v5-latest".*?<div class="v5-episode-grid">).*?(</div>\s*</section>)',lambda m:m[1]+reels+m[2],s,count=1,flags=re.S)

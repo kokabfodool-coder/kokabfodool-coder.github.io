@@ -268,3 +268,4 @@
   .v5-series, .app-game-card, .v5-social-card { transition: none !important; }
   .v5-series:hover, .app-game-card:hover, .v5-social-card:hover { transform: none; }
 }
+.v5-learning-hero .v5-hero-label {color:#513187!important}
