@@ -101,12 +101,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
      fit:getComputedStyle(image).objectFit,
     };
    })));
-   const webCovers=await coverCheck('.episode-card .episode-art img');
-   const episodes=catalog.series.flatMap(group=>group[lang].episodes);
-   assert.equal(webCovers.length,episodes.length);
-   assert(webCovers.every(cover=>cover.ok),JSON.stringify(webCovers.filter(cover=>!cover.ok)));
-   assert.deepEqual(Object.fromEntries(webCovers.map(cover=>[cover.route,cover.src])),
-    Object.fromEntries(episodes.map(episode=>[episode.route,episode.image])));
+   const seriesCards=page.locator('.episode-series-card');
+   assert.equal(await seriesCards.count(),catalog.series.length);
+   assert.equal(await seriesCards.locator('img').count(),0);
+   const seriesRoutes=await page.locator('.episode-series-card > a').evaluateAll(links=>links.map(link=>new URL(link.href).pathname));
+   assert.equal(seriesRoutes.length,catalog.series.length);
+   assert(seriesRoutes.every(route=>route.startsWith(`${prefix}/series/`)),JSON.stringify(seriesRoutes));
+   await page.goto(origin+prefix+'/series/english-fun/',{waitUntil:'networkidle'});
    assert(await page.locator('#english-number-episodes').count());
    await page.goto(origin+prefix+'/play-app/',{waitUntil:'networkidle'});
    for(const group of catalog.series){

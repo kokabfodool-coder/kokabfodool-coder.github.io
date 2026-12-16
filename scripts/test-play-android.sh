@@ -174,6 +174,7 @@ adb shell wm density 160
 adb shell am start -W -n "$activity"
 
 find_label 'المزيد' yes
+find_label 'تصفح أوراق العمل' yes
 find_label 'الحروف العربية' yes
 find_label 'صفحة 1' no
 adb exec-out screencap -p > build/play-device/android-offline-pdf.png

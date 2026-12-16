@@ -680,12 +680,23 @@ ul, ol { margin: 0; }
 @media(max-width:700px){.app-tour{display:block}.app-tour figure{display:none}}
 @media(prefers-reduced-motion:no-preference){.guide-list a:hover{background:#f8f5ff}}
 
-/* Episode library: put the series before its episodes; use one portrait crop for every cover source. */
-.episode-series-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); gap:clamp(.75rem,2vw,1.15rem); }
-.episode-series-card { overflow:hidden; }
-.episode-series-card > a { display:flex; flex-direction:column; height:100%; }
-.episode-series-art { position:relative; overflow:hidden; aspect-ratio:2/3; background:var(--tone,#f0edf8); }
-.episode-series-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.episode-series-caption { display:flex; align-items:center; gap:.55rem; padding:.8rem; min-height:76px; }
-.episode-series-caption h2 { flex:1; font-size:clamp(1rem,2.5vw,1.2rem); }
-.episode-series-count { color:var(--muted); font-size:.8rem; white-space:nowrap; }
+
+
+/* Cover-free episode series cards: compact, readable and responsive. */
+.episode-series-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.7rem,1.8vw,1.1rem); }
+.episode-series-card { min-width:0; overflow:hidden; border:1px solid #e6def5; border-radius:20px; background:linear-gradient(145deg,#fff 0%,#f8f5ff 100%); box-shadow:0 5px 16px #33244f0d; transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+.episode-series-card:nth-child(3n+2) { background:linear-gradient(145deg,#fff 0%,#f2f8ff 100%); border-color:#dce8f5; }
+.episode-series-card:nth-child(3n) { background:linear-gradient(145deg,#fff 0%,#fff8ef 100%); border-color:#f0e3cf; }
+.episode-series-card > a { display:flex; flex-direction:column; height:100%; min-height:140px; padding:1rem 1.05rem; }
+.episode-series-card > a::before { content:""; display:block; width:2.6rem; height:4px; margin-block-end:.8rem; border-radius:99px; background:linear-gradient(90deg,#7253e8,#b69cff); }
+.episode-series-card:nth-child(3n+2) > a::before { background:linear-gradient(90deg,#438ccf,#8ed3f4); }
+.episode-series-card:nth-child(3n) > a::before { background:linear-gradient(90deg,#e89d40,#f7ce72); }
+.episode-series-caption { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.55rem .45rem; padding:0; min-height:0; flex:1; }
+.episode-series-caption h2 { grid-column:1/-1; min-height:2.7em; font-size:clamp(1rem,1.6vw,1.18rem); line-height:1.4; overflow-wrap:anywhere; }
+.episode-series-count { grid-column:1; color:var(--muted); font-size:.82rem; font-weight:750; white-space:nowrap; }
+.episode-series-card .round-arrow { grid-column:2; grid-row:2; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; color:var(--brand-dark); background:#eee9ff; font-size:1.1rem; font-weight:900; transition:transform .18s ease,background .18s ease; }
+.episode-series-card:nth-child(3n+2) .round-arrow { color:#245e91; background:#e4f2fb; }
+.episode-series-card:nth-child(3n) .round-arrow { color:#87531b; background:#fff0d7; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .episode-series-card:hover { transform:translateY(-3px); border-color:#c5b7f4; box-shadow:0 10px 22px #33244f17; } .episode-series-card:hover .round-arrow { transform:translateX(-3px); background:#e5ddff; } }
+@media (max-width:700px) { .episode-series-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; } .episode-series-card > a { min-height:132px; padding:.85rem; } .episode-series-caption h2 { font-size:clamp(.92rem,3.6vw,1.05rem); } .episode-series-count { font-size:.76rem; } }
+@media (max-width:350px) { .episode-series-card > a { padding:.72rem; } .episode-series-caption h2 { font-size:.9rem; } }
