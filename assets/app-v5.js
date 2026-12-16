@@ -13,6 +13,71 @@ function image(src){const im=node('img');im.src=src;im.alt='';im.loading='lazy';
 let promise;
 function catalog(){return promise||(promise=fetch('/assets/app-learning-v5.json',{cache:offline?'default':'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(e=>{promise=null;throw e}))}
 let token=0;
+// The packaged index always opens immediately. Add only validated public videos.
+const savedChannel='fudool-public-catalog-1';
+const channelEnabled=location.hostname==='appassets.androidplatform.net';
+let checked=0, checking=false;
+function mergeChannel(base,remote){
+ if(!Array.isArray(remote.series)||remote.series.length!==base.series.length||!Array.isArray(remote.latest))throw Error('catalog');
+ const merged=JSON.parse(JSON.stringify(base));
+ const added=new Set();
+ for(const group of merged.series){
+  const extra=remote.series.find(x=>x.id===group.id);
+  for(const lang of ['ar','en']){
+   const local=group[lang].episodes;
+   const existing=new Set(local.map(e=>e.video.slice(-11)));
+   const fresh=[];
+   for(const e of extra[lang].episodes){
+    const id=/^https:\/\/www\.youtube\.com\/(?:shorts\/|watch\?v=)([\w-]{11})$/.exec(e.video)?.[1];
+    if(!id||typeof e.title!=='string'||e.title.length>180)throw Error('video');
+    if(existing.has(id))continue;
+    existing.add(id);added.add(id);
+    fresh.push({title:e.title,video:e.video,image:'/channel-live/'+id+'.jpg',category:e.category==='numbers'?'numbers':'letters',route:'/series/'+group.id+'/video-'+id+'/'});
+   }
+   group[lang].episodes=[...fresh,...local];
+  }
+ }
+ const all=merged.series.flatMap(s=>s[ar?'ar':'en'].episodes);
+ const latestItems=remote.latest.slice(0,4).map(id=>all.find(e=>e.video.endsWith(id)));
+ if(!added.size||latestItems.length!==4||latestItems.some(e=>!e))return false;
+ promise=Promise.resolve(merged);
+ const label=document.querySelector('[data-v5-view="learn"] .v5-hero-label');
+ if(label)label.textContent=label.textContent.replace(/\d+ (?=فيديو|videos)/,all.length+' ');
+ latest.querySelector('.v5-episode-grid').replaceChildren(...latestItems.map(e=>{
+  const item=button('','v5-episode',()=>openExternal(e.video));
+  const art=node('span','v5-episode-art');
+  art.append(image(e.image),node('span','v5-play-circle','▶'));
+  item.append(art,node('strong','',e.title));return item;
+ }));
+ const match=location.hash.match(/^#v5-series-([a-z-]+)/);
+ if(match&&config[match[1]])showSeries(match[1]);
+ return true;
+}
+let bundled;
+async function refreshChannel(){
+ if(!channelEnabled||checking||Date.now()-checked<3600000)return;
+ checking=true;
+ try{
+  bundled??=await catalog();
+  if(!checked)try{mergeChannel(bundled,JSON.parse(localStorage.getItem(savedChannel)))}catch{}
+  if(!navigator.onLine)return;
+  const response=await fetch('/channel-live/catalog',{cache:'no-store',credentials:'omit'});
+  if(!response.ok)return;
+  const remote=await response.json();
+  if(mergeChannel(bundled,remote))localStorage.setItem(savedChannel,JSON.stringify(remote));
+  checked=Date.now();
+ }catch{}finally{checking=false}
+}
+if(channelEnabled){
+ document.addEventListener('error',event=>{
+  const img=event.target;
+  if(img instanceof HTMLImageElement&&img.getAttribute('src')?.startsWith('/channel-live/'))img.src='/assets/brand.webp';
+ },true);
+ const watch=()=>{if(!document.hidden&&location.hash.startsWith('#v5-'))refreshChannel()};
+ window.addEventListener('online',watch);document.addEventListener('visibilitychange',watch);
+ window.addEventListener('hashchange',watch);setInterval(watch,3600000);refreshChannel();
+}
+
 function showSeries(id,slug){
  const current=++token,c=config[id];detail.hidden=false;series.hidden=true;latest.hidden=true;if(popular)popular.hidden=true;detail.replaceChildren();
  detail.append(link(tr('كل السلاسل','All series'),'v5-text-button','#v5-watch'));
@@ -25,7 +90,7 @@ function showSeries(id,slug){
  }).catch(()=>{if(current===token)holder.replaceChildren(node('p','app-note',tr('تعذر تحميل المكتبة.','Could not load the library.')),button(tr('إعادة المحاولة','Retry'),'v5-series-open',()=>showSeries(id,slug)))})
 }
 function route(){const hash=location.hash||'#top';let view='home',match=hash.match(/^#v5-series-([a-z-]+)(?:\/([a-z0-9-]+))?$/);if(hash==='#v5-watch'||match&&config[match[1]])view='learn';else if(hash==='#v5-games')view='games';else if(hash==='#v5-achievements')view='achievements';else if(hash==='#v5-more')view='more';else if(hash==='#v5-worksheets')view='worksheets';else if(hash==='#v5-pages')view='stories';else if(hash==='#v5-pro')view='pro';
- views.forEach(v=>v.hidden=v.dataset.v5View!==view);const target={home:'#top',learn:'#v5-watch',games:'#v5-games',achievements:'#v5-achievements',more:'#v5-more',worksheets:'#v5-more',stories:'#v5-pages',pro:'#v5-pro'}[view];nav.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='learn'&&match&&config[match[1]])showSeries(match[1],match[2]);else{token++;detail.hidden=true;series.hidden=false;latest.hidden=false}window.scrollTo(0,0)}
+ views.forEach(v=>v.hidden=v.dataset.v5View!==view);const target={home:'#top',learn:'#v5-watch',games:'#v5-games',achievements:'#v5-achievements',more:'#v5-more',worksheets:'#v5-more',stories:'#v5-pages',pro:'#v5-pro'}[view];nav.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='learn'&&match&&config[match[1]])showSeries(match[1],match[2]);else{token++;detail.hidden=true;series.hidden=false;latest.hidden=false;if(popular)popular.hidden=false}window.scrollTo(0,0)}
 // Native WebView can restore a deep scroll position after returning from a game.
 if(nativeApp && 'scrollRestoration' in history) history.scrollRestoration='manual';
 function resetGamesScroll(){

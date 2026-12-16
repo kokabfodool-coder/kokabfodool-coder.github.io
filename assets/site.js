@@ -163,7 +163,7 @@ if (!document.body.classList.contains('v5-body')) {
 
   // Correct legacy download buttons embedded in other static pages.
   document.querySelectorAll('a.download-app-bubble, a[href="/downloads/apps/kawkab-fudool.apk"]').forEach((link) => {
-    link.href = 'https://play.google.com/store/apps/details?id=kokab.fodool';
+    link.href = 'https://play.google.com/store/apps/details?id=kokab.fodool&referrer=utm_source%3Dwebsite%26utm_campaign%3Dshortcut';
     link.removeAttribute('download');
     link.setAttribute('aria-label', english ? 'Get Kokab Fodool on Google Play' : 'تحميل كوكب فضول من Google Play');
     if (link.classList.contains('download-app-bubble')) {
@@ -174,7 +174,7 @@ if (!document.body.classList.contains('v5-body')) {
   if (!document.querySelector('.download-app-bubble')) {
     const download = document.createElement('a');
     download.className = 'download-app-bubble';
-    download.href = 'https://play.google.com/store/apps/details?id=kokab.fodool';
+    download.href = 'https://play.google.com/store/apps/details?id=kokab.fodool&referrer=utm_source%3Dwebsite%26utm_campaign%3Dshortcut';
     // External Google Play links must not have an HTML download attribute.
     download.setAttribute('aria-label', english ? 'Get Kokab Fodool on Google Play' : 'تحميل كوكب فضول من Google Play');
     download.innerHTML = `<img class="download-app-bubble__icon" src="/assets/app-icon-192.png" alt="" width="34" height="34" decoding="async"><span class="download-app-bubble__copy"><strong>${english ? 'Download app' : 'حمّل التطبيق'}</strong><small>Google Play</small></span>`;
@@ -186,3 +186,36 @@ if (!document.body.classList.contains('v5-body')) {
 const gameBar=document.querySelector('.game-shell .game-sound-bar');
 const storeShortcut=document.querySelector('a.download-app-bubble');
 if(gameBar && storeShortcut)gameBar.append(storeShortcut);
+
+// Parent-facing, in-flow placement. Never cover the board or ask a child to install.
+if (/Android/i.test(navigator.userAgent) && !/FudoolAndroid/.test(navigator.userAgent)
+    && location.hostname!=='appassets.androidplatform.net' && !document.querySelector('.v5-body')) {
+  const en = document.documentElement.lang==='en';
+  const key = 'kokab-install-dismissed';
+  const dismissed = () => {try{return localStorage.getItem(key)==='1'}catch{return false}};
+  const panel = document.createElement('aside');
+  panel.className='family-install';
+  const resultPanel=document.querySelector('[data-level-result]');
+  const host=document.querySelector('main');
+  const source=resultPanel?'completed_level':location.pathname.includes('/series/')?'episode':'android_home';
+  panel.innerHTML='<img src="/assets/app-icon-192.png" alt="" width="46" height="46"><div><strong></strong><p></p><a class="button button-primary"></a></div><button type="button">×</button>';
+  panel.querySelector('strong').textContent=en?'For parents · Play offline':'للأهل · اللعب دون إنترنت';
+  panel.querySelector('p').textContent=en?'20 games in Arabic and English. Videos need internet.':'20 لعبة بالعربية والإنجليزية. تحتاج الفيديوهات إلى الإنترنت.';
+  const cta=panel.querySelector('a');
+  cta.textContent=en?'Get the free app':'حمّل التطبيق مجانًا';
+  cta.href='https://play.google.com/store/apps/details?id=kokab.fodool&referrer='+encodeURIComponent('utm_source=website&utm_campaign='+source);
+  const close=panel.querySelector('button');
+  close.setAttribute('aria-label',en?'Dismiss':'إغلاق');
+  close.onclick=()=>{panel.remove();try{localStorage.setItem(key,'1')}catch{}};
+  if(host&&!dismissed()&&!location.pathname.includes('/app/')){
+    if(resultPanel){
+      let wins=0;
+      new MutationObserver(()=>{
+        if(!resultPanel.hidden && ++wins>=2 && !dismissed())resultPanel.append(panel);
+      }).observe(resultPanel,{attributes:true,attributeFilter:['hidden']});
+    }else if(!document.querySelector('.game-shell')){
+      const section=host.querySelector('.hero,.lesson-grid,.page-intro,.simple-intro,.lead');
+      if(section)section.after(panel);else host.append(panel);
+    }
+  }
+}

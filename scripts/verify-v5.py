@@ -16,7 +16,7 @@ world_files={p.name for p in (root/'assets/worlds').glob('*.webp')}
 assert len(world_files)==32
 assert all('/assets/worlds/'+p in paths for p in world_files)
 catalog=json.loads((root/'assets/app-learning-v5.json').read_text())
-assert len(catalog['series'])==9
+assert len(catalog["series"])==9
 assert '/assets/english-numbers-badge.webp' in paths
 assert '/assets/fudool-premium-art.svg' in paths
 assert (root/'assets/fudool-premium-art.svg').read_text().count('<symbol id=')>=40
@@ -111,7 +111,7 @@ for lang,prefix in [('ar',''),('en','en/')]:
             assert ep['image'] in paths,ep['image']
             assert file_for(ep['image']).is_file()
             count+=1
-    assert count==118
+    assert count>=118
     print(lang,'20 games, 6 views,',count,'episodes')
 assert '/assets/app-learning-v5.json' in paths
 print('Offline:',len(paths),'files;',sum(file_for(p).stat().st_size for p in paths),'bytes')

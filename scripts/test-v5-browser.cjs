@@ -43,7 +43,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await page.screenshot({path:'build/v5-screenshots/'+lang+'-'+width+'-learn.png',fullPage:true});
    await page.locator('a[href="#v5-series-arabic-letters"]').last().click();
    await page.waitForSelector('#v5-series-detail .v5-detail-grid .v5-episode');
-   assert.equal(await page.locator('#v5-series-detail .v5-detail-grid .v5-episode').count(),31);
+   assert.equal(await page.locator('#v5-series-detail .v5-detail-grid .v5-episode').count(),JSON.parse(fs.readFileSync('assets/app-learning-v5.json','utf8')).series.find(s=>s.id==='arabic-letters')[lang].episodes.length);
    await page.locator('.v5-nav a[href="#v5-games"]').click();await visible('games');await fit();
    assert.equal(await page.locator('[data-app-games] .app-game-card').count(),20);
    assert.equal(await page.locator('[data-app-games] .world-cover-scene').count(),20);
