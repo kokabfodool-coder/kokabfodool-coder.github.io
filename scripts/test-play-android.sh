@@ -238,6 +238,7 @@ adb shell input swipe 193 225 193 720 300
 find_label 'الحروف' yes
 find_label 'اكتب مع لُمعة' yes
 find_label '8–10 سنوات' yes
+find_label 'العب الآن' yes
 find_label 'ابدأ المستوى 11' yes
 find_label 'اسمع الكلمة واكتبها على السطر' no
 find_label 'تُقبل الكتابة عند تجاوز 75%' no
