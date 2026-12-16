@@ -721,6 +721,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/en/learn/abc-home/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/abc-home/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/abc-home/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/abc-home/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/en/learn/arabic-letters/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/arabic-letters/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/arabic-letters/" />
@@ -733,10 +739,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/arabic-vowels/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/en/learn/build-words/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/build-words/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/build-words/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/build-words/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/compare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/compare/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/compare/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/count-five/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/count-five/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/count-five/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/count-five/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/daily-routine/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/daily-routine/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/daily-routine/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/daily-routine/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/differences/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/differences/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/differences/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/differences/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/en/learn/early-math/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/early-math/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/early-math/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/early-math/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/english-count/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/english-count/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/english-count/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/english-count/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/en/learn/english-for-kids/</loc>
@@ -745,10 +787,94 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/english-for-kids/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/en/learn/first-sounds/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/first-sounds/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/first-sounds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/first-sounds/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/letter-dots/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/letter-dots/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/letter-dots/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/letter-dots/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/memory-pairs/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/memory-pairs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/memory-pairs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/memory-pairs/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/paper-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/paper-bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/paper-bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/paper-bridge/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/parent-blog/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/parent-blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/parent-blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/parent-blog/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/read-clock/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/read-clock/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/read-clock/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/read-clock/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/robot-steps/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/robot-steps/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/robot-steps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/robot-steps/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/sequence-story/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/sequence-story/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/sequence-story/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/sequence-story/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/shadow/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/shadow/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/shadow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/shadow/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/shop-addition/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/shop-addition/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/shop-addition/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/shop-addition/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/short-vowels/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/short-vowels/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/short-vowels/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/short-vowels/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/en/learn/simple-science/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/simple-science/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/simple-science/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/simple-science/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/sound-detective/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/sound-detective/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/sound-detective/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/sound-detective/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/trace-alif/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/trace-alif/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/trace-alif/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/trace-alif/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/learn/zero/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/zero/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/zero/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/zero/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/en/privacy/</loc>
@@ -2191,6 +2317,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/learn/abc-home/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/abc-home/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/abc-home/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/abc-home/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/learn/arabic-letters/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/arabic-letters/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/arabic-letters/" />
@@ -2203,10 +2335,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/arabic-vowels/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/learn/build-words/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/build-words/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/build-words/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/build-words/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/compare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/compare/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/compare/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/count-five/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/count-five/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/count-five/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/count-five/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/daily-routine/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/daily-routine/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/daily-routine/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/daily-routine/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/differences/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/differences/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/differences/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/differences/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/learn/early-math/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/early-math/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/early-math/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/early-math/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/english-count/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/english-count/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/english-count/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/english-count/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/learn/english-for-kids/</loc>
@@ -2215,10 +2383,94 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/english-for-kids/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/learn/first-sounds/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/first-sounds/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/first-sounds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/first-sounds/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/letter-dots/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/letter-dots/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/letter-dots/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/letter-dots/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/memory-pairs/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/memory-pairs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/memory-pairs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/memory-pairs/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/paper-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/paper-bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/paper-bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/paper-bridge/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/parent-blog/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/parent-blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/parent-blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/parent-blog/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/read-clock/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/read-clock/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/read-clock/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/read-clock/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/robot-steps/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/robot-steps/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/robot-steps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/robot-steps/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/sequence-story/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/sequence-story/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/sequence-story/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/sequence-story/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/shadow/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/shadow/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/shadow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/shadow/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/shop-addition/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/shop-addition/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/shop-addition/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/shop-addition/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/short-vowels/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/short-vowels/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/short-vowels/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/short-vowels/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/learn/simple-science/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/simple-science/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/simple-science/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/simple-science/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/sound-detective/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/sound-detective/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/sound-detective/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/sound-detective/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/trace-alif/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/trace-alif/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/trace-alif/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/trace-alif/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/learn/zero/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/learn/zero/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/learn/zero/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/learn/zero/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/privacy/</loc>

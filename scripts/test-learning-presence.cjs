@@ -35,7 +35,7 @@ async function observe(browser, prefix) {
   assert.equal(await page.locator('#latest-episodes .episode-card').count(), 4);
   assert.equal(await page.locator('#popular-episodes .episode-card').count(), 4);
   const bubble = page.locator('.download-app-bubble');
-  assert.equal(await bubble.getAttribute('href'), 'https://play.google.com/store/apps/details?id=kokab.fodool');
+  assert.equal(await bubble.getAttribute('href'), 'https://play.google.com/store/apps/details?id=kokab.fodool&referrer=utm_source%3Dwebsite%26utm_campaign%3Dshortcut');
   assert.equal(await bubble.evaluate(node => getComputedStyle(node).position), 'fixed');
   await page.locator('#popular-episodes').scrollIntoViewIfNeeded();
   assert(await bubble.isVisible());
