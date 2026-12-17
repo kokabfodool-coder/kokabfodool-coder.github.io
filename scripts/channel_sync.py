@@ -1,7 +1,7 @@
 """Incremental import of public channel entries. Run from repository root."""
 from pathlib import Path
 from datetime import datetime, timezone
-from html import escape
+from html import escape, unescape
 import argparse, json, re, urllib.request, xml.etree.ElementTree as ET, runpy
 
 B=runpy.run_path('scripts/build-learning-presence.py')
@@ -57,12 +57,34 @@ def graph_update(s,rows):
     listing=next(x for x in graph['@graph'] if x['@type']=='ItemList')
     listing.update(B['item_list'](listing['name'],listing['@id'],[(e['title'],e['route']) for e in rows]))
     return s[:ld.start(1)]+B['script_json'](graph)+s[ld.end(1):]
+def refresh_directory(lang,groups):
+    """The directory lists series. Individual lessons belong only on series pages."""
+    path=B['target'](B['to_route'](lang,'episodes'))
+    listings=[]
+    def card(m):
+        html=m[0]
+        route=re.search(r'href="([^"]+)"',html)[1]
+        key=route.rstrip('/').split('/')[-1]
+        assert route==B['to_route'](lang,'series/'+key)
+        title=unescape(re.search(r'<h2>(.*?)</h2>',html,re.S)[1])
+        listings.append(dict(title=title,route=route))
+        n=len(groups[key][lang]['episodes'])
+        unit=('episode' if n==1 else 'episodes') if lang=='en' else ('حلقات' if 3<=n%100<=10 else 'حلقة')
+        html,count=re.subn(r'\d+ (?:حلقات|حلقة|episodes?)',f'{n} {unit}',html)
+        assert count==2,route
+        return html
+    s=re.sub(r'<article class="episode-series-card">.*?</article>',card,path.read_text(),flags=re.S)
+    assert len(listings)==len(groups)==len({x['route'] for x in listings})
+    path.write_text(graph_update(s,listings))
+
 def lesson(lang,g,e,info,summary):
     en=lang=='en'
     vid=e['video'][-11:]
     title=e['title']
     goal=('Which detail helped you understand the idea? Try the related game.' if en else 'ما التفصيل الذي ساعدك على فهم الفكرة؟ جرّب اللعبة المرتبطة بالحلقة.')
-    desc=title+' · '+goal
+    short_goal='Watch together and discuss what you learned.' if en else 'شاهدوا الحلقة معًا وناقشوا الفكرة التي تعلّمتموها.'
+    desc=title+' · '+(goal if len(title)+3+len(goal)<=160 else short_goal)
+    assert 50<=len(desc)<=160
     slug=e['route'].strip('/').split('/')[-1]
     section='series/'+g+'/'+slug
     route=e['route']
@@ -135,14 +157,17 @@ def update(xml):
                 for key,k in [('thumbnail_loc','thumbnailUrl'),('title','name'),('description','description'),('player_loc','embedUrl'),('publication_date','uploadDate')]:put(video_node,key,v[k])
             cat=' data-category="'+e['category']+'"' if 'category' in e else ''
             card=f'<article class="episode-card" data-tone="violet"{cat}><a href="{route}"><div class="episode-art portrait-cover"><img src="{img}" loading="lazy" decoding="async" alt=""></div><div class="episode-caption"><h3 dir="auto">{escape(text)}</h3></div></a></article>'
-            for section in ['episodes','series/'+g]:
-                path=B['target'](B['to_route'](lang,section));s=path.read_text()
-                start=s.index('id="'+g+'"') if section=='episodes' else s.index('<main')
-                pos=s.index('<article class="episode-card"',start)
-                if e.get("category")=="letters":pos=s.index('<article class="episode-card" data-tone="sky" data-category="letters"',pos)
-                listing=groups[g][lang]['episodes'] if section!='episodes' else [it for z in groups.values() for it in z[lang]['episodes']]
-                path.write_text(graph_update(s[:pos]+card+s[pos:],listing))
+            path=B['target'](B['to_route'](lang,'series/'+g))
+            s=path.read_text()
+            pattern=r'<article class="episode-card"[^>]*'
+            if 'category' in e:
+                pattern+='data-category="'+e['category']+'"'
+            anchor=re.search(pattern,s[s.index('<main'):])
+            assert anchor, (lang,g)
+            pos=s.index('<main')+anchor.start()
+            path.write_text(graph_update(s[:pos]+card+s[pos:],groups[g][lang]['episodes']))
     for lang in ['ar','en']:
+        refresh_directory(lang,groups)
         catalog={e['video'][-11:]:e for z in groups.values() for e in z[lang]['episodes']}
         latest=sorted(catalog,key=lambda k:timestamps.get(k,meta['items'][k]['publishedAt']),reverse=True)[:4]
         page=B['target'](B['to_route'](lang,'play-app'));s=page.read_text()
