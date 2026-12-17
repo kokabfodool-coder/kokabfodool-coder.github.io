@@ -2,6 +2,7 @@ import os, tempfile, shutil, json, re
 from pathlib import Path
 import channel_sync as sync
 from unittest.mock import patch
+assert sync.category('🎮 طفلك يحب الألعاب؟')=='welcome'
 sample='''<feed><author><uri>https://www.youtube.com/channel/{}</uri></author>'''.format(sync.CHANNEL)
 titles=['Learn Letter Z &amp; "Zebra"','ماذا لو تجمّد البحر؟','تجربة روبو','حرف الجيم','قصة القمر '+('نور '*21),
         'تطبيق العائلة','الرقم خمسة','Learn Number 6','عالم مشعال','لغز القمر','تطبيق العائلة']

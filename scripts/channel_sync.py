@@ -21,7 +21,7 @@ def download(url,limit):
         return data
 def category(title):
     for kind,pattern in [
-        ('what-if','ماذا لو|what if'),('english-fun','learn (?:the )?(?:letter|number)|[a-z] is for|english|بالإنجليز'),
+        ('welcome','طفلك يحب الألعاب|جولة في كوكب فضول|اكتشفوا كوكب فضول'),('what-if','ماذا لو|what if'),('english-fun','learn (?:the )?(?:letter|number)|[a-z] is for|english|بالإنجليز'),
         ('arabic-letters','حرف|حروف|بالضمة|بالفتحة|بالكسرة'),('arabic-numbers','الرقم|الأرقام|العدد'),
         ('short-stories','قص[ةص]|حكاية|حكايات|story'),('guess','خمّ?ن|خمن|لغز|ألغاز|guess|من الحيوان|من يحمل|من يبني'),
         ('robo','روبو|تجرب|experiment|مختبر'),('welcome','منصة|تطبيق|جولة في كوكب|hassn')]:
