@@ -4,7 +4,8 @@ on:
     - cron: '23 1,7,13,19 * * *'
   workflow_dispatch:
   push:
-    branches: [feature/daily-channel-612]
+    branches: [main, release/repair-library-6122]
+    paths: ['scripts/channel_sync.py','scripts/test-channel.py','.github/workflows/channel.yml','episodes/**','en/episodes/**','series/**','en/series/**','scripts/verify-seo.py']
 permissions:
   contents: read
 concurrency:
@@ -30,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install Pillow
+      - run: python3 scripts/test-channel.py
       - name: Read official channel and stage new lessons
         run: |
           curl -fsSL --max-time 45 --retry 3 'https://www.youtube.com/feeds/videos.xml?channel_id=UCeq2UrVt3XakxjVu-Oh9Tyw' -o "$RUNNER_TEMP/videos.xml"

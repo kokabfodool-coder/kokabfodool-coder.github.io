@@ -193,7 +193,7 @@ adb shell input keyevent 4
 find_label 'حفظ الاسم' yes '' top
 find_label 'حُفظ اسم اللاعب' no
 adb exec-out screencap -p > build/play-device/android-offline-settings.png
-find_label 'الرئيسية' yes
+find_label 'الرئيسية' yes '' top
 find_label 'أهلًا، Fudool!' no
 find_label 'الألعاب' yes
 find_label 'سيارة الحركات' yes
@@ -241,17 +241,18 @@ sleep 2
 find_label '8–10 سنوات' yes
 find_label 'ابدأ المستوى 11' yes
 find_label 'اسمع الكلمة واكتبها على السطر' no
-find_label 'تُقبل الكتابة عند تجاوز 75%' no
+find_label 'معيار النجاح' no
 find_label 'اسمع الكلمة' yes
 find_label 'استمع ببطء' yes
 adb exec-out screencap -p > build/play-device/android-offline-writing.png
-echo "PASS Android $version upgrades from 6.7.1 and opens settings, dictation, memory and age-based games in airplane mode."
+echo "PASS Android $version opens settings, dictation, memory and age-based games in airplane mode."
 
 adb shell am force-stop "$package"
 adb shell wm size 800x1280
 adb shell wm density 160
 adb shell am start -W -n "$activity"
 find_label 'المزيد' yes
+find_label 'تصفح أوراق العمل' yes
 find_label 'الحروف العربية' yes
 find_label 'صفحة 1' no
 adb exec-out screencap -p > build/play-device/android-tablet-pdf.png
