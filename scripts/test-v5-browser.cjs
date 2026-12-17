@@ -156,7 +156,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await page.waitForSelector('#v5-series-detail .v5-detail-grid .v5-episode');
    await page.locator('#v5-series-detail .v5-detail-grid .v5-episode').first().click();
    await page.waitForURL('**/play-app/external/?url=*');
-   assert.equal(opened,catalog.series.find(s=>s.id==='english-fun')[lang].episodes[0].video);
+   assert.equal(opened,catalog.series.find(s=>s.id==='english-fun')[lang].episodes.find(e=>e.category==='numbers').video);
    await page.goto(home,{waitUntil:'networkidle'});
    await page.locator('.v5-nav a[href="#v5-more"]').click();
    for(const host of ['www.youtube.com','www.instagram.com','www.tiktok.com','kokabfodool.com']){
