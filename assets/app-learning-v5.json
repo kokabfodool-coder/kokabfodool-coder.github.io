@@ -732,12 +732,6 @@
       "ar": {
         "episodes": [
           {
-            "route": "/series/mishal/video-544b31677132455079696f/",
-            "image": "/assets/channel/TK1gq2EPyio.jpg",
-            "title": "🎮🚀 طفلك يحب الألعاب؟ خلّي وقت اللعب يتحوّل إلى وقت للتعلّم والاكتشاف! 🤩💛",
-            "video": "https://www.youtube.com/shorts/TK1gq2EPyio"
-          },
-          {
             "route": "/series/mishal/video-3157645674414a4d476f41/",
             "image": "/assets/channel/1WdVtAJMGoA.jpg",
             "title": "لماذا يبدو القمر وكأنه يتبعنا؟",
@@ -784,12 +778,6 @@
       },
       "en": {
         "episodes": [
-          {
-            "route": "/en/series/mishal/video-544b31677132455079696f/",
-            "image": "/assets/channel/TK1gq2EPyio.jpg",
-            "title": "🎮🚀 طفلك يحب الألعاب؟ خلّي وقت اللعب يتحوّل إلى وقت للتعلّم والاكتشاف! 🤩💛",
-            "video": "https://www.youtube.com/shorts/TK1gq2EPyio"
-          },
           {
             "route": "/en/series/mishal/video-3157645674414a4d476f41/",
             "image": "/assets/channel/1WdVtAJMGoA.jpg",
@@ -1565,6 +1553,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/welcome/video-544b31677132455079696f/",
+            "image": "/assets/channel/TK1gq2EPyio.jpg",
+            "title": "🎮🚀 طفلك يحب الألعاب؟ خلّي وقت اللعب يتحوّل إلى وقت للتعلّم والاكتشاف! 🤩💛",
+            "video": "https://www.youtube.com/shorts/TK1gq2EPyio"
+          },
+          {
             "route": "/series/welcome/video-754a585176657473715773/",
             "image": "/assets/channel/uJXQvetsqWs.jpg",
             "title": "اكتشفوا كوكب فضول",
@@ -1586,6 +1580,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/welcome/video-544b31677132455079696f/",
+            "image": "/assets/channel/TK1gq2EPyio.jpg",
+            "title": "🎮🚀 طفلك يحب الألعاب؟ خلّي وقت اللعب يتحوّل إلى وقت للتعلّم والاكتشاف! 🤩💛",
+            "video": "https://www.youtube.com/shorts/TK1gq2EPyio"
+          },
           {
             "route": "/en/series/welcome/video-754a585176657473715773/",
             "image": "/assets/channel/uJXQvetsqWs.jpg",
