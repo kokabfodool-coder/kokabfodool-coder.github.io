@@ -523,6 +523,13 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/english-fun/video-7448435977594f667a7a77/",
+            "image": "/assets/channel/tHCYwYOfzzw.jpg",
+            "title": "⭐ Learn Letter G with Lumaa! 🍇 G is for Grapes | English Alphabet for Kids",
+            "video": "https://www.youtube.com/shorts/tHCYwYOfzzw",
+            "category": "letters"
+          },
+          {
             "route": "/series/english-fun/video-3952547141596b302d7867/",
             "image": "/assets/channel/9RTqAYk0-xg.jpg",
             "title": "⭐ Learn Letter I with Lumaa! ❄️ | I is for Igloo 🧊 | English Alphabet for Kids",
@@ -625,6 +632,13 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/english-fun/video-7448435977594f667a7a77/",
+            "image": "/assets/channel/tHCYwYOfzzw.jpg",
+            "title": "⭐ Learn Letter G with Lumaa! 🍇 G is for Grapes | English Alphabet for Kids",
+            "video": "https://www.youtube.com/shorts/tHCYwYOfzzw",
+            "category": "letters"
+          },
           {
             "route": "/en/series/english-fun/video-3952547141596b302d7867/",
             "image": "/assets/channel/9RTqAYk0-xg.jpg",
@@ -1010,6 +1024,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/guess/video-42666f7a4671775f524577/",
+            "image": "/assets/channel/BfozFqw_REw.jpg",
+            "title": "🐦🤯 هل تعرف طائرًا يطير إلى الخلف؟ 🔍 خمّن مع فضّول! | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/BfozFqw_REw"
+          },
+          {
             "route": "/series/guess/video-51734d64556a5f726a7763/",
             "image": "/assets/channel/QsMdUj_rjwc.jpg",
             "title": "من يحمل صغيره في جيب؟",
@@ -1128,6 +1148,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/guess/video-42666f7a4671775f524577/",
+            "image": "/assets/channel/BfozFqw_REw.jpg",
+            "title": "🐦🤯 هل تعرف طائرًا يطير إلى الخلف؟ 🔍 خمّن مع فضّول! | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/BfozFqw_REw"
+          },
           {
             "route": "/en/series/guess/video-51734d64556a5f726a7763/",
             "image": "/assets/channel/QsMdUj_rjwc.jpg",
@@ -1609,9 +1635,9 @@
     }
   ],
   "latest": [
+    "tHCYwYOfzzw",
+    "BfozFqw_REw",
     "TK1gq2EPyio",
-    "3eBHHhFL1iU",
-    "Knzl4SZtc30",
-    "9RTqAYk0-xg"
+    "3eBHHhFL1iU"
   ]
 }
