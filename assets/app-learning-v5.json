@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-336542484868464c316955/",
+            "image": "/assets/channel/3eBHHhFL1iU.jpg",
+            "title": "⭐ تعلّم حرف الثاء بالضمة «ثُ» مع لُمعة 🐍 | ثُ مثل ثُعْبَانٌ 🌈",
+            "video": "https://www.youtube.com/shorts/3eBHHhFL1iU"
+          },
+          {
             "route": "/series/arabic-letters/alif-lion/",
             "image": "/assets/cover-alif-lion.webp",
             "title": "حرف الألف أَ مع أَسَد",
@@ -195,6 +201,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-336542484868464c316955/",
+            "image": "/assets/channel/3eBHHhFL1iU.jpg",
+            "title": "⭐ تعلّم حرف الثاء بالضمة «ثُ» مع لُمعة 🐍 | ثُ مثل ثُعْبَانٌ 🌈",
+            "video": "https://www.youtube.com/shorts/3eBHHhFL1iU"
+          },
           {
             "route": "/en/series/arabic-letters/alif-lion/",
             "image": "/assets/cover-alif-lion.webp",
@@ -511,6 +523,13 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/english-fun/video-3952547141596b302d7867/",
+            "image": "/assets/channel/9RTqAYk0-xg.jpg",
+            "title": "⭐ Learn Letter I with Lumaa! ❄️ | I is for Igloo 🧊 | English Alphabet for Kids",
+            "video": "https://www.youtube.com/shorts/9RTqAYk0-xg",
+            "category": "letters"
+          },
+          {
             "route": "/series/english-fun/one-apple/",
             "image": "/assets/cover-one-apple.webp",
             "title": "الرقم 1 بالإنجليزية مع لُمعة",
@@ -606,6 +625,13 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/english-fun/video-3952547141596b302d7867/",
+            "image": "/assets/channel/9RTqAYk0-xg.jpg",
+            "title": "⭐ Learn Letter I with Lumaa! ❄️ | I is for Igloo 🧊 | English Alphabet for Kids",
+            "video": "https://www.youtube.com/shorts/9RTqAYk0-xg",
+            "category": "letters"
+          },
           {
             "route": "/en/series/english-fun/one-apple/",
             "image": "/assets/cover-one-apple.webp",
@@ -706,6 +732,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-544b31677132455079696f/",
+            "image": "/assets/channel/TK1gq2EPyio.jpg",
+            "title": "🎮🚀 طفلك يحب الألعاب؟ خلّي وقت اللعب يتحوّل إلى وقت للتعلّم والاكتشاف! 🤩💛",
+            "video": "https://www.youtube.com/shorts/TK1gq2EPyio"
+          },
+          {
             "route": "/series/mishal/video-3157645674414a4d476f41/",
             "image": "/assets/channel/1WdVtAJMGoA.jpg",
             "title": "لماذا يبدو القمر وكأنه يتبعنا؟",
@@ -752,6 +784,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/mishal/video-544b31677132455079696f/",
+            "image": "/assets/channel/TK1gq2EPyio.jpg",
+            "title": "🎮🚀 طفلك يحب الألعاب؟ خلّي وقت اللعب يتحوّل إلى وقت للتعلّم والاكتشاف! 🤩💛",
+            "video": "https://www.youtube.com/shorts/TK1gq2EPyio"
+          },
           {
             "route": "/en/series/mishal/video-3157645674414a4d476f41/",
             "image": "/assets/channel/1WdVtAJMGoA.jpg",
@@ -802,6 +840,12 @@
       "id": "robo",
       "ar": {
         "episodes": [
+          {
+            "route": "/series/robo/video-4b6e7a6c34535a74633330/",
+            "image": "/assets/channel/Knzl4SZtc30.jpg",
+            "title": "لماذا يطفو الجليد فوق الماء؟ 🧊🤖 | اكتشاف علمي مذهل | واو! مع روبو – كوكب فضول",
+            "video": "https://www.youtube.com/shorts/Knzl4SZtc30"
+          },
           {
             "route": "/series/robo/video-6b39343952642d4a7a316b/",
             "image": "/assets/channel/k949Rd-Jz1k.jpg",
@@ -885,6 +929,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/robo/video-4b6e7a6c34535a74633330/",
+            "image": "/assets/channel/Knzl4SZtc30.jpg",
+            "title": "لماذا يطفو الجليد فوق الماء؟ 🧊🤖 | اكتشاف علمي مذهل | واو! مع روبو – كوكب فضول",
+            "video": "https://www.youtube.com/shorts/Knzl4SZtc30"
+          },
           {
             "route": "/en/series/robo/video-6b39343952642d4a7a316b/",
             "image": "/assets/channel/k949Rd-Jz1k.jpg",
@@ -1559,9 +1609,9 @@
     }
   ],
   "latest": [
-    "uJXQvetsqWs",
-    "Jlwx8Uaemw4",
-    "6_PfpHXXK8o",
-    "ZdK2GLpUzEk"
+    "TK1gq2EPyio",
+    "3eBHHhFL1iU",
+    "Knzl4SZtc30",
+    "9RTqAYk0-xg"
   ]
 }
