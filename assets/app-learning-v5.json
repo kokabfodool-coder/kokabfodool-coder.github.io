@@ -867,6 +867,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/robo/video-6a6e4c4268316939567241/",
+            "image": "/assets/channel/jnLBh1i9VrA.jpg",
+            "title": "لماذا لا نشعر بدوران الأرض؟ 🌍😲 | واو مع روبو 🤖",
+            "video": "https://www.youtube.com/shorts/jnLBh1i9VrA"
+          },
+          {
             "route": "/series/robo/video-4b6e7a6c34535a74633330/",
             "image": "/assets/channel/Knzl4SZtc30.jpg",
             "title": "لماذا يطفو الجليد فوق الماء؟ 🧊🤖 | اكتشاف علمي مذهل | واو! مع روبو – كوكب فضول",
@@ -955,6 +961,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/robo/video-6a6e4c4268316939567241/",
+            "image": "/assets/channel/jnLBh1i9VrA.jpg",
+            "title": "لماذا لا نشعر بدوران الأرض؟ 🌍😲 | واو مع روبو 🤖",
+            "video": "https://www.youtube.com/shorts/jnLBh1i9VrA"
+          },
           {
             "route": "/en/series/robo/video-4b6e7a6c34535a74633330/",
             "image": "/assets/channel/Knzl4SZtc30.jpg",
@@ -1301,6 +1313,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/what-if/video-5358423175713978725f51/",
+            "image": "/assets/channel/SXB1uq9xr_Q.jpg",
+            "title": "🌧️😱 ماذا لو صعد المطر إلى السماء بدلًا من السقوط؟! 🚀 | ماذا لو؟",
+            "video": "https://www.youtube.com/shorts/SXB1uq9xr_Q"
+          },
+          {
             "route": "/series/what-if/video-365f5066704858584b386f/",
             "image": "/assets/channel/6_PfpHXXK8o.jpg",
             "title": "ماذا لو اختفت حقوقي؟",
@@ -1371,6 +1389,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/what-if/video-5358423175713978725f51/",
+            "image": "/assets/channel/SXB1uq9xr_Q.jpg",
+            "title": "🌧️😱 ماذا لو صعد المطر إلى السماء بدلًا من السقوط؟! 🚀 | ماذا لو؟",
+            "video": "https://www.youtube.com/shorts/SXB1uq9xr_Q"
+          },
           {
             "route": "/en/series/what-if/video-365f5066704858584b386f/",
             "image": "/assets/channel/6_PfpHXXK8o.jpg",
@@ -1659,9 +1683,9 @@
     }
   ],
   "latest": [
+    "jnLBh1i9VrA",
+    "SXB1uq9xr_Q",
     "rPsMj7peUCE",
-    "lNzsEkTk5qg",
-    "tHCYwYOfzzw",
-    "BfozFqw_REw"
+    "lNzsEkTk5qg"
   ]
 }
