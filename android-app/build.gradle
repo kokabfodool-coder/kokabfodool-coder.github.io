@@ -15,8 +15,8 @@ android {
         applicationId 'kokab.fodool'
         minSdk 24
         targetSdk 36
-        versionCode 89
-        versionName '6.12.2'
+        versionCode 90
+        versionName '6.12.3'
     }
     signingConfigs {
         release {

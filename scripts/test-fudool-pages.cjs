@@ -203,7 +203,9 @@ const root='http://127.0.0.1:8714';
  await native.locator('[data-v5-external*="tiktok"]').click();
  await native.waitForURL(/external.*tiktok/);
  await native.goto(root+'/app/family/');
- assert.match(await native.locator('[data-parent-social]').getAttribute('href'),/^\/play-app\/external/);
- console.log('PASS TikTok native gate handoff');
+ const gatedBookLink=native.locator('[data-parent-social][href*="books"]');
+ assert.equal(await gatedBookLink.count(),1);
+ assert.match(await gatedBookLink.getAttribute('href'),/^\/play-app\/external\/?\?url=https%3A%2F%2Fkokabfodool\.com%2Fbooks%2F$/);
+ console.log('PASS TikTok and book library native gate handoff');
  } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.kill());

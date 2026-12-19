@@ -1,0 +1,61 @@
+name: Build and deploy website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate bilingual book pages from the central catalog
+        run: |
+          python3 scripts/build-books.py
+          python3 scripts/verify-books.py
+          python3 scripts/verify-v5.py
+          python3 scripts/verify-seo.py
+          python3 scripts/verify-learning-presence.py
+      - name: Run browser regression tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/test-v5-browser.cjs
+          node scripts/test-v6-worlds.cjs
+          node scripts/test-v6-challenges.cjs
+          node scripts/test-v65-play.cjs
+          node scripts/test-app-settings.cjs
+          node scripts/test-fudool-pages.cjs
+          node scripts/test-books-browser.cjs
+      - uses: actions/configure-pages@v5
+      - name: Stage the complete static website
+        run: |
+          mkdir -p _site
+          rsync -a --delete \
+            --exclude='.git' --exclude='.github' --exclude='node_modules' \
+            --exclude='build' --exclude='_site' --exclude='__pycache__' \
+            --exclude='.pytest_cache' --exclude='terminal_full_output' \
+            ./ _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -120,7 +120,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python3 scripts/verify-v5.py && python3 scripts/verify-seo.py && python3 scripts/verify-learning-presence.py
+      - run: python3 scripts/build-books.py && python3 scripts/verify-books.py && python3 scripts/verify-v5.py && python3 scripts/verify-seo.py && python3 scripts/verify-learning-presence.py
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -130,6 +130,7 @@ jobs:
           node scripts/test-v65-play.cjs
           node scripts/test-app-settings.cjs
           node scripts/test-fudool-pages.cjs
+          node scripts/test-books-browser.cjs
 
   android:
     runs-on: ubuntu-24.04

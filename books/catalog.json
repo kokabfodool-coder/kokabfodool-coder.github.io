@@ -1,20 +1,70 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "categories": {
+    "activity": {
+      "ar": "أنشطة تعليمية",
+      "en": "Activity books"
+    },
+    "mazes": {
+      "ar": "متاهات",
+      "en": "Mazes"
+    }
+  },
   "books": [
     {
       "id": "72-space-maze-missions",
-      "title": "72 Space Maze Missions",
-      "subtitle": "Puzzle Adventure for Kids Ages 5-8",
+      "title": {
+        "ar": "72 مهمة في متاهات الفضاء",
+        "en": "72 Space Maze Missions"
+      },
+      "subtitle": {
+        "ar": "مغامرة المتاهات الفضائية للأطفال من 5 إلى 8 سنوات",
+        "en": "Puzzle Adventure for Kids Ages 5–8"
+      },
+      "description": {
+        "ar": "انطلق مع فودو في رحلة بين الصواريخ والكواكب! متاهات أصلية تتدرّج في الصعوبة، مع مشاهد تلوين وحقائق فضائية قصيرة لتعلّم ممتع بعيدًا عن الشاشات.",
+        "en": "Join Fodo for 72 original space mazes across three levels, plus coloring pages and space facts for screen-free play. Includes a free 3-page sample."
+      },
+      "coverAlt": {
+        "ar": "غلاف كتاب 72 مهمة في متاهات الفضاء",
+        "en": "72 Space Maze Missions book cover"
+      },
       "language": "en",
       "minimumAge": 5,
       "maximumAge": 8,
       "pages": 100,
       "format": "paperback",
+      "categories": ["mazes", "activity"],
       "status": "coming-soon",
       "amazonUrl": null,
       "asin": null,
       "cover": "/books/72-space-maze-missions/media/cover.webp",
+      "coverPath": "media/cover.webp",
       "sample": "/books/72-space-maze-missions/sample.pdf",
+      "samplePages": 3,
+      "previews": [
+        {
+          "image": "/books/72-space-maze-missions/media/rocket-maze.webp",
+          "title": {"ar": "متاهة الصاروخ · المستوى الأول", "en": "Rocket maze · level one"},
+          "alt": {"ar": "متاهة الصاروخ من صفحات الكتاب", "en": "Rocket maze page from the book"}
+        },
+        {
+          "image": "/books/72-space-maze-missions/media/satellite-maze.webp",
+          "title": {"ar": "إنقاذ القمر الصناعي · المستوى الثاني", "en": "Satellite rescue · level two"},
+          "alt": {"ar": "متاهة إنقاذ القمر الصناعي من صفحات الكتاب", "en": "Satellite rescue maze page from the book"}
+        },
+        {
+          "image": "/books/72-space-maze-missions/media/coloring.webp",
+          "title": {"ar": "مشهد التلوين · انطلاق!", "en": "Coloring scene · blast off!"},
+          "alt": {"ar": "صفحة تلوين لمشهد فضائي", "en": "Space coloring page"}
+        }
+      ],
+      "highlights": [
+        {"ar": "72 متاهة أصلية موزعة على ثلاثة مستويات", "en": "72 original mazes across three difficulty levels"},
+        {"ar": "ستة مشاهد تلوين واثنتا عشرة حقيقة عن الفضاء", "en": "Six coloring scenes and 12 space facts"},
+        {"ar": "مثال محلول وحلول للمتاهات في نهاية الكتاب", "en": "A solved warm-up and answer maps at the end"},
+        {"ar": "كتاب ورقي باللغة الإنجليزية؛ يتوفر هنا نموذج قصير مجاني فقط", "en": "English-language paperback; only a short free sample is hosted here"}
+      ],
       "ar": "/books/72-space-maze-missions/",
       "en": "/en/books/72-space-maze-missions/"
     }

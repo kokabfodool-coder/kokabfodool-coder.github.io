@@ -58,7 +58,8 @@ def check():
         data = json.loads(records[0])
         nodes = data['@graph']
         assert data['@context'] == 'https://schema.org'
-        assert len(nodes) == len({node['@id'] for node in nodes}), url
+        node_ids = [node.get('@id') for node in nodes if node.get('@id')]
+        assert len(node_ids) == len(set(node_ids)), url
         assert any(node.get('url') == url for node in nodes), url
         for item in nodes:
             types = item['@type']

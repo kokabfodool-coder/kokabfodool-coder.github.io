@@ -1,10 +1,53 @@
-# Kokab Fodool Books — handover (2026-12-19)
+# مكتبة كتب كوكب فضول — دليل متابعة المشروع
 
-- Arabic catalogue: `/books/`; English catalogue: `/en/books/`.
-- First title: `/books/72-space-maze-missions/` and its English equivalent.
-- Each detail page has the real front cover, selected page previews, and a 3-page printable PDF. Do **not** commit the full 100-page KDP PDF or full-wrap cover to the public repo.
-- The central purchase state lives in `/books/catalog.json`. Until Amazon actually lists the paperback, leave `status: "coming-soon"`, `asin: null`, `amazonUrl: null`. After publication, verify availability from the product page, use its exact 10-character ASIN and a direct HTTPS `https://www.amazon.com/dp/ASIN` URL (no tracking parameters), then set `status: "available"`. The library.js validation rejects invalid or unapproved domains, mismatched ASINs, credentials, and non-HTTPS links; no buy link is rendered without a valid listing. Static descriptions remain crawlable even without JavaScript.
-- Each title needs bilingual listing pages (Arabic/English), real preview assets, correct factual metadata, and matching canonical/hreflang entries in sitemap.xml. Add additional books to catalogue.json with a unique id, static catalog card, and localized detail pages. The catalog can display multiple cards.
-- The website home and parents pages link to the library. The native application has a link only in the existing family dashboard. The existing parent-social.js routes it to MainActivity's built-in adult challenge before opening the public website in a browser. It is an internet-required external library rather than bundling paid books in the APK. No Google Play billing or checkout was added. The packaged Android app must be rebuilt and tested before a Play update is released; existing installs are not updated by the website push. Do not reuse the current release version for a future Play upload.
-- No child tracking, sign-up, payment, affiliate tags or fake purchase links added. No guarantee of shipping to the UAE: confirm availability on the Amazon product page.
-- SEO metadata and selected-page PDF content passed local automated checks, along with URL-validation tests. A local full Chromium binary was unavailable, so verify the responsive pages visually after deployment and test the native parent gate on the next APK/AAB before release.
+آخر تحديث: 2026-12-19
+
+## الفكرة والبنية
+
+المصدر الوحيد لبيانات الكتب هو `books/catalog.json` (مخطط الإصدار 2). يحتوي كل كتاب على العنوان والوصف والعنوان الفرعي بالعربية والإنجليزية، لغة الكتاب الفعلية، الفئة العمرية، عدد الصفحات، النوع والتصنيفات، الغلاف، صور المعاينة، عينة PDF قصيرة، حالة النشر وبيانات Amazon عند توافرها. توضع الصور والعينة القصيرة فقط تحت مجلد الكتاب في `books/<id>/`.
+
+ينشئ `scripts/build-books.py` من الفهرس صفحات فهرسة ثابتة `/books/` و`/en/books/` وصفحتي تفاصيل ثنائيتَي اللغة لكل كتاب، مع البيانات الوصفية وcanonical وhreflang وJSON-LD من نوع Book وخريطة الموقع. البطاقات والمحتوى الأساسيان موجودان في HTML المولّد؛ البحث وفلاتر العمر والنوع واللغة تحسين تدريجي، لذلك تبقى البطاقات قابلة للقراءة إذا تعطل JavaScript. لا تُحرّر الصفحات المولّدة يدويًا.
+
+للمعاينة وإنتاج الملفات داخل نسخة العمل شغّل:
+
+```bash
+python3 scripts/build-books.py
+python3 scripts/verify-books.py
+```
+
+بعد دفع تعديل `catalog.json` أو صفحات الموقع إلى `main`، ينشئ سير GitHub Pages الصفحات من الفهرس، يشغّل اختبارات المكتبة والموقع والمتصفح، ثم ينشر الناتج الثابت إذا نجحت الاختبارات. لذلك لا يلزم فتح محرر الصفحات أو إصدار Android جديد عند إضافة كتاب. لتسهيل مراجعة المصدر يمكن إرفاق نواتج التوليد (`books/**/index.html`, `en/books/**/index.html`, القائمتان و`sitemap.xml`) مع تحديث الفهرس.
+
+## إضافة كتاب
+
+1. اختر معرّفًا فريدًا لاتينيًا صغيرًا مثل `space-maze-book-2`، وأنشئ `books/<id>/media/` وضع الغلاف ومعاينات الصفحات الأصلية فيه.
+2. أضف عينة PDF قصيرة ومسموحًا بمشاركتها فقط، اسمها `sample.pdf`، واضبط `samplePages` بعدد الصفحات الفعلي. لا تضع الكتاب الكامل أو ملف غلاف الطباعة الكامل في المستودع أو التطبيق.
+3. أضف عنصرًا واحدًا إلى `books/catalog.json`: `title`, `subtitle`, `description`, و`coverAlt` مترجمة؛ `language`, `minimumAge`, `maximumAge`, `pages`, `format`, `categories`, `cover`, `sample`, `samplePages`, `previews`, و`highlights`. مسارات الصفحات `ar` و`en` تتبع تلقائيًا المعرّف: `/books/<id>/` و`/en/books/<id>/`. عرّف فئة جديدة مرة واحدة في `categories` عند الحاجة.
+4. ابدأ بحالة `coming-soon` واجعل `asin` و`amazonUrl` فارغين. لا تغيّرها إلى `available` إلا بعد التأكد من صفحة Amazon الفعلية. المقبول رابط HTTPS مباشر `/dp/ASIN` على نطاق Amazon مسموح، وASIN من 10 محارف، بلا معاملات تتبع أو بيانات دخول.
+5. شغّل أو اترك سير Pages يشغّل `build-books.py` ثم `verify-books.py`. يشترط الفاحص أن تكون الصور والعينة موجودة، وأن تكون ملفات PDF في مجلدات الكتب هي العينات المعرّفة فقط، وأن تتطابق الصفحات الثنائية والبيانات الوصفية وخريطة الموقع.
+
+## التطبيق وبوابة الأهل
+
+قسم المكتبة في لوحة الأهل `/app/family/#family-books` (والنسخة الإنجليزية) يفتح المكتبة العامة عبر `data-parent-social`. على Android يوجّه `assets/parent-social.js` الرابط إلى التحدي الحسابي الأصلي في `android-app/MainActivity.java` ثم إلى المتصفح الخارجي بعد اجتيازه. لا تضع رابط شراء داخل ألعاب الأطفال، ولا تحذف وسم البوابة أو تغيّر مسار التحقق. المكتبة تحتاج اتصالًا بالإنترنت، لكنها لا تدخل في حزمة الألعاب غير المتصلة ولا تؤثر في عملها. بعد تثبيت رابط المكتبة في التطبيق، تُضاف الكتب المستقبلية عبر الفهرس والموقع، ولا تحتاج كل إضافة كتاب إلى إصدار APK جديد.
+
+## حدود المحتوى والتجارة
+
+العينات القصيرة فقط متاحة للتنزيل؛ لا ترفع PDF الكتاب الكامل أو ملف الغلاف الكامل. لا تضف حسابات أو تتبع أطفال أو دفعًا أو روابط شراء وهمية أو وسوم إحالة. يبقى زر Amazon مخفيًا حتى ينجح التحقق من الحالة والرابط والنطاق وASIN في `books/library.js`. ينبغي للمشتري التحقق من السعر والشحن والتوفر لبلده في صفحة Amazon.
+
+## الاختبارات والنشر
+
+- `python3 scripts/build-books.py` لتوليد الصفحات وخريطة الموقع، و`python3 scripts/verify-books.py` لاختبار جميع الكتب، الصفحات الثنائية، الصور، العينات، البوابة، الفلاتر وSEO.
+- `scripts/test-books-browser.cjs` يختبر البحث والفلاتر على أربعة مقاسات، صفحات التفاصيل، العينة المجانية وحالة الشبكة؛ ويتحقق اختبار `scripts/test-fudool-pages.cjs` من مرور رابط المكتبة عبر تحدي الأهل الأصلي على Android.
+- `scripts/verify-v5.py`, `scripts/verify-seo.py`, `scripts/verify-learning-presence.py` ثم اختبارات Playwright الحالية لاختبار الموقع وعدم تراجع تجربة الألعاب.
+- `.github/workflows/pages.yml` يبني نسخة الموقع وينشرها فقط بعد نجاح الاختبارات. إعداد GitHub Pages يستخدم GitHub Actions بدل نشر الفرع التقليدي.
+- `.github/workflows/google-play.yml` يبني AAB وAPK موقّعين بالمفتاح الحالي ويتحقق من الهوية والتوقيع وSDK والبيانات، ثم يرفعهما كـ GitHub Actions artifact للاختبار والتنزيل. لا يوجد في هذا السير رفع إلى Google Play أو إطلاق للمراجعة.
+- رقم النسخة المرشح الحالي `6.12.3` ورقم البناء `90`، وهو أعلى من النسخة المصدرية السابقة `6.12.2/89`. يجب الحصول على موافقة المستخدم قبل رفع أي AAB إلى Play Console أو نشره.
+
+## الملفات الأساسية
+
+- `books/catalog.json`: الفهرس المركزي الوحيد.
+- `scripts/build-books.py`: مولّد HTML وSEO وsitemap.
+- `books/library.js`, `books/library.css`: فلاتر المكتبة والتحقق الآمن من Amazon والتصميم المعزول.
+- `scripts/verify-books.py`: فحوص الكتب والصفحات والعينات وبوابة الأهل.
+- `app/family/index.html`, `en/app/family/index.html`: مدخل الأهل إلى المكتبة.
+- `assets/parent-social.js`, `android-app/MainActivity.java`: بوابة الرابط الخارجي في Android.
+- `.github/workflows/pages.yml`, `.github/workflows/google-play.yml`: النشر الثابت وتجهيز إصدار Android غير المنشور.
