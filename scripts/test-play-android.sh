@@ -237,7 +237,8 @@ sleep 1
 adb shell input swipe 193 225 193 720 300
 adb shell input swipe 193 225 193 720 300
 find_label 'الحروف' yes
-find_label 'اكتب مع لُمعة' yes
+find_label 'اكتب مع لُمعة' no
+find_label 'العب الآن' yes android.widget.TextView
 sleep 2
 find_label '8–10 سنوات' yes
 find_label 'ابدأ المستوى 11' yes
