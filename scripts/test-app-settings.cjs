@@ -58,6 +58,7 @@ async function testLocal(browser) {
   assert.equal(await page.locator('[data-volume="effects"]').inputValue(), '25');
   assert.equal(await page.locator('[data-volume="voice"]').inputValue(), '35');
   await page.locator('.app-top a[href="/play-app/"]').first().click();
+  await page.waitForFunction(() => /نجمة/.test(document.querySelector('[data-app-greeting]')?.textContent || ''));
   assert.match(await page.locator('[data-app-greeting]').textContent(), /نجمة/);
   await page.goto(origin + '/games/counting/?level=1');
   const board = page.locator('[data-game]');
