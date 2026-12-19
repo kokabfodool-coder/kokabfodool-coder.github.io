@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "books": [
+    {
+      "id": "72-space-maze-missions",
+      "title": "72 Space Maze Missions",
+      "subtitle": "Puzzle Adventure for Kids Ages 5-8",
+      "language": "en",
+      "minimumAge": 5,
+      "maximumAge": 8,
+      "pages": 100,
+      "format": "paperback",
+      "status": "coming-soon",
+      "amazonUrl": null,
+      "asin": null,
+      "cover": "/books/72-space-maze-missions/media/cover.webp",
+      "sample": "/books/72-space-maze-missions/sample.pdf",
+      "ar": "/books/72-space-maze-missions/",
+      "en": "/en/books/72-space-maze-missions/"
+    }
+  ]
+}
