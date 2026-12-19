@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-6c4e7a73456b546b357167/",
+            "image": "/assets/channel/lNzsEkTk5qg.jpg",
+            "title": "⭐ حرف الجيم بالضمة «جُ» 🧀 جُبْنٌ مع لُمعة! 🌈 | تعليم الحروف العربية للأطفال",
+            "video": "https://www.youtube.com/shorts/lNzsEkTk5qg"
+          },
+          {
             "route": "/series/arabic-letters/video-336542484868464c316955/",
             "image": "/assets/channel/3eBHHhFL1iU.jpg",
             "title": "⭐ تعلّم حرف الثاء بالضمة «ثُ» مع لُمعة 🐍 | ثُ مثل ثُعْبَانٌ 🌈",
@@ -201,6 +207,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-6c4e7a73456b546b357167/",
+            "image": "/assets/channel/lNzsEkTk5qg.jpg",
+            "title": "⭐ حرف الجيم بالضمة «جُ» 🧀 جُبْنٌ مع لُمعة! 🌈 | تعليم الحروف العربية للأطفال",
+            "video": "https://www.youtube.com/shorts/lNzsEkTk5qg"
+          },
           {
             "route": "/en/series/arabic-letters/video-336542484868464c316955/",
             "image": "/assets/channel/3eBHHhFL1iU.jpg",
@@ -746,6 +758,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-7250734d6a377065554345/",
+            "image": "/assets/channel/rPsMj7peUCE.jpg",
+            "title": "🌿 كيف تنمو الأشجار في ماء البحر المالح؟! 😱 | سرّ أشجار القُرْم مع مشعال 🚀",
+            "video": "https://www.youtube.com/watch?v=rPsMj7peUCE"
+          },
+          {
             "route": "/series/mishal/video-3157645674414a4d476f41/",
             "image": "/assets/channel/1WdVtAJMGoA.jpg",
             "title": "لماذا يبدو القمر وكأنه يتبعنا؟",
@@ -792,6 +810,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/mishal/video-7250734d6a377065554345/",
+            "image": "/assets/channel/rPsMj7peUCE.jpg",
+            "title": "🌿 كيف تنمو الأشجار في ماء البحر المالح؟! 😱 | سرّ أشجار القُرْم مع مشعال 🚀",
+            "video": "https://www.youtube.com/watch?v=rPsMj7peUCE"
+          },
           {
             "route": "/en/series/mishal/video-3157645674414a4d476f41/",
             "image": "/assets/channel/1WdVtAJMGoA.jpg",
@@ -1635,9 +1659,9 @@
     }
   ],
   "latest": [
+    "rPsMj7peUCE",
+    "lNzsEkTk5qg",
     "tHCYwYOfzzw",
-    "BfozFqw_REw",
-    "TK1gq2EPyio",
-    "3eBHHhFL1iU"
+    "BfozFqw_REw"
   ]
 }
