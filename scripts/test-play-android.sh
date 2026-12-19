@@ -88,7 +88,8 @@ for attempt in range(15):
                 if tap == 'yes' and label not in ('الألعاب', 'المزيد', 'الحكايات', 'الحلقات', 'الرئيسية') and center_y >= (1130 if story_reader else 740):
                     behind_navigation = True
                     continue
-                priority = (not clickable, not exact) if story_cover else (not exact, not clickable)
+                # Prefer a tappable link/card container over its exact but non-clickable child text.
+                priority = (not clickable, not exact)
                 point = (str((x1+x2)//2),str(center_y))
                 candidates.append((priority,point))
             if candidates:
