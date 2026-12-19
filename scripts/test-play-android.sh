@@ -83,6 +83,9 @@ for attempt in range(15):
                 if tap == 'yes' and not (exact or clickable):
                     continue
                 center_y = (y1+y2)//2
+                if label == 'اكتب مع لُمعة' and clickable:
+                    # The card container covers the artwork and copy; tap its visible play CTA.
+                    center_y = y2 - 31
                 if story_cover and clickable:
                     center_y = min(center_y, y1+35)
                 if tap == 'yes' and label not in ('الألعاب', 'المزيد', 'الحكايات', 'الحلقات', 'الرئيسية') and center_y >= (1130 if story_reader else 740):
@@ -237,8 +240,7 @@ sleep 1
 adb shell input swipe 193 225 193 720 300
 adb shell input swipe 193 225 193 720 300
 find_label 'الحروف' yes
-find_label 'اكتب مع لُمعة' no
-find_label 'العب الآن' yes android.widget.TextView
+find_label 'اكتب مع لُمعة' yes
 sleep 2
 find_label '8–10 سنوات' yes
 find_label 'ابدأ المستوى 11' yes
