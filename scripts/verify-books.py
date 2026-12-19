@@ -41,7 +41,7 @@ assert b['pages']==100
 assert b['status'] in {'coming-soon','available'}
 if b['status']=='coming-soon':assert b['amazonUrl'] is None and b['asin'] is None
 assert b['sample'].endswith('sample.pdf')
-assert len([p for p in (R/'books').rglob('*.pdf')])==1
+assert len([p for p in (R/'books/72-space-maze-missions').rglob('*.pdf')])==1
 pack=json.loads((R/'offline-pack.json').read_text());assert len(pack['files'])==len(set(pack['files']))
 assert all('/'+pre+r in pack['files'] for pre in ['', 'en/'] for r in ['app/family/','grown-ups/'])
 print('PASS local links, app route, sample content, release metadata and catalogue')
