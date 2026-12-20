@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-3235435965523937656a41/",
+            "image": "/assets/channel/25CYeR97ejA.jpg",
+            "title": "🐳 حُ مثل حُوتٌ! ⭐ تعلّم حرف الحاء بالضمة مع لُمعة 🌈 | الحروف العربية",
+            "video": "https://www.youtube.com/shorts/25CYeR97ejA"
+          },
+          {
             "route": "/series/arabic-letters/video-6c4e7a73456b546b357167/",
             "image": "/assets/channel/lNzsEkTk5qg.jpg",
             "title": "⭐ حرف الجيم بالضمة «جُ» 🧀 جُبْنٌ مع لُمعة! 🌈 | تعليم الحروف العربية للأطفال",
@@ -207,6 +213,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-3235435965523937656a41/",
+            "image": "/assets/channel/25CYeR97ejA.jpg",
+            "title": "🐳 حُ مثل حُوتٌ! ⭐ تعلّم حرف الحاء بالضمة مع لُمعة 🌈 | الحروف العربية",
+            "video": "https://www.youtube.com/shorts/25CYeR97ejA"
+          },
           {
             "route": "/en/series/arabic-letters/video-6c4e7a73456b546b357167/",
             "image": "/assets/channel/lNzsEkTk5qg.jpg",
@@ -1695,9 +1707,9 @@
     }
   ],
   "latest": [
+    "25CYeR97ejA",
     "nxljzejUlJQ",
     "jnLBh1i9VrA",
-    "SXB1uq9xr_Q",
-    "rPsMj7peUCE"
+    "SXB1uq9xr_Q"
   ]
 }
