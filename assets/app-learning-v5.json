@@ -1470,6 +1470,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/short-stories/video-6e786c6a7a656a556c4a51/",
+            "image": "/assets/channel/nxljzejUlJQ.jpg",
+            "title": "جود والبيت الذي له جناحان 🏠🪽 | قصة قبل النوم | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=nxljzejUlJQ"
+          },
+          {
             "route": "/series/short-stories/video-45784a443936384f454e49/",
             "image": "/assets/channel/ExJD968OENI.jpg",
             "title": "ريان والعصفور الصغير",
@@ -1546,6 +1552,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/short-stories/video-6e786c6a7a656a556c4a51/",
+            "image": "/assets/channel/nxljzejUlJQ.jpg",
+            "title": "جود والبيت الذي له جناحان 🏠🪽 | قصة قبل النوم | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=nxljzejUlJQ"
+          },
           {
             "route": "/en/series/short-stories/video-45784a443936384f454e49/",
             "image": "/assets/channel/ExJD968OENI.jpg",
@@ -1683,9 +1695,9 @@
     }
   ],
   "latest": [
+    "nxljzejUlJQ",
     "jnLBh1i9VrA",
     "SXB1uq9xr_Q",
-    "rPsMj7peUCE",
-    "lNzsEkTk5qg"
+    "rPsMj7peUCE"
   ]
 }
