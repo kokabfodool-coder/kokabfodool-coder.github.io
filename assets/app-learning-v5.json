@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-69675f435f4a44706c5745/",
+            "image": "/assets/channel/ig_C_JDplWE.jpg",
+            "title": "حرف الخاء بالضمة خُ – خُبْزٌ 🍞 | الحروف المرحة مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/ig_C_JDplWE"
+          },
+          {
             "route": "/series/arabic-letters/video-3235435965523937656a41/",
             "image": "/assets/channel/25CYeR97ejA.jpg",
             "title": "🐳 حُ مثل حُوتٌ! ⭐ تعلّم حرف الحاء بالضمة مع لُمعة 🌈 | الحروف العربية",
@@ -213,6 +219,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-69675f435f4a44706c5745/",
+            "image": "/assets/channel/ig_C_JDplWE.jpg",
+            "title": "حرف الخاء بالضمة خُ – خُبْزٌ 🍞 | الحروف المرحة مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/ig_C_JDplWE"
+          },
           {
             "route": "/en/series/arabic-letters/video-3235435965523937656a41/",
             "image": "/assets/channel/25CYeR97ejA.jpg",
@@ -1072,6 +1084,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/guess/video-5331354161357a4e6e7055/",
+            "image": "/assets/channel/S15Aa5zNnpU.jpg",
+            "title": "من ينام وعينه مفتوحة؟ 😲 | خمّن مع فضّول",
+            "video": "https://www.youtube.com/shorts/S15Aa5zNnpU"
+          },
+          {
             "route": "/series/guess/video-42666f7a4671775f524577/",
             "image": "/assets/channel/BfozFqw_REw.jpg",
             "title": "🐦🤯 هل تعرف طائرًا يطير إلى الخلف؟ 🔍 خمّن مع فضّول! | كوكب فضول",
@@ -1196,6 +1214,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/guess/video-5331354161357a4e6e7055/",
+            "image": "/assets/channel/S15Aa5zNnpU.jpg",
+            "title": "من ينام وعينه مفتوحة؟ 😲 | خمّن مع فضّول",
+            "video": "https://www.youtube.com/shorts/S15Aa5zNnpU"
+          },
           {
             "route": "/en/series/guess/video-42666f7a4671775f524577/",
             "image": "/assets/channel/BfozFqw_REw.jpg",
@@ -1707,9 +1731,9 @@
     }
   ],
   "latest": [
+    "ig_C_JDplWE",
+    "S15Aa5zNnpU",
     "25CYeR97ejA",
-    "nxljzejUlJQ",
-    "jnLBh1i9VrA",
-    "SXB1uq9xr_Q"
+    "nxljzejUlJQ"
   ]
 }
