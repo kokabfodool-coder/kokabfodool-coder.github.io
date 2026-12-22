@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import sys
+import re
 from urllib.parse import unquote
 from zipfile import ZipFile
 
@@ -19,4 +20,10 @@ for artifact, prefix in [('apk', ''), ('aab', 'base/')]:
         assert ('base/dex/classes.dex' if prefix else 'classes.dex') in names
         for path in paths:
             assert archive.read(prefix + 'assets/site/' + path) == Path(path).read_bytes(), path
+        for lang in ('', 'en/'):
+            home = archive.read(prefix + 'assets/site/' + lang + 'play-app/index.html').decode()
+            assert f'data-v5-external="/{lang}books/"' in home
+            cover = re.search(r'class="book-promo-art"[^>]*>\s*<img[^>]*src="(/assets/[^"]+\.webp)"', home)
+            assert cover and cover.group(1) in pack['files'], 'Book promo cover must be available offline'
+            assert archive.read(prefix + 'assets/site' + cover.group(1)).startswith(b'RIFF')
     print(artifact.upper(), len(paths), 'exact shared assets; no native libraries')

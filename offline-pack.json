@@ -1,6 +1,6 @@
 {
-  "version": "daily-6ccc0207cb68c697",
-  "bytes": 42295177,
+  "version": "daily-aa093f0ded32b3ab",
+  "bytes": 42492947,
   "files": [
     "/",
     "/app/",
@@ -35,6 +35,7 @@
     "/assets/audio-review-page.js",
     "/assets/audio-review.css",
     "/assets/audio-settings.js",
+    "/assets/book-library-cover.webp",
     "/assets/brand.webp",
     "/assets/channel/04H8DQDVpU0.jpg",
     "/assets/channel/1WdVtAJMGoA.jpg",
