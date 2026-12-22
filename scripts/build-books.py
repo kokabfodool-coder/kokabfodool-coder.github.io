@@ -92,7 +92,7 @@ def page_head(lang, title, description, canonical, image, page_type='website', j
 <link rel="canonical" href="{esc(canonical)}"><link rel="alternate" hreflang="ar" href="{SITE}{esc(ar)}"><link rel="alternate" hreflang="en" href="{SITE}{esc(en)}"><link rel="alternate" hreflang="x-default" href="{SITE}{esc(ar)}">
 <meta property="og:site_name" content="{'Kokab Fodool' if lang == 'en' else 'كوكب فضول'}"><meta property="og:type" content="{page_type}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{SITE}{esc(image)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{SITE}{esc(image)}">
-<link rel="icon" type="image/webp" href="/assets/brand.webp"><link rel="stylesheet" href="/assets/site.css?v=16"><link rel="stylesheet" href="/books/library.css?v=2">{graph}<script defer src="/books/library.js?v=4"></script>
+<link rel="icon" type="image/webp" href="/assets/brand.webp"><link rel="stylesheet" href="/assets/site.css?v=16"><link rel="stylesheet" href="/books/library.css?v=2">{graph}<script defer src="/books/library.js?v=5"></script>
 </head>'''
 
 

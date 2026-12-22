@@ -26,6 +26,11 @@ const root='http://127.0.0.1:8715';
       assert.equal(await card.locator('[data-book-buy]').getAttribute('hidden')!==null,true,'Unverified Amazon action should remain hidden');
 
       const ocean=page.locator('.book-card[data-book-id="72-ocean-puzzle-missions"]');
+      const dinosaur=page.locator('.book-card[data-book-id="72-dinosaur-puzzle-missions"]');
+      assert(await dinosaur.isVisible());
+      await page.locator('[data-book-search]').fill('الديناصورات');
+      assert(await dinosaur.isVisible() && !await card.isVisible() && !await ocean.isVisible());
+      await page.locator('[data-book-search]').fill('');
       assert(await ocean.isVisible());
       await page.locator('[data-book-search]').fill('المحيط');
       assert(await ocean.isVisible() && !await card.isVisible());
@@ -49,6 +54,11 @@ const root='http://127.0.0.1:8715';
       assert(await card.isVisible());
 
       for (const prefix of ['', '/en']) {
+        await page.goto(root+prefix+'/books/72-dinosaur-puzzle-missions/');
+        assert(await page.locator('[data-book-buy]').isHidden());
+        assert.equal(await page.locator('.books-previews img').count(),3);
+        assert.equal(await page.locator('.books-hero a[download]').getAttribute('href'),'/books/72-dinosaur-puzzle-missions/sample.pdf');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Dinosaur page overflow at '+width);
         await page.goto(root+prefix+'/books/72-ocean-puzzle-missions/');
         assert(await page.locator('[data-book-buy]').isHidden());
         assert.equal(await page.locator('.books-previews img').count(),3);

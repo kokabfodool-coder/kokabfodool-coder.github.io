@@ -16,6 +16,97 @@
   },
   "books": [
     {
+      "id": "72-dinosaur-puzzle-missions",
+      "title": {
+        "ar": "72 مهمة في عالم الديناصورات",
+        "en": "72 Dinosaur Puzzle Missions"
+      },
+      "subtitle": {
+        "ar": "رحلة للبحث عن الأحافير للأطفال من 5 إلى 8 سنوات",
+        "en": "Fossil Hunt Activities for Kids Ages 5–8"
+      },
+      "description": {
+        "ar": "ما سرّ الشكل الحلزوني في الصخرة؟ اتبع آثار الديناصورات مع فودو واجمع الحروف الستة لحلّ اللغز. حمّل 8 صفحات مجانية فيها ست مهمات ولوحة تلوين والحلول.",
+        "en": "Follow dinosaur tracks with Fodo and collect six letters to solve a fossil mystery. Try six puzzles, a coloring page and answers in a free 8-page sample."
+      },
+      "coverAlt": {
+        "ar": "فودو وديناصور صغير يكتشفان أحفورة حلزونية في الصخر",
+        "en": "Fodo and a young dinosaur uncover a spiral fossil on the cover of 72 Dinosaur Puzzle Missions"
+      },
+      "language": "en",
+      "minimumAge": 5,
+      "maximumAge": 8,
+      "pages": 100,
+      "format": "paperback",
+      "categories": [
+        "activity",
+        "mazes",
+        "puzzles"
+      ],
+      "status": "coming-soon",
+      "amazonUrl": null,
+      "asin": null,
+      "cover": "/books/72-dinosaur-puzzle-missions/media/cover.webp",
+      "coverPath": "media/cover.webp",
+      "sample": "/books/72-dinosaur-puzzle-missions/sample.pdf",
+      "samplePages": 8,
+      "previews": [
+        {
+          "image": "/books/72-dinosaur-puzzle-missions/media/egg-maze.webp",
+          "title": {
+            "ar": "متاهة البيضة",
+            "en": "The egg trail"
+          },
+          "alt": {
+            "ar": "متاهة على شكل بيضة مع سهمين للدخول والخروج",
+            "en": "Egg-shaped maze with entry and exit arrows"
+          }
+        },
+        {
+          "image": "/books/72-dinosaur-puzzle-missions/media/egg-pairs.webp",
+          "title": {
+            "ar": "ابحث عن البيض المتطابق",
+            "en": "Find the twins"
+          },
+          "alt": {
+            "ar": "عمودان من بيض الديناصورات عليه أشكال مختلفة للمطابقة",
+            "en": "Two columns of patterned dinosaur eggs to match"
+          }
+        },
+        {
+          "image": "/books/72-dinosaur-puzzle-missions/media/coloring.webp",
+          "title": {
+            "ar": "لوّن فودو وأثر القدم العملاق",
+            "en": "A giant footprint"
+          },
+          "alt": {
+            "ar": "فودو يقيس أثر قدم ديناصور في لوحة للتلوين",
+            "en": "Coloring page of Fodo measuring a dinosaur footprint"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "ar": "12 متاهة و12 لعبة لمطابقة بيض الديناصورات",
+          "en": "12 mazes and 12 egg-matching games"
+        },
+        {
+          "ar": "12 لغزًا لاكتشاف الشكل المختلف و12 تمرين حساب بالصور",
+          "en": "12 odd-one-out puzzles and 12 picture math activities"
+        },
+        {
+          "ar": "12 شبكة منطق و12 رسمة تظهر عند توصيل النقاط",
+          "en": "12 shape grids and 12 dot-to-dot pictures"
+        },
+        {
+          "ar": "ست لوحات تلوين تحمل حروف اللغز، وحلول المهمات الـ72 وشهادة مستكشف الديناصورات",
+          "en": "Six coloring scenes with letter clues, answers to all 72 missions and a Dino Explorer certificate"
+        }
+      ],
+      "ar": "/books/72-dinosaur-puzzle-missions/",
+      "en": "/en/books/72-dinosaur-puzzle-missions/"
+    },
+    {
       "id": "72-ocean-puzzle-missions",
       "title": {
         "ar": "72 مهمة من ألغاز المحيط",
