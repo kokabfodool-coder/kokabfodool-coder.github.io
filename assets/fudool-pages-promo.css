@@ -5,3 +5,21 @@
 .fudool-pages-promo a>span{display:grid;gap:.15rem;min-width:0}
 .fudool-pages-promo strong{font-size:clamp(1.35rem,4vw,2.1rem);line-height:1.2}
 .fudool-pages-promo b{color:#4a24a0}
+
+/* Physical activity books — compact, prominent, parent-oriented entry. */
+.book-library-promo{box-sizing:border-box;max-width:70rem;margin:clamp(.85rem,2vw,1.5rem) auto;padding:0 clamp(.65rem,3vw,1.5rem)}
+.book-library-promo .book-promo-link{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:clamp(.85rem,3vw,1.65rem);padding:clamp(.8rem,2vw,1.25rem);border:1px solid #c8b6f4;border-radius:1.35rem;background:linear-gradient(120deg,#f5edff 0%,#fff6df 100%);color:#26124f;text-align:start;font:inherit;text-decoration:none;cursor:pointer;box-shadow:0 5px 18px #492a921a}
+.book-library-promo .book-promo-link:hover{border-color:#8c66cf}
+.book-library-promo .book-promo-link:focus-visible{outline:3px solid #0759a4;outline-offset:3px}
+.book-library-promo .book-promo-art{flex:none;display:grid;place-items:center;width:clamp(4rem,16vw,6.4rem);aspect-ratio:796/1030;border-radius:.45rem;background:#e4d7ff url('/assets/brand.webp') center/70% auto no-repeat;overflow:hidden;box-shadow:0 3px 10px #26124f35}
+.book-library-promo .book-promo-art img{display:block;width:100%;height:100%;object-fit:cover}
+.book-library-promo .book-promo-copy{display:grid;gap:.2rem;min-width:0;line-height:1.45}
+.book-library-promo .book-promo-label{font-size:.78rem;font-weight:800;color:#614697}
+.book-library-promo strong{font-size:clamp(1.12rem,3vw,1.8rem);line-height:1.25;color:#30176b}
+.book-library-promo .book-promo-copy>span:not(.book-promo-label){font-size:clamp(.84rem,2vw,1rem)}
+.book-library-promo b{font-weight:800;color:#4a24a0;font-size:.95rem}
+.book-library-promo-app{margin:.1rem 0 .8rem;padding:0}
+.book-library-promo-app .book-promo-link{padding:.7rem .9rem}
+.book-library-promo-app .book-promo-art{width:clamp(3.5rem,15vw,4.7rem)}
+.book-library-promo-app strong{font-size:clamp(1.08rem,4vw,1.4rem)}
+@media(max-width:360px){.book-library-promo .book-promo-link{gap:.65rem;padding:.65rem}.book-library-promo .book-promo-art{width:3.5rem}}
