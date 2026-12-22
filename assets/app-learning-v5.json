@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-3941643554593850426b38/",
+            "image": "/assets/channel/9Ad5TY8PBk8.jpg",
+            "title": "حرف الخاء بالضمة خُ – خُبْزٌ 🍞 | الحروف المرحة مع لُمعة ⭐ · 2026-12-22 9Ad5TY8PBk8",
+            "video": "https://www.youtube.com/shorts/9Ad5TY8PBk8"
+          },
+          {
             "route": "/series/arabic-letters/video-69675f435f4a44706c5745/",
             "image": "/assets/channel/ig_C_JDplWE.jpg",
             "title": "حرف الخاء بالضمة خُ – خُبْزٌ 🍞 | الحروف المرحة مع لُمعة ⭐",
@@ -219,6 +225,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-3941643554593850426b38/",
+            "image": "/assets/channel/9Ad5TY8PBk8.jpg",
+            "title": "حرف الخاء بالضمة خُ – خُبْزٌ 🍞 | الحروف المرحة مع لُمعة ⭐ · 2026-12-22 9Ad5TY8PBk8",
+            "video": "https://www.youtube.com/shorts/9Ad5TY8PBk8"
+          },
           {
             "route": "/en/series/arabic-letters/video-69675f435f4a44706c5745/",
             "image": "/assets/channel/ig_C_JDplWE.jpg",
@@ -891,6 +903,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/robo/video-776b4d686549386a41436f/",
+            "image": "/assets/channel/wkMheI8jACo.jpg",
+            "title": "لماذا نرى البرق قبل سماع الرعد؟ ⚡😲 | واو! مع روبو 🤖",
+            "video": "https://www.youtube.com/shorts/wkMheI8jACo"
+          },
+          {
             "route": "/series/robo/video-6a6e4c4268316939567241/",
             "image": "/assets/channel/jnLBh1i9VrA.jpg",
             "title": "لماذا لا نشعر بدوران الأرض؟ 🌍😲 | واو مع روبو 🤖",
@@ -985,6 +1003,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/robo/video-776b4d686549386a41436f/",
+            "image": "/assets/channel/wkMheI8jACo.jpg",
+            "title": "لماذا نرى البرق قبل سماع الرعد؟ ⚡😲 | واو! مع روبو 🤖",
+            "video": "https://www.youtube.com/shorts/wkMheI8jACo"
+          },
           {
             "route": "/en/series/robo/video-6a6e4c4268316939567241/",
             "image": "/assets/channel/jnLBh1i9VrA.jpg",
@@ -1506,6 +1530,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/short-stories/video-497a54613075584a4a6559/",
+            "image": "/assets/channel/IzTa0uXJJeY.jpg",
+            "title": "هند وديناصور بحجم الحائط 🦖 | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=IzTa0uXJJeY"
+          },
+          {
             "route": "/series/short-stories/video-6e786c6a7a656a556c4a51/",
             "image": "/assets/channel/nxljzejUlJQ.jpg",
             "title": "جود والبيت الذي له جناحان 🏠🪽 | قصة قبل النوم | حكايات كوكب فضول",
@@ -1588,6 +1618,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/short-stories/video-497a54613075584a4a6559/",
+            "image": "/assets/channel/IzTa0uXJJeY.jpg",
+            "title": "هند وديناصور بحجم الحائط 🦖 | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=IzTa0uXJJeY"
+          },
           {
             "route": "/en/series/short-stories/video-6e786c6a7a656a556c4a51/",
             "image": "/assets/channel/nxljzejUlJQ.jpg",
@@ -1731,9 +1767,9 @@
     }
   ],
   "latest": [
-    "ig_C_JDplWE",
-    "S15Aa5zNnpU",
-    "25CYeR97ejA",
-    "nxljzejUlJQ"
+    "IzTa0uXJJeY",
+    "wkMheI8jACo",
+    "9Ad5TY8PBk8",
+    "ig_C_JDplWE"
   ]
 }
