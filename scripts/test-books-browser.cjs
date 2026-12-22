@@ -25,7 +25,12 @@ const root='http://127.0.0.1:8715';
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Arabic library overflows at '+width);
       assert.equal(await card.locator('[data-book-buy]').getAttribute('hidden')!==null,true,'Unverified Amazon action should remain hidden');
 
+      const ocean=page.locator('.book-card[data-book-id="72-ocean-puzzle-missions"]');
+      assert(await ocean.isVisible());
+      await page.locator('[data-book-search]').fill('المحيط');
+      assert(await ocean.isVisible() && !await card.isVisible());
       await page.locator('[data-book-search]').fill('72 Space Maze Missions');
+      assert(!await ocean.isVisible());
       assert(await card.isVisible(),'Search should find the book');
       await page.locator('[data-book-search]').fill('not-a-real-book');
       assert.equal(await card.isVisible(),false);
@@ -43,6 +48,13 @@ const root='http://127.0.0.1:8715';
       await page.locator('[data-filter-category]').selectOption('activity');
       assert(await card.isVisible());
 
+      for (const prefix of ['', '/en']) {
+        await page.goto(root+prefix+'/books/72-ocean-puzzle-missions/');
+        assert(await page.locator('[data-book-buy]').isHidden());
+        assert.equal(await page.locator('.books-previews img').count(),3);
+        assert.equal(await page.locator('.books-hero a[download]').getAttribute('href'),'/books/72-ocean-puzzle-missions/sample.pdf');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Ocean page overflow at '+width);
+      }
       await page.goto(root+'/en/books/72-space-maze-missions/');
       await page.getByRole('heading',{level:1,name:'72 Space Maze Missions'}).waitFor();
       assert.equal(await page.locator('[data-book-buy]').getAttribute('hidden')!==null,true);

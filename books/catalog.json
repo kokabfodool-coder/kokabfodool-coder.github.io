@@ -8,9 +8,104 @@
     "mazes": {
       "ar": "متاهات",
       "en": "Mazes"
+    },
+    "puzzles": {
+      "ar": "ألغاز",
+      "en": "Puzzles"
     }
   },
   "books": [
+    {
+      "id": "72-ocean-puzzle-missions",
+      "title": {
+        "ar": "72 مهمة من ألغاز المحيط",
+        "en": "72 Ocean Puzzle Missions"
+      },
+      "subtitle": {
+        "ar": "أنشطة تحت البحر للأطفال من 5 إلى 8 سنوات",
+        "en": "Underwater Activities for Kids Ages 5–8"
+      },
+      "description": {
+        "ar": "ماذا يختبئ تحت الذهب؟ غُص مع فودو في أعماق المحيط، واتبع خريطة الغواصة واكتشف الفروق بين مشاهد البحر. حمّل 8 صفحات مجانية فيها ست مهمات ولوحة تلوين والحلول.",
+        "en": "What’s hiding under the gold? Join Fodo for 72 ocean puzzles with mazes, counting, patterns, spot-the-difference scenes and submarine maps. Try six missions, a coloring page and the answers in a free 8-page sample."
+      },
+      "coverAlt": {
+        "ar": "فودو وسلحفاة البحر يكتشفان صندوق الكنز على غلاف كتاب ألغاز المحيط",
+        "en": "Fodo and a sea turtle discover a treasure chest on the cover of 72 Ocean Puzzle Missions"
+      },
+      "language": "en",
+      "minimumAge": 5,
+      "maximumAge": 8,
+      "pages": 100,
+      "format": "paperback",
+      "categories": [
+        "activity",
+        "mazes",
+        "puzzles"
+      ],
+      "status": "coming-soon",
+      "amazonUrl": null,
+      "asin": null,
+      "cover": "/books/72-ocean-puzzle-missions/media/cover.webp",
+      "coverPath": "media/cover.webp",
+      "sample": "/books/72-ocean-puzzle-missions/sample.pdf",
+      "samplePages": 8,
+      "previews": [
+        {
+          "image": "/books/72-ocean-puzzle-missions/media/fish-maze.webp",
+          "title": {
+            "ar": "متاهة السمكة",
+            "en": "Follow the fish"
+          },
+          "alt": {
+            "ar": "متاهة على شكل سمكة مع سهم للدخول وآخر للخروج",
+            "en": "Fish-shaped maze with entry and exit arrows"
+          }
+        },
+        {
+          "image": "/books/72-ocean-puzzle-missions/media/reef.webp",
+          "title": {
+            "ar": "اكتشف ثلاثة فروق",
+            "en": "Spot three differences"
+          },
+          "alt": {
+            "ar": "مشهدان لسلحفاة البحر وأصدقائها للمقارنة",
+            "en": "Two scenes of a turtle and its reef friends to compare"
+          }
+        },
+        {
+          "image": "/books/72-ocean-puzzle-missions/media/coloring.webp",
+          "title": {
+            "ar": "لوّن فودو وصديقته السلحفاة",
+            "en": "Color Fodo and the turtle"
+          },
+          "alt": {
+            "ar": "صفحة تلوين للقاء فودو بالسلحفاة تحت الماء",
+            "en": "Coloring page of Fodo meeting a sea turtle"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "ar": "24 متاهة بحرية تتدرّج عبر ثلاثة مستويات",
+          "en": "24 ocean mazes across three difficulty levels"
+        },
+        {
+          "ar": "48 نشاطًا للعدّ وإكمال الأنماط واكتشاف الفروق وقراءة الخرائط",
+          "en": "48 counting, pattern, spot-the-difference and map activities"
+        },
+        {
+          "ar": "ست لوحات تلوين تجمع منها حروف كلمة سرّية",
+          "en": "Six coloring scenes with letters to collect for the secret word"
+        },
+        {
+          "ar": "حلول المهمات الـ72 وشهادة مستكشف المحيط",
+          "en": "Answers to all 72 missions and an Ocean Explorer certificate"
+        }
+      ],
+      "ar": "/books/72-ocean-puzzle-missions/",
+      "en": "/en/books/72-ocean-puzzle-missions/"
+    },
     {
       "id": "72-space-maze-missions",
       "title": {
@@ -34,7 +129,10 @@
       "maximumAge": 8,
       "pages": 100,
       "format": "paperback",
-      "categories": ["mazes", "activity"],
+      "categories": [
+        "mazes",
+        "activity"
+      ],
       "status": "coming-soon",
       "amazonUrl": null,
       "asin": null,
@@ -45,25 +143,55 @@
       "previews": [
         {
           "image": "/books/72-space-maze-missions/media/rocket-maze.webp",
-          "title": {"ar": "متاهة الصاروخ · المستوى الأول", "en": "Rocket maze · level one"},
-          "alt": {"ar": "متاهة الصاروخ من صفحات الكتاب", "en": "Rocket maze page from the book"}
+          "title": {
+            "ar": "متاهة الصاروخ · المستوى الأول",
+            "en": "Rocket maze · level one"
+          },
+          "alt": {
+            "ar": "متاهة الصاروخ من صفحات الكتاب",
+            "en": "Rocket maze page from the book"
+          }
         },
         {
           "image": "/books/72-space-maze-missions/media/satellite-maze.webp",
-          "title": {"ar": "إنقاذ القمر الصناعي · المستوى الثاني", "en": "Satellite rescue · level two"},
-          "alt": {"ar": "متاهة إنقاذ القمر الصناعي من صفحات الكتاب", "en": "Satellite rescue maze page from the book"}
+          "title": {
+            "ar": "إنقاذ القمر الصناعي · المستوى الثاني",
+            "en": "Satellite rescue · level two"
+          },
+          "alt": {
+            "ar": "متاهة إنقاذ القمر الصناعي من صفحات الكتاب",
+            "en": "Satellite rescue maze page from the book"
+          }
         },
         {
           "image": "/books/72-space-maze-missions/media/coloring.webp",
-          "title": {"ar": "مشهد التلوين · انطلاق!", "en": "Coloring scene · blast off!"},
-          "alt": {"ar": "صفحة تلوين لمشهد فضائي", "en": "Space coloring page"}
+          "title": {
+            "ar": "مشهد التلوين · انطلاق!",
+            "en": "Coloring scene · blast off!"
+          },
+          "alt": {
+            "ar": "صفحة تلوين لمشهد فضائي",
+            "en": "Space coloring page"
+          }
         }
       ],
       "highlights": [
-        {"ar": "72 متاهة أصلية موزعة على ثلاثة مستويات", "en": "72 original mazes across three difficulty levels"},
-        {"ar": "ستة مشاهد تلوين واثنتا عشرة حقيقة عن الفضاء", "en": "Six coloring scenes and 12 space facts"},
-        {"ar": "مثال محلول وحلول للمتاهات في نهاية الكتاب", "en": "A solved warm-up and answer maps at the end"},
-        {"ar": "كتاب ورقي باللغة الإنجليزية؛ يتوفر هنا نموذج قصير مجاني فقط", "en": "English-language paperback; only a short free sample is hosted here"}
+        {
+          "ar": "72 متاهة أصلية موزعة على ثلاثة مستويات",
+          "en": "72 original mazes across three difficulty levels"
+        },
+        {
+          "ar": "ستة مشاهد تلوين واثنتا عشرة حقيقة عن الفضاء",
+          "en": "Six coloring scenes and 12 space facts"
+        },
+        {
+          "ar": "مثال محلول وحلول للمتاهات في نهاية الكتاب",
+          "en": "A solved warm-up and answer maps at the end"
+        },
+        {
+          "ar": "كتاب ورقي باللغة الإنجليزية؛ يتوفر هنا نموذج قصير مجاني فقط",
+          "en": "English-language paperback; only a short free sample is hosted here"
+        }
       ],
       "ar": "/books/72-space-maze-missions/",
       "en": "/en/books/72-space-maze-missions/"

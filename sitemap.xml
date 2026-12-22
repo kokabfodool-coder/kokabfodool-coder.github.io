@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kokabfodool.com/</loc>
@@ -17,18 +17,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/app/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/72-space-maze-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/contact/</loc>
@@ -59,18 +47,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/app/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/72-space-maze-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/en/contact/</loc>
@@ -3482,5 +3458,41 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/terms/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/terms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/terms/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/72-ocean-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/72-ocean-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/72-space-maze-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/72-space-maze-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
   </url>
 </urlset>

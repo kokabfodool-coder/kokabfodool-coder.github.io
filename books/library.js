@@ -30,7 +30,7 @@
       card.hidden = !show;
       if (show) visible++;
     }
-    if (results) results.textContent = isEnglish ? `${visible} ${visible === 1 ? 'book' : 'books'}` : `${visible} كتاب`;
+    if (results) results.textContent = isEnglish ? `${visible} ${visible === 1 ? 'book' : 'books'}` : visible === 2 ? 'كتابان' : `${visible} كتاب`;
     if (empty) empty.hidden = visible !== 0;
   };
   if (form) {
