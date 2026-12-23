@@ -86,12 +86,14 @@ export function mountVoyage(pilot){
   const title=shell.querySelector('h1')?.textContent.trim();
   if(title)map.querySelector('h2').dataset.world=title;
   shell.style.setProperty('--scene','url("/assets/worlds/'+id+'.webp")');
-  shell.style.setProperty('--pilot','url("/assets/'+pilot+'")');
+  shell.style.setProperty('--pilot','url("/assets/'+pilot+'.webp")');
+  const sticker={mishal:'mascot-mishal',robot:'robot',lumaa:'mascot-lumaa',hero:'hero-small'}[pilot];
+  shell.style.setProperty('--sticker','url("/assets/'+sticker+'.webp")');
   // Watch only geometry. Backgrounds must never resize the playable board.
   const floor=new ResizeObserver(()=>{
     if(board.hidden || !board.offsetHeight){shell.style.removeProperty('--floor');return}
     const px=shell.getBoundingClientRect().bottom-board.getBoundingClientRect().bottom;
-    shell.style.setProperty('--floor',Math.max(0,Math.floor(px-8))+'px');
+    shell.style.setProperty('--floor',(px>=110 ? Math.floor(px-8) : 0)+'px');
   });
   floor.observe(board);
   floor.observe(shell);

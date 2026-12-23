@@ -93,7 +93,7 @@ html.fudool-android-shell #main [data-voyage] .game-board[data-level-map] .game-
 }
 /* Separate the panorama from instructional content. No clue can be inferred from an option style. */
 html.playing-round #main [data-voyage].game-shell{
-  background:linear-gradient(180deg,var(--deep),var(--accent) 40%,transparent 77%),var(--view) center bottom / 100% 60% no-repeat,var(--accent)
+  background:linear-gradient(180deg,var(--deep),var(--accent) 40%,transparent 77%),var(--view) center bottom / 100% 50% no-repeat,var(--accent)
 }
 html.playing-round #main [data-voyage] .game-board:not([hidden]){
   border-radius:24px;background:linear-gradient(175deg,#fff,var(--light));color:var(--ink);
@@ -293,7 +293,7 @@ html.playing-round #main [data-voyage] .game-board:not([hidden]){
 #main [data-voyage=word-factory] .factory-letter:not(:disabled){box-shadow:0 5px #a78ae5;background:linear-gradient(#fff,#f2eaff);border-radius:13px;color:#391b6e}
 #main [data-voyage=space-journey] .game-cue .space-window{
   border:5px solid #7f81b8;box-shadow:inset 0 0 0 4px #222051,0 5px #343168,0 10px 16px #3e367536;
-  background:radial-gradient(ellipse at center,#584a8f55 15%,#0a0936bb 90%),var(--scene) center/cover;
+  background:radial-gradient(ellipse at 44% 135%,#5471ca,transparent 64%),linear-gradient(125deg,#222051,#0f163d);
 }
 #main [data-voyage=space-journey] .space-window-label{background:#101334ed;color:#f4f9ff}
 #main [data-voyage=space-journey] .mission-board{border:2px solid var(--edge);background:linear-gradient(135deg,#edf1ff,white)}
@@ -341,12 +341,12 @@ html.playing-round #main [data-voyage] .game-board:not([hidden]){
   background:linear-gradient(145deg,#fffef4,#ffedbb);color:var(--deep)
 }
 #main [data-voyage=grand-challenge] .new-controls .game-option{min-height:58px;font-size:1.16rem;border-radius:18px}
-#main [data-voyage=grand-challenge] .game-cue .new-picture{color:#5a2269}
+#main [data-voyage=grand-challenge] .game-cue .new-picture{color:#5a2269;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 /* Results only. A bouncing guide, three distinct celebrations, never extra stars. */
 html.playing-round #main [data-voyage] .game-result:not([hidden]){
   background:radial-gradient(ellipse at 50% 0,#fff7d6,transparent 50%),linear-gradient(160deg,#fff,var(--light))
 }
-#main [data-voyage] .game-result .reward-mascot{filter:drop-shadow(0 8px 4px #33284a35)}
+#main [data-voyage] .game-result .reward-mascot{border-radius:50%;filter:drop-shadow(0 8px 4px #33284a35)}
 #main [data-voyage] .game-result .reward-earned-stars{background:linear-gradient(var(--accent),var(--deep));border-radius:50px;padding:4px 17px;box-shadow:0 4px var(--edge)}
 #main [data-voyage] .game-result .reward-milestone{box-shadow:0 4px var(--edge)}
 #main [data-voyage] .game-result .reward-unlock{background:var(--deep);color:white}
@@ -383,9 +383,23 @@ html.playing-round #main .game-shell[data-voyage]::after{
   background:linear-gradient(180deg,var(--accent),transparent 35%),var(--scene) 50% 51%/cover no-repeat;
   mask-image:linear-gradient(transparent,#000 31%);border:0;transform:none;
 }
-html.playing-round #main [data-voyage]:is([data-voyage=world-mishaal],[data-voyage=healthy-hero],[data-voyage=grand-challenge],[data-voyage=counting],[data-voyage=robo-lab],[data-voyage=letter-hunt],[data-voyage=english-abc],[data-voyage=sound-quiz],[data-voyage=space-journey],[data-voyage=code-robo])::after{
-  background:var(--pilot) center 74% / auto min(74%,22dvh) no-repeat,
-      radial-gradient(ellipse 27% 6% at 50% 76%, #0a345743,transparent)
+html.playing-round #main [data-voyage]:is([data-voyage=robo-lab],[data-voyage=code-robo])::after{
+  background:var(--sticker) 29% 76% / auto min(78%,26dvh) no-repeat,
+     linear-gradient(180deg,var(--accent),transparent 47%),var(--scene) center 55%/cover no-repeat
+}
+html.playing-round #main [data-voyage]:is([data-voyage=counting],[data-voyage=sound-quiz],[data-voyage=memory],[data-voyage=healthy-hero],[data-voyage=world-mishaal])::after{
+  background:var(--sticker) center 68% / auto min(55%,16dvh) no-repeat,
+    radial-gradient(ellipse 30% 6% at 50% 82%,#07263555,transparent)
+}
+html.playing-round #main [data-voyage=space-journey]{background:linear-gradient(#141746,#362e75 59%,#695998)}
+html.playing-round #main [data-voyage=space-journey]::after{
+  background:var(--scene) center/cover no-repeat
+}
+html.playing-round #main [data-voyage=vowel-drive]::after{
+  background:var(--scene) center 34%/cover no-repeat
+}
+html.playing-round #main [data-voyage=english-abc]::after{
+  background:var(--scene) center/cover no-repeat
 }
 #main [data-voyage] .game-board:not([hidden]){z-index:1}
 #main [data-voyage=robo-lab] .game-cue>.extra-cue.has-fudool-art{
@@ -393,9 +407,40 @@ html.playing-round #main [data-voyage]:is([data-voyage=world-mishaal],[data-voya
   min-width:0;box-sizing:border-box;padding:6px
 }
 #main [data-voyage=robo-lab] .extra-cue.has-fudool-art .fudool-art[data-atlas]{height:100%;width:100%}
-#main [data-voyage=space-journey] .game-board .game-cue .space-window{background:radial-gradient(ellipse at 44% 135%,#5471ca,transparent 64%),linear-gradient(125deg,#222051,#0f163d)}
+
 #main [data-voyage=space-journey] .space-window .space-art{filter:drop-shadow(0 0 12px #b5afff77)}
 #main [data-voyage] .game-board [dir=rtl][lang=ar]{letter-spacing:normal}
 @media(prefers-reduced-motion:reduce){
   #main [data-voyage] .reward-level-orb,#main [data-voyage] .drive-car,#main [data-voyage] .reward-spark{animation:none;transition:none}
+}
+/* Preserve the app's size-to-fit behaviour with compact controls on short displays. */
+@media(max-height:710px){
+  #main [data-voyage] .game-board>.game-progress::before{width:20px;height:20px}
+  #main [data-voyage] .game-board>.game-progress{padding:3px 9px}
+  #main [data-voyage=fudool-shop] .game-board[data-immersive=shop] .game-cue{gap:4px}
+  #main [data-voyage=fudool-shop] .market-awning{min-height:26px;padding:2px;font-size:.86rem}
+  #main [data-voyage=fudool-shop] .market-voice-controls{padding:5px 2px 0;gap:3px;display:grid;grid-template-columns:1fr 1fr}
+  #main [data-voyage=fudool-shop] .market-voice-controls .button{padding:3px;min-height:40px;line-height:1.2;font-size:.73rem}
+  #main [data-voyage=fudool-shop] .market-pick .new-picture{width:48px;height:48px}
+  #main [data-voyage=fudool-shop] .market-pick{gap:2px}
+  #main [data-voyage=fudool-shop] .market-receipt,#main [data-voyage=fudool-shop] .market-register{padding:4px}
+  #main [data-voyage=fudool-shop] .market-basket-state{padding:4px}
+  #main [data-voyage=fudool-shop] .market-heading{margin-bottom:2px}
+  #main [data-voyage=fudool-shop] .market-shelf{padding-block:4px}
+  #main [data-voyage=fudool-shop] .market-tray:empty{min-height:0}
+  #main [data-voyage=fudool-shop] .market-wallet{gap:4px}
+  #main [data-voyage=memory] .game-board .discovery-memory{max-width:min(100%,41dvh)}
+  #main [data-voyage=memory] .memory-instructions{font-size:.84rem}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:640px){
+  html.playing-round #main [data-voyage=memory] .game-board .game-cue{grid-column:1;grid-row:1/2}
+  html.playing-round #main [data-voyage=memory] .game-board .game-options{grid-column:2;grid-row:1/8}
+  html.playing-round #main [data-voyage=memory] .game-board>:is(h2,p,.game-actions){grid-column:1}
+  html.playing-round #main [data-voyage=memory] .game-board .discovery-memory{max-width:min(100%,58dvh)}
+  #main [data-voyage=letter-match] .match-card{min-height:44px;padding-block:1px}
+  #main [data-voyage=letter-match] .match-card .game-picture{width:44px;height:44px}
+  #main [data-voyage=letter-match] .match-tiles{gap:5px}
+  #main [data-voyage=word-factory] .factory-scene{gap:5px}
+  #main [data-voyage=word-factory] .factory-picture.new-picture{width:80px;height:80px}
+  #main [data-voyage=word-factory] .factory-header{padding:3px}
 }

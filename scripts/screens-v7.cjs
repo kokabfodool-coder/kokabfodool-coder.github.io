@@ -32,7 +32,7 @@ async function open(browser,id,width=390,height=844,lang='',native=true,save=nul
   const p=await browser.newPage({viewport:{width,height},...(native?{userAgent:'Mozilla/5.0 FudoolAndroidUnified'}:{}),
     reducedMotion:width===320?'reduce':'no-preference'});
   p.on('pageerror',err=>errors.push([id,err.message]));
-  p.on('response',resp=>{if(resp.url().includes('/assets/voyage')&&!resp.ok())errors.push([id,resp.url()])});
+  p.on('response',resp=>{if(resp.url().includes('/assets/')&&!resp.ok())errors.push([id,resp.url()])});
   p.setDefaultTimeout(10000);
   if(save)await p.addInitScript(({id,save})=>localStorage.setItem('fudool-games-v1:'+id,JSON.stringify(save)),{id,save});
   await p.goto(base+lang+'/games/'+id+'/');
