@@ -140,6 +140,21 @@ if [[ ${1:-} == --channel ]]; then
   find_label 'الرئيسية' yes
   find_label 'سيارة الحركات' yes
   find_label 'الجولة 1' no
+  # Verify the parent notice without launching a social app.
+  adb shell am force-stop "$package"
+  adb shell am start -W -n "$activity"
+  find_label 'المزيد' yes
+  find_label 'Instagram' yes
+  find_label 'للأهل فقط' no
+  find_label 'فتح الرابط' no
+  adb exec-out cat /sdcard/fudool-ui.xml > build/play-device/social-notice.xml
+  if grep -Eq 'android.widget.EditText|×' build/play-device/social-notice.xml; then
+    echo "Unexpected maths challenge when opening a social link" >&2
+    exit 1
+  fi
+  adb shell input keyevent KEYCODE_BACK
+  find_label 'Instagram' no
+  echo "PASS Social link notice has no maths entry and can be cancelled."
   exit 0
 fi
 

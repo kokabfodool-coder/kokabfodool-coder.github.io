@@ -11,11 +11,6 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.os.Build;
-import android.text.InputType;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Button;
 import android.widget.Toast;
 import org.json.JSONObject;
 import java.io.*;
@@ -171,35 +166,22 @@ public class MainActivity extends Activity {
                 || (u.getPort() != -1 && u.getPort() != 443) || !allowedHost) return;
         String current = web.getUrl();
         boolean ar = current == null || !Uri.parse(current).getPath().startsWith("/en/");
-        if (youtube) {
+        if (youtube || "kokabfodool.com".equals(h)) {
             launchExternalLink(u, ar);
             return;
         }
-        int a = 12 + new Random().nextInt(18);
-        int b = 12 + new Random().nextInt(18);
-        EditText answer = new EditText(this);
-        answer.setInputType(InputType.TYPE_CLASS_NUMBER);
-        answer.setHint(ar ? "الإجابة" : "Answer");
-        AlertDialog gate = new AlertDialog.Builder(this)
-                .setTitle(ar ? "للأهل" : "For parents")
-                .setMessage((ar ? "لفتح رابط خارج كوكب فضول، أدخل ناتج " : "To open a link outside Kawkab Fudool, enter the answer to ")
-                        + a + " × " + b)
-                .setView(answer)
+
+        // Social and messaging destinations still require an explicit handoff.
+        String destination = "wa.me".equals(h) ? "WhatsApp" : allowedTikTok ? "TikTok" : "Instagram";
+        new AlertDialog.Builder(this)
+                .setTitle(ar ? "للأهل فقط" : "For parents only")
+                .setMessage(ar
+                        ? "ستغادر كوكب فضول لفتح " + destination + ". لا تشارك معلومات الطفل الشخصية."
+                        : "You’re leaving Kokab Fodool to open " + destination + ". Do not share a child’s personal information.")
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(ar ? "فتح الرابط" : "Open link", null)
-                .create();
-        gate.setOnShowListener(dialog -> gate.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
-            String digits = answer.getText().toString().trim();
-            try {
-                if (Integer.parseInt(digits) != a * b) throw new NumberFormatException();
-            } catch (NumberFormatException error) {
-                answer.setError(ar ? "أعد المحاولة" : "Try again");
-                return;
-            }
-            gate.dismiss();
-            launchExternalLink(u, ar);
-        }));
-        gate.show();
+                .setPositiveButton(ar ? "فتح الرابط" : "Open link",
+                        (dialog, which) -> launchExternalLink(u, ar))
+                .show();
     }
 
     private void launchExternalLink(Uri uri, boolean arabic) {
