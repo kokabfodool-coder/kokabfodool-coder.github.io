@@ -54,6 +54,22 @@ const root='http://127.0.0.1:8715';
       assert(await card.isVisible());
 
       for (const prefix of ['', '/en']) {
+        await page.goto(root+prefix+'/books/');
+        const jungle=page.locator('.book-card[data-book-id="72-jungle-puzzle-missions"]');
+        await page.locator('[data-book-search]').fill(prefix ? 'Jungle' : 'الغابة');
+        assert.equal(await page.locator('.book-card:visible').count(),1);
+        assert(await jungle.isVisible());
+        await jungle.locator('.button-primary').click();
+        assert.equal(new URL(page.url()).pathname,prefix+'/books/72-jungle-puzzle-missions/');
+        assert(await page.locator('[data-book-buy]').isHidden());
+        const samplePath='/books/72-jungle-puzzle-missions/sample.pdf';
+        assert.equal(await page.locator('.books-hero a[download]').getAttribute('href'),samplePath);
+        assert.equal(await page.locator('.books-previews img').count(),3);
+        await page.locator('.books-previews').scrollIntoViewIfNeeded();
+        await page.locator('article img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Jungle page overflow at '+width);
+        const sampleResponse=await page.request.get(root+samplePath);
+        assert(sampleResponse.ok() && (await sampleResponse.body()).toString('ascii',0,5)==='%PDF-');
         await page.goto(root+prefix+'/books/72-dinosaur-puzzle-missions/');
         assert(await page.locator('[data-book-buy]').isHidden());
         assert.equal(await page.locator('.books-previews img').count(),3);

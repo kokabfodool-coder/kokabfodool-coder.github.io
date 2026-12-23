@@ -16,6 +16,101 @@
   },
   "books": [
     {
+      "id": "72-jungle-puzzle-missions",
+      "title": {
+        "ar": "72 مهمة من ألغاز الغابة",
+        "en": "72 Jungle Puzzle Missions"
+      },
+      "subtitle": {
+        "ar": "أنشطة في الغابة المطيرة للأطفال من 5 إلى 8 سنوات",
+        "en": "Rainforest Activities for Kids Ages 5–8"
+      },
+      "description": {
+        "ar": "مَن ترك هذه الآثار عند النهر؟ اتبعها مع فودو، واجمع الحروف في المتاهات لتكتشف أسماء الحيوانات. جرّب ست مهمات وصفحة تلوين مع الحلول في عيّنة مجانية من 8 صفحات.",
+        "en": "Who left paw prints by the river? Follow Fodo into the rainforest and collect letters in mazes to spell animal names. Try six puzzles, a coloring page and answers in a free 8-page sample."
+      },
+      "coverAlt": {
+        "ar": "غلاف الكتاب الرابع، فودو وقرد صغير يتفحّصان أثر قدم قرب شلّال وطائر طوقان يراقبهما",
+        "en": "Book 4, Fodo and a monkey inspect a paw print by a waterfall as a toucan watches"
+      },
+      "language": "en",
+      "minimumAge": 5,
+      "maximumAge": 8,
+      "pages": 100,
+      "format": "paperback",
+      "categories": [
+        "activity",
+        "mazes",
+        "puzzles"
+      ],
+      "status": "coming-soon",
+      "amazonUrl": null,
+      "asin": null,
+      "cover": "/books/72-jungle-puzzle-missions/media/cover.webp",
+      "coverPath": "media/cover.webp",
+      "sample": "/books/72-jungle-puzzle-missions/sample.pdf",
+      "samplePages": 8,
+      "previews": [
+        {
+          "image": "/books/72-jungle-puzzle-missions/media/word-maze.webp",
+          "title": {
+            "ar": "اكتشف اسم الحيوان",
+            "en": "Spell an animal name"
+          },
+          "alt": {
+            "ar": "متاهة فيها حروف وثلاث خانات لكتابة اسم الحيوان بالإنجليزية",
+            "en": "A letter maze with three boxes for the animal’s name"
+          }
+        },
+        {
+          "image": "/books/72-jungle-puzzle-missions/media/differences.webp",
+          "title": {
+            "ar": "اكتشف الفروق الثلاثة",
+            "en": "Spot three differences"
+          },
+          "alt": {
+            "ar": "مشهدان لضفدع على ورقة زنبق الماء وبينهما ثلاثة فروق",
+            "en": "Two pictures of a frog on a lily pad with three differences"
+          }
+        },
+        {
+          "image": "/books/72-jungle-puzzle-missions/media/coloring.webp",
+          "title": {
+            "ar": "لوّن فودو وأثر القدم",
+            "en": "Color the riverbank"
+          },
+          "alt": {
+            "ar": "فودو يفحص أثر قدم بعدسته المكبّرة في صفحة للتلوين",
+            "en": "Coloring page of Fodo studying a paw print with a magnifying glass"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "ar": "12 متاهة حروف و12 مهمة للبحث عن الحيوانات وعدّها",
+          "en": "12 word mazes, 6 animal searches and 6 counting challenges"
+        },
+        {
+          "ar": "12 لغزًا لإكمال الأنماط و12 مشهدًا لاكتشاف الفروق",
+          "en": "12 picture patterns and 12 spot-the-difference scenes"
+        },
+        {
+          "ar": "12 خريطة تتبّع بالأسهم و12 شبكة صور للتفكير المنطقي",
+          "en": "12 trail maps with arrow clues and 12 picture logic grids"
+        },
+        {
+          "ar": "ست لوحات تلوين تكشف حروف اللغز، وحلول المهمات الـ72 وشهادة مستكشف الغابة",
+          "en": "Six coloring pages with letter clues, answers to all 72 missions and a Jungle Explorer certificate"
+        }
+      ],
+      "ar": "/books/72-jungle-puzzle-missions/",
+      "en": "/en/books/72-jungle-puzzle-missions/",
+      "parentTip": {
+        "ar": "ابدؤوا بمتاهة الصفحة الأولى. دعوا الطفل يتتبّع الطريق بإصبعه، ثم يكتب الحروف التي مرّ بها ويقرأ اسم الحيوان بالإنجليزية. ستجدون حلول المهمات الست في الصفحة الثامنة من العيّنة.",
+        "en": "Start with the maze on page one. Invite your child to trace the path with a finger, write the letters in order and read the animal’s name aloud. The answers to all six missions are on page eight of the sample."
+      }
+    },
+    {
       "id": "72-dinosaur-puzzle-missions",
       "title": {
         "ar": "72 مهمة في عالم الديناصورات",
