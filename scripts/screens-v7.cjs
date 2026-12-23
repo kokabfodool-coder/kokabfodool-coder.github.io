@@ -1,22 +1,97 @@
-const {chromium}=require("playwright"),fs=require("fs"),http=require('http'),path=require('path');
-const dir=process.env.DIR||'.';
-fs.mkdirSync('build/worlds-v7',{recursive:true});
-const server=http.createServer((req,res)=>{const p=decodeURI(req.url.split('?')[0]);const f=dir+p+(p.endsWith('/')?'index.html':'');if(!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end('error');return}res.setHeader('content-type',({'.html':'text/html; charset=UTF-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json'})[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
+// Visual regression suite. Isolated browser contexts with synthetic saves.
+const {chromium} = require('playwright');
+const {spawn} = require('node:child_process');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const output='build/worlds-v7';
+const base='http://127.0.0.1:8777';
+const server=spawn('python3',['-m','http.server','8777','--bind','127.0.0.1'],{stdio:'ignore'});
+const errors=[];
+const sizes=[];
+fs.mkdirSync(output,{recursive:true});
+async function take(page,name){
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:output+'/'+name+'.png',animations:'disabled'});
+}
+async function check(page,name){
+  await page.waitForFunction(()=>document.querySelector('[data-voyage]') && document.querySelector('html.playing-round'));
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const info=await page.evaluate(()=>{
+    const board=document.querySelector('.game-board:not([hidden])');
+    const rect=board.getBoundingClientRect();
+    const overflow=[...board.querySelectorAll('button:not([hidden]),.game-progress,h2,.game-feedback')].filter(el=>{
+      const b=el.getBoundingClientRect();
+      return b.width>0&&(b.left < -2 || b.top < -2 || b.right>innerWidth+2 || b.bottom>innerHeight+2)
+    }).map(b=>b.className);
+    return {view:document.querySelector('[data-voyage]').dataset.view,scale:board.style.getPropertyValue('--round-size'),bottom:Math.round(rect.bottom),height:innerHeight,overflow};
+  });
+  sizes.push({name,...info});
+  if(info.overflow.length)errors.push([name,info.overflow]);
+}
+async function open(browser,id,width=390,height=844,lang='',native=true,save=null){
+  const p=await browser.newPage({viewport:{width,height},...(native?{userAgent:'Mozilla/5.0 FudoolAndroidUnified'}:{}),
+    reducedMotion:width===320?'reduce':'no-preference'});
+  p.on('pageerror',err=>errors.push([id,err.message]));
+  p.on('response',resp=>{if(resp.url().includes('/assets/voyage')&&!resp.ok())errors.push([id,resp.url()])});
+  p.setDefaultTimeout(10000);
+  if(save)await p.addInitScript(({id,save})=>localStorage.setItem('fudool-games-v1:'+id,JSON.stringify(save)),{id,save});
+  await p.goto(base+lang+'/games/'+id+'/');
+  await p.waitForSelector('[data-voyage] .world-trail .voyage-leg');
+  await p.waitForSelector('.voyage-path path',{state:'attached'});
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),id+' map overflow');
+  return p;
+}
+async function round(browser,id){
+  const p=await open(browser,id);
+  await take(p,id+'-map');
+  await p.locator('.game-level:not(:disabled)').first().click();
+  await check(p,id);
+  await take(p,id);
+  await p.close();
+}
+async function extras(b){
+  const id='vowel-drive';
+  const page=await open(b,id,390,844,'',true,{scores:Array(13).fill(3),checkpoints:{13:{round:0,mistakes:0}}});
+  await page.locator('[data-age-path="6-7"]').click();
+  await page.waitForSelector('.voyage-leg[data-view=sea]');
+  await take(page,'progress');
+  await page.locator('[data-level-number="14"]').click();
+  await check(page,'sea');
+  assert.equal(sizes.at(-1).view,'sea');
+  await take(page,'sea');
+  await page.close();
+  const r=await open(b,id,390,844,'',true,{scores:[],checkpoints:{0:{round:11,mistakes:0}}});
+  await r.locator('[data-path-play]').click();
+  const answer=await r.locator('#drive-data').evaluate(n=>JSON.parse(n.textContent).levels[0].rounds[11].vowel);
+  await r.locator('[data-vowel="'+answer+'"]').click();
+  await r.locator('[data-drive-next]').click();
+  await r.waitForSelector('[data-level-result]:not([hidden])');
+  await check(r,'reward');
+  await take(r,'reward');
+  await r.locator('[data-level-menu]:visible').click();
+  assert.equal(await r.locator('[data-level-number="1"]').getAttribute('data-reward-state'),'complete');
+  await r.close();
+  for(const game of ['fudool-shop','robo-lab','vowel-drive','letter-match','memory','trace','word-factory']){
+    for(const [w,h,lang,native] of [[320,568,'/en',true],[844,390,'',true],[1280,800,'/en',false]]){
+      const pg=await open(b,game,w,h,lang,native);
+      await pg.locator('[data-path-play]').click();
+      await check(pg,game+w);
+      await take(pg,game+w);
+      await pg.close();
+    }
+  }
+}
 (async()=>{
-server.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
-const root='http://127.0.0.1:'+server.address().port;
-const b=await chromium.launch({executablePath:process.env.FUDOOL_CHROMIUM,args:['--no-sandbox']});
-try{let args=process.argv.slice(2),w=+(process.env.W||390),h=+(process.env.H||844),pre=process.env.EN?'/en':'';
-if(!args.length)args=fs.readdirSync(dir+'/games').filter(x=>!x.includes('.'));
-while(args.length){await Promise.all(args.splice(0,4).map(async name=>{
-const [id,q]=name.split('@'),title=(process.env.TAG||'')+name;
-const p=await b.newPage({viewport:{width:w,height:h},...(process.env.WEB?{}:{userAgent:'Mozilla/5.0 FudoolAndroidUnified'}),reducedMotion:process.env.RM?'reduce':'no-preference'});
-p.on('pageerror',e=>console.error(name,e.message));p.setDefaultTimeout(4500);
-await p.goto(root+pre+'/games/'+id+'/'+(q?'?level='+q:''));await p.waitForTimeout(190);
-const map=p.locator('[data-level-map]');const save=async(s)=>{await p.waitForTimeout(150);await p.screenshot({path:'build/worlds-v7/'+title+s+'.png',fullPage:!!process.env.FULL});fs.writeFileSync('build/worlds-v7/'+title+s+'.txt',await p.locator('body').evaluate(el=>el.innerHTML.replace(/<script[^>]*>[\s\S]*?<\/script>/g,'').replace(/></g,'>\n<')))};
-if(await map.isVisible()){await save('-map');await map.locator('button.game-level:not(:disabled)').first().click()}
-await p.waitForTimeout(420);
-if(process.env.RESULT){await p.evaluate(()=>{const r=document.querySelector('[data-level-result]');document.querySelectorAll('.game-board').forEach(b=>b.hidden=b!==r)})}
-await save('');await p.close()
-}))}}finally{await b.close();server.close()}
-})().catch(e=>{console.error(e);process.exit(1)});
+  const browser=await chromium.launch({executablePath:process.env.FUDOOL_CHROMIUM});
+  try{
+    const games=fs.readdirSync('games',{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name);
+    assert.equal(games.length,20);
+    while(games.length)await Promise.all(games.splice(0,3).map(id=>round(browser,id)));
+    await extras(browser);
+    assert.deepEqual(errors,[]);
+    console.log('PASS bilingual phone, landscape, reduced motion, progress, results and desktop views');
+  }finally{
+    fs.writeFileSync(output+'/results.json',JSON.stringify({sizes,errors},null,2));
+    await browser.close();
+  }
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.kill());

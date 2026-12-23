@@ -212,3 +212,190 @@ html.playing-round #main [data-voyage] .game-board:not([hidden]){
 }
 @keyframes v7-roll{45%{transform:translateY(-4px) rotate(-6deg)}}
 @keyframes v7-reveal{from{scale:.94;opacity:.76}}
+/* Each game keeps its own palette, deck and drawing surface. Only decorate their frames. */
+[data-voyage=letter-match]{--accent:#7041b9;--deep:#411980;--light:#f5ecff;--edge:#d3b3f6}
+[data-voyage=letter-hunt]{--accent:#276b58;--deep:#104336;--light:#edffe3;--edge:#a5dcb3}
+[data-voyage=english-abc]{--accent:#086eaf;--deep:#123e82;--light:#e6faff;--edge:#a8d6ff}
+[data-voyage=counting]{--accent:#a14e12;--deep:#65351a;--light:#fff4d3;--edge:#f4c97e}
+[data-voyage=trace]{--accent:#6342b8;--deep:#382677;--light:#f2efff;--edge:#c6c3ff}
+[data-voyage=memory]{--accent:#076d83;--deep:#124569;--light:#e6fcff;--edge:#87d8e6}
+[data-voyage=puzzle]{--accent:#b44237;--deep:#662549;--light:#fff1de;--edge:#fcba95}
+[data-voyage=sound-quiz]{--accent:#5941b2;--deep:#221957;--light:#f0ebff;--edge:#c3b9ff}
+[data-voyage=word-factory]{--accent:#7134bc;--deep:#402074;--light:#faecff;--edge:#d6b9ff}
+[data-voyage=space-journey]{--accent:#4e3dac;--deep:#171641;--light:#eeeaff;--edge:#aba9f4}
+[data-voyage=lumaa-clock]{--accent:#2750a6;--deep:#183a79;--light:#e1edff;--edge:#adceff}
+[data-voyage=planet-engineer]{--accent:#3445a2;--deep:#182d64;--light:#e6f4ff;--edge:#98caeb}
+[data-voyage=world-mishaal]{--accent:#116592;--deep:#06385e;--light:#ebf8ff;--edge:#8ddae4}
+[data-voyage=code-robo]{--accent:#00645d;--deep:#083f55;--light:#d8fff3;--edge:#8ed3c6}
+[data-voyage=spot-differences]{--accent:#ae4127;--deep:#6b2a26;--light:#fff3e5;--edge:#f8bb80}
+[data-voyage=healthy-hero]{--accent:#35723b;--deep:#154533;--light:#ecffdf;--edge:#b2dc93}
+[data-voyage=grand-challenge]{--accent:#963794;--deep:#461968;--light:#fbecff;--edge:#ebade6}
+#main [data-voyage] .new-controls>.game-option:not([data-state],[aria-pressed=true],:disabled){
+  color:var(--deep);background:linear-gradient(165deg,#fff 60%,var(--light));border-color:var(--edge);
+  box-shadow:0 4px var(--edge),0 9px 14px #1b2a5317
+}
+#main [data-voyage] .game-board .button-white.game-instruction{color:var(--deep);border-color:var(--edge)}
+#main [data-voyage] .game-board .visual-round-meter{accent-color:var(--accent);height:8px}
+#main [data-voyage] .match-lane>p{background:var(--light);border-radius:12px;color:var(--deep);padding:3px}
+#main [data-voyage] .match-card:not([data-state],[aria-pressed=true],:disabled){box-shadow:0 5px #c9b9ef,0 8px 12px #3c288621}
+#main [data-voyage] .match-letter:not([data-state],[aria-pressed=true],:disabled){background:linear-gradient(150deg,#fff4c3,#ffdc93);border-color:#e9a153;color:#422368;box-shadow:0 4px #c98735}
+#main [data-voyage] .match-letter [lang=ar]{line-height:1.6}
+#main [data-voyage=letter-hunt] .game-cue:has(>span[lang=ar]),
+#main [data-voyage=english-abc] .game-cue:has(>span[lang=en]){
+  background:linear-gradient(140deg,var(--accent),var(--deep));border:4px solid var(--edge);
+  border-radius:24px;box-shadow:inset 0 0 0 2px #fff8,0 4px var(--accent);min-width:32%;padding:8px
+}
+#main [data-voyage=letter-hunt] .game-cue>span[lang=ar],
+#main [data-voyage=english-abc] .game-cue>span[lang=en]{color:#fff;line-height:1.65;text-shadow:0 3px #081c3e4a}
+#main [data-voyage=letter-hunt] .game-option span[lang=ar]{line-height:1.85;letter-spacing:normal}
+#main [data-voyage]:is([data-voyage=letter-hunt],[data-voyage=english-abc],[data-voyage=letter-match]) .game-picture{filter:drop-shadow(0 4px 3px #1c305420)}
+#main [data-voyage=counting] .count-lab{background:#fffdf7;border:3px solid #efba6b}
+#main [data-voyage=counting] .count-lab-readout{background:linear-gradient(135deg,#d4ffe7,#f1fff7);border:2px solid #96dcba;border-radius:16px;color:#104436}
+#main [data-voyage=counting] .game-count{box-shadow:inset 0 3px 5px #9d510c23,0 3px #ffd894;background:#ffefc7}
+#main [data-voyage=counting] .count-token:not([aria-pressed=true]){box-shadow:0 3px #efbb67}
+#main [data-voyage=counting] .count-lab-value{box-shadow:0 3px #085447}
+#main [data-voyage=trace] .trace-studio{background:linear-gradient(140deg,#e4e2ff,#d6f1ff);border:2px solid #bba6ed;border-radius:18px}
+#main [data-voyage=trace] .extra-trace{box-shadow:0 4px #af98df,inset 0 0 0 3px white}
+#main [data-voyage=trace] .trace-assessment{border-color:#beaee9;color:#392868}
+#main [data-voyage=trace] .trace-color{box-shadow:inset 0 -6px #11134138,0 3px 6px #2a145827}
+#main [data-voyage=memory] .discovery-memory{border:2px solid #64b8c9;box-shadow:0 5px #25949f;background:linear-gradient(135deg,#c3effb,#9ce2d2)}
+#main [data-voyage=memory] .extra-memory-card:not(.revealed,[data-matched=true]){
+  background:radial-gradient(circle,#0689ae,#104178);border-color:#96fff3;box-shadow:inset 0 -3px #134268,0 3px #14425d
+}
+#main [data-voyage=memory] .memory-back{background:repeating-linear-gradient(45deg,#ffffff0c 0 5px,#ffffff23 5px 10px);border:2px solid #8ddce4}
+#main [data-voyage=memory] .extra-memory-card.revealed:not([data-matched=true]){border-color:#fff;box-shadow:0 3px #4b9cbe}
+#main [data-voyage=puzzle] .discovery-puzzle{background:#673836;box-shadow:0 0 0 3px #ffeac3,0 0 0 5px #d07d51,0 8px 9px #722c352e}
+#main [data-voyage=puzzle] .discovery-preview{box-shadow:0 2px 0 #bb5e36,0 5px 8px #7c3d3025}
+#main [data-voyage=puzzle] .discovery-summary{border:2px solid var(--edge);background:#fff9ee;color:var(--deep)}
+#main [data-voyage=puzzle] .discovery-summary progress{accent-color:var(--accent)}
+#main [data-voyage=sound-quiz] .sound-studio{background:radial-gradient(ellipse at 50% 110%,#3c78af,transparent 75%),linear-gradient(165deg,#443b8f,#182449);box-shadow:inset 0 0 0 3px #887ed1,0 5px #1b1746}
+#main [data-voyage=sound-quiz] .sound-play{box-shadow:0 0 0 6px #67ffe335,0 0 24px #37fff783,0 4px #265073}
+#main [data-voyage=sound-quiz] .sound-wave i{background:#77f7d7}
+#main [data-voyage=sound-quiz] .sound-art-tile{border-radius:50%;background:#f5f3ff}
+/* Word assembly line. Animate the machinery only when the player places a tile. */
+#main [data-voyage=word-factory] .factory-scene{
+  border:2px solid #9a7add;background:radial-gradient(#c4a8ee55 1px,transparent 1.5px) 0 0/13px 13px,#faf5ff;
+  box-shadow:inset 0 -8px #ebe1fd,0 4px #8b5fcb
+}
+#main [data-voyage=word-factory] .factory-header{
+  color:white;display:flex;align-items:center;justify-content:space-around;
+  background:linear-gradient(#7a50cc,#52309b);box-shadow:0 3px #382668
+}
+.factory-header:before,.factory-header:after{
+  content:'';height:25px;width:25px;
+  background:radial-gradient(circle,#4d2686 19%,#ffdc83 21% 51%,transparent 54%),repeating-conic-gradient(#ffc553 0deg 21deg,transparent 22deg 45deg);
+  border-radius:50%
+}
+#main [data-voyage=word-factory] .factory-slots{
+  padding-bottom:14px;background:repeating-linear-gradient(110deg,#59638a 0 12px,#1d3158 12px 18px) bottom left / 100% 11px no-repeat;
+  border-radius:10px;box-shadow:0 4px #182751
+}
+#main [data-voyage=word-factory] .factory-letter:not(:disabled){box-shadow:0 5px #a78ae5;background:linear-gradient(#fff,#f2eaff);border-radius:13px;color:#391b6e}
+#main [data-voyage=space-journey] .game-cue .space-window{
+  border:5px solid #7f81b8;box-shadow:inset 0 0 0 4px #222051,0 5px #343168,0 10px 16px #3e367536;
+  background:radial-gradient(ellipse at center,#584a8f55 15%,#0a0936bb 90%),var(--scene) center/cover;
+}
+#main [data-voyage=space-journey] .space-window-label{background:#101334ed;color:#f4f9ff}
+#main [data-voyage=space-journey] .mission-board{border:2px solid var(--edge);background:linear-gradient(135deg,#edf1ff,white)}
+#main [data-voyage=space-journey] .space-sky:after{
+  content:'';position:absolute;top:13%;left:13%;width:23%;height:2px;
+  transform:rotate(-26deg);background:linear-gradient(90deg,white,transparent);opacity:0
+}
+#main [data-voyage=lumaa-clock] .clock-studio{
+  background:linear-gradient(160deg,#d6f4ff,#eef3ff);border:2px solid #bad1f9;box-shadow:inset 0 0 0 4px white
+}
+#main [data-voyage=lumaa-clock] .lesson-clock{filter:drop-shadow(0 5px 0 #4163a0) drop-shadow(0 8px 6px #0f325336)}
+#main [data-voyage=lumaa-clock] .clock-digital{background:#082348;color:#99f5cc;box-shadow:0 4px #476395,inset 0 2px #060f2b}
+#main [data-voyage=lumaa-clock] .clock-legend{background:white;padding:5px;border-radius:10px}
+#main [data-voyage=code-robo] .code-lab{background:linear-gradient(155deg,#f1ffff,#c4ebe6);border:2px solid #71bbbd}
+#main [data-voyage=code-robo] .code-grid.robo-maze{border-color:#124563;box-shadow:0 4px #4f9c9e,0 6px 14px #194b5530}
+#main [data-voyage=code-robo] .code-grid .maze-wall{
+  background:repeating-linear-gradient(135deg,#285166 0 7px,#34687b 7px 14px)!important;
+  box-shadow:inset 0 4px #ffffff33,inset 0 -5px #092d42a8,inset 0 0 0 2px #163d51
+}
+#main [data-voyage=code-robo] .code-arrow{background:linear-gradient(#fff,#dbfdf2);color:#084438;border-color:#5aa899;box-shadow:0 4px #2a746f}
+#main [data-voyage=code-robo] .code-program{border:2px solid #95c8c6;box-shadow:inset 0 2px 5px #3049521f}
+#main [data-voyage=planet-engineer] .engineering-lab{
+  background:linear-gradient(#78b8dc30 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#78b8dc30 1px,transparent 1px) 0 0/18px 18px,#e5f4ff;
+  box-shadow:inset 0 0 0 3px #fff,0 4px #8daed2;border:2px solid var(--edge)
+}
+#main [data-voyage=planet-engineer] .engineering-title{background:#184072;color:white;border-radius:12px;padding:3px 13px}
+#main [data-voyage=planet-engineer] .engineering-feature{background:#fff;border-radius:12px}
+#main [data-voyage=world-mishaal] .game-cue:has([data-atlas=flags]){
+  border:5px solid transparent;border-radius:17px;
+  background:linear-gradient(white,#eff9ff) padding-box,repeating-linear-gradient(125deg,#2575ac 0 14px,white 14px 23px,#e66657 23px 37px,white 37px 46px) border-box
+}
+#main [data-voyage=world-mishaal] .game-cue [data-atlas=flags]{filter:drop-shadow(0 3px 4px #213a532a)}
+#main [data-voyage=world-mishaal] .new-controls>.game-option,
+#main [data-voyage=healthy-hero] .new-controls>.game-option{flex:1 1 42%;min-height:62px;line-height:1.65;border-radius:16px}
+#main [data-voyage=healthy-hero] [data-game]>h2{
+  background:linear-gradient(145deg,#136354,#154633);border:3px solid #a6e6a8;border-radius:22px;
+  color:white;padding:clamp(12px,4vw,30px);width:min(100%,610px);line-height:1.65;box-shadow:0 5px #6db16c
+}
+#main [data-voyage=healthy-hero] .new-controls{max-width:630px;gap:12px}
+#main [data-voyage=spot-differences] .planet-spot-wrap>section{border-color:#e2a46b;background:white}
+#main [data-voyage=spot-differences] .planet-spot-grid{border-radius:12px;box-shadow:0 3px #f2b672}
+#main [data-voyage=spot-differences] .planet-spot-cell:not([data-state],[aria-pressed=true]){border-radius:8px;box-shadow:inset 0 -2px #6b2c1f18}
+#main [data-voyage=grand-challenge] .game-cue:not(:empty){
+  border:3px solid #edb734;box-shadow:inset 0 0 0 4px #fff,0 4px #c1850c;
+  background:linear-gradient(145deg,#fffef4,#ffedbb);color:var(--deep)
+}
+#main [data-voyage=grand-challenge] .new-controls .game-option{min-height:58px;font-size:1.16rem;border-radius:18px}
+#main [data-voyage=grand-challenge] .game-cue .new-picture{color:#5a2269}
+/* Results only. A bouncing guide, three distinct celebrations, never extra stars. */
+html.playing-round #main [data-voyage] .game-result:not([hidden]){
+  background:radial-gradient(ellipse at 50% 0,#fff7d6,transparent 50%),linear-gradient(160deg,#fff,var(--light))
+}
+#main [data-voyage] .game-result .reward-mascot{filter:drop-shadow(0 8px 4px #33284a35)}
+#main [data-voyage] .game-result .reward-earned-stars{background:linear-gradient(var(--accent),var(--deep));border-radius:50px;padding:4px 17px;box-shadow:0 4px var(--edge)}
+#main [data-voyage] .game-result .reward-milestone{box-shadow:0 4px var(--edge)}
+#main [data-voyage] .game-result .reward-unlock{background:var(--deep);color:white}
+#main [data-voyage] .game-result .reward-burst{z-index:1}
+#main [data-voyage] .game-result .reward-spark{width:7px;height:11px}
+#main [data-voyage] [data-finale=sun] .reward-spark{border-radius:50%;background:#ffa822}
+#main [data-voyage] [data-finale=orbit] .reward-spark{background:#10b8ad;rotate:45deg;border-radius:0}
+@media(prefers-reduced-motion:no-preference){
+  [data-voyage] [data-departure] .reward-level-orb:before{animation:v7-guide 1.15s ease-in-out 3}
+  [data-voyage] .factory-scene:has([data-filled=true]) .factory-header:before,
+  [data-voyage] .factory-scene:has([data-filled=true]) .factory-header:after{animation:v7-gear 1.3s ease-in-out}
+  [data-voyage] .factory-scene:has([data-filled=true]) .factory-header:after{animation-direction:reverse}
+  [data-voyage] .factory-slots:has([data-filled=true]){animation:v7-belt .7s ease-out}
+  [data-voyage] .factory-slots [data-filled=true]{animation:v7-roll .2s ease-out}
+  [data-voyage] .space-sky:after{animation:v7-star 2s ease-out 1}
+  [data-voyage] .discovery-memory[data-memory-phase=match] .extra-memory-card[data-matched=true]{animation:v7-seat .22s ease-out}
+  [data-voyage] .discovery-puzzle .extra-piece[data-placed=true]{animation:v7-seat .22s ease-out}
+  [data-voyage] .game-result.reward-animate[data-finale=orbit] .reward-mascot{animation:v7-wave .8s ease-out both}
+  [data-voyage] .game-result.reward-animate[data-finale=sun] .reward-mascot{animation:v7-salute .65s ease-out both}
+  [data-voyage] .game-result.reward-animate[data-finale=orbit] .reward-burst{animation:v7-gear .95s ease-out}
+}
+@keyframes v7-gear{to{rotate:180deg}}
+@keyframes v7-belt{to{background-position:-56px bottom}}
+@keyframes v7-guide{50%{translate:0 -4px}}
+@keyframes v7-star{10%{opacity:.95}60%{opacity:0;translate:-45% 34px}}
+
+@keyframes v7-seat{50%{scale:.97}}
+@keyframes v7-wave{0%,100%{transform:none}30%{transform:translateY(-8px) rotate(-9deg)}65%{transform:rotate(7deg)}}
+@keyframes v7-salute{0%,100%{scale:1}50%{scale:1.07;translate:0 -6px}}
+/* A separate illustrated lower stage fills only unused height. No controls sit under scenery. */
+html.playing-round #main .game-shell[data-voyage]::after{
+  content:"";position:absolute;pointer-events:none;bottom:0;inset-inline:0;z-index:0;
+  height:var(--floor,0);max-height:57dvh;opacity:.99;
+  background:linear-gradient(180deg,var(--accent),transparent 35%),var(--scene) 50% 51%/cover no-repeat;
+  mask-image:linear-gradient(transparent,#000 31%);border:0;transform:none;
+}
+html.playing-round #main [data-voyage]:is([data-voyage=world-mishaal],[data-voyage=healthy-hero],[data-voyage=grand-challenge],[data-voyage=counting],[data-voyage=robo-lab],[data-voyage=letter-hunt],[data-voyage=english-abc],[data-voyage=sound-quiz],[data-voyage=space-journey],[data-voyage=code-robo])::after{
+  background:var(--pilot) center 74% / auto min(74%,22dvh) no-repeat,
+      radial-gradient(ellipse 27% 6% at 50% 76%, #0a345743,transparent)
+}
+#main [data-voyage] .game-board:not([hidden]){z-index:1}
+#main [data-voyage=robo-lab] .game-cue>.extra-cue.has-fudool-art{
+  display:grid;place-items:center;aspect-ratio:1;width:clamp(99px,30vw,143px);height:auto;
+  min-width:0;box-sizing:border-box;padding:6px
+}
+#main [data-voyage=robo-lab] .extra-cue.has-fudool-art .fudool-art[data-atlas]{height:100%;width:100%}
+#main [data-voyage=space-journey] .game-board .game-cue .space-window{background:radial-gradient(ellipse at 44% 135%,#5471ca,transparent 64%),linear-gradient(125deg,#222051,#0f163d)}
+#main [data-voyage=space-journey] .space-window .space-art{filter:drop-shadow(0 0 12px #b5afff77)}
+#main [data-voyage] .game-board [dir=rtl][lang=ar]{letter-spacing:normal}
+@media(prefers-reduced-motion:reduce){
+  #main [data-voyage] .reward-level-orb,#main [data-voyage] .drive-car,#main [data-voyage] .reward-spark{animation:none;transition:none}
+}

@@ -60,7 +60,7 @@ function paintMap(map,resize) {
     resize.observe(trail);
   }
 }
-export function mountVoyage(){
+export function mountVoyage(pilot){
   const shell=document.querySelector('.game-shell[data-premium-game]');
   if(!shell || shell.hasAttribute('data-voyage'))return;
   const id=shell.dataset.premiumGame;
@@ -86,8 +86,15 @@ export function mountVoyage(){
   const title=shell.querySelector('h1')?.textContent.trim();
   if(title)map.querySelector('h2').dataset.world=title;
   shell.style.setProperty('--scene','url("/assets/worlds/'+id+'.webp")');
-  const guide=board.querySelector('.reward-guide');
-  if(guide)shell.style.setProperty('--pilot','url("'+guide.getAttribute('src')+'")');
+  shell.style.setProperty('--pilot','url("/assets/'+pilot+'")');
+  // Watch only geometry. Backgrounds must never resize the playable board.
+  const floor=new ResizeObserver(()=>{
+    if(board.hidden || !board.offsetHeight){shell.style.removeProperty('--floor');return}
+    const px=shell.getBoundingClientRect().bottom-board.getBoundingClientRect().bottom;
+    shell.style.setProperty('--floor',Math.max(0,Math.floor(px-8))+'px');
+  });
+  floor.observe(board);
+  floor.observe(shell);
   const ready=()=>{shell.dataset.voyage=id;change();paint()};
   style.addEventListener('load',ready,{once:true});
   document.head.append(style);

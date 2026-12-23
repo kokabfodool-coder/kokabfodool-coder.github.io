@@ -92,7 +92,12 @@ export function mountWorlds() {
   const native = /FudoolAndroid/.test(navigator.userAgent);
   const shell = document.querySelector('.game-shell');
   const id = location.pathname.match(/^\/(?:en\/)?games\/([^/]+)\//)?.[1];
-  if (shell && Object.hasOwn(guides, id)) mountGameHeading(shell, id, prefix, native);
+  if (shell && Object.hasOwn(guides, id)) {
+    mountGameHeading(shell, id, prefix, native);
+    // Optional decoration. Game startup does not depend on loading the skin.
+    import('./voyage.js').then(({mountVoyage})=>mountVoyage(guides[id]))
+      .catch(error=>console.warn('Using standard game view', error));
+  }
 
   const cards = document.querySelectorAll('.games-grid .activity-card[data-game-id]');
   if (!cards.length) return;
@@ -103,10 +108,4 @@ export function mountWorlds() {
     card.classList.add('premium-library-card');
     card.prepend(worldCover(game));
   }
-}
-
-// Optional presentation only. No game waits for this layer to load.
-if (document.querySelector('.game-shell [data-level-map]')) {
-  import('./voyage.js').then(({mountVoyage})=>mountVoyage())
-    .catch(error=>console.warn('Using standard game view', error));
 }
