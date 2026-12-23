@@ -77,6 +77,11 @@ def validate(catalog):
 
 
 def page_head(lang, title, description, canonical, image, page_type='website', jsonld=None):
+    # Use a complete introductory sentence for long snippets. Keep the full page copy.
+    if len(description) > 160:
+        end = description.rfind('. ', 0, 161)
+        if end >= 49:
+            description = description[:end + 1]
     alternate = canonical.removeprefix(SITE)
     ar = alternate.removeprefix('/en') if alternate.startswith('/en/') else alternate
     en = '/en' + ar
