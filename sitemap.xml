@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kokabfodool.com/</loc>
@@ -17,6 +17,36 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/app/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/72-dinosaur-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-dinosaur-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/72-jungle-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-jungle-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/72-ocean-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/books/72-space-maze-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/contact/</loc>
@@ -47,6 +77,36 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/app/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/72-dinosaur-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-dinosaur-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/72-jungle-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-jungle-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/72-ocean-puzzle-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-ocean-puzzle-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/books/72-space-maze-missions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/en/contact/</loc>
@@ -1063,6 +1123,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/arabic-letters/video-69675f435f4a44706c5745/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/en/series/arabic-letters/video-6a6c4a526f447542463959/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/arabic-letters/video-6a6c4a526f447542463959/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/arabic-letters/video-6a6c4a526f447542463959/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/arabic-letters/video-6a6c4a526f447542463959/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/en/series/arabic-letters/video-6c4e7a73456b546b357167/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/arabic-letters/video-6c4e7a73456b546b357167/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/arabic-letters/video-6c4e7a73456b546b357167/" />
@@ -1727,6 +1793,12 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/what-if/video-5a644b32474c70557a456b/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/what-if/video-5a644b32474c70557a456b/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/what-if/video-5a644b32474c70557a456b/" />
+  </url>
+  <url>
+    <loc>https://kokabfodool.com/en/series/what-if/video-7055545334676e7130704d/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/what-if/video-7055545334676e7130704d/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/what-if/video-7055545334676e7130704d/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/what-if/video-7055545334676e7130704d/" />
   </url>
   <url>
     <loc>https://kokabfodool.com/en/series/what-if/video-7230686d66437466514849/</loc>
@@ -2761,6 +2833,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/arabic-letters/video-69675f435f4a44706c5745/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/series/arabic-letters/video-6a6c4a526f447542463959/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/arabic-letters/video-6a6c4a526f447542463959/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/arabic-letters/video-6a6c4a526f447542463959/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/arabic-letters/video-6a6c4a526f447542463959/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/series/arabic-letters/video-6c4e7a73456b546b357167/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/arabic-letters/video-6c4e7a73456b546b357167/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/arabic-letters/video-6c4e7a73456b546b357167/" />
@@ -3427,6 +3505,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/what-if/video-5a644b32474c70557a456b/" />
   </url>
   <url>
+    <loc>https://kokabfodool.com/series/what-if/video-7055545334676e7130704d/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/what-if/video-7055545334676e7130704d/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/what-if/video-7055545334676e7130704d/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/series/what-if/video-7055545334676e7130704d/" />
+  </url>
+  <url>
     <loc>https://kokabfodool.com/series/what-if/video-7230686d66437466514849/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/series/what-if/video-7230686d66437466514849/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/series/what-if/video-7230686d66437466514849/" />
@@ -3494,65 +3578,5 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/terms/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/terms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/terms/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/72-jungle-puzzle-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-jungle-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/72-jungle-puzzle-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-jungle-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-jungle-puzzle-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/72-dinosaur-puzzle-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-dinosaur-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/72-dinosaur-puzzle-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-dinosaur-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-dinosaur-puzzle-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/72-ocean-puzzle-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-ocean-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/72-ocean-puzzle-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-ocean-puzzle-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-ocean-puzzle-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/books/72-space-maze-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
-  </url>
-  <url>
-    <loc>https://kokabfodool.com/en/books/72-space-maze-missions/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://kokabfodool.com/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kokabfodool.com/en/books/72-space-maze-missions/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokabfodool.com/books/72-space-maze-missions/" />
   </url>
 </urlset>

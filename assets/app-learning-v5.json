@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-6a6c4a526f447542463959/",
+            "image": "/assets/channel/jlJRoDuBF9Y.jpg",
+            "title": "دُ… دُبٌّ! 🐻🍯 تعلّم حرف الدال بالضمة مع لُمعة ⭐ | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/jlJRoDuBF9Y"
+          },
+          {
             "route": "/series/arabic-letters/video-3941643554593850426b38/",
             "image": "/assets/channel/9Ad5TY8PBk8.jpg",
             "title": "حرف الخاء بالضمة خُ – خُبْزٌ 🍞 | الحروف المرحة مع لُمعة ⭐ · 2026-12-22 9Ad5TY8PBk8",
@@ -225,6 +231,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-6a6c4a526f447542463959/",
+            "image": "/assets/channel/jlJRoDuBF9Y.jpg",
+            "title": "دُ… دُبٌّ! 🐻🍯 تعلّم حرف الدال بالضمة مع لُمعة ⭐ | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/jlJRoDuBF9Y"
+          },
           {
             "route": "/en/series/arabic-letters/video-3941643554593850426b38/",
             "image": "/assets/channel/9Ad5TY8PBk8.jpg",
@@ -1373,6 +1385,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/what-if/video-7055545334676e7130704d/",
+            "image": "/assets/channel/pUTS4gnq0pM.jpg",
+            "title": "ماذا لو استطعنا رؤية الصوت؟! 😱🔊 كيف يرسم الصوت بالرمل؟ | كوكب فضول 🌍",
+            "video": "https://www.youtube.com/shorts/pUTS4gnq0pM"
+          },
+          {
             "route": "/series/what-if/video-5358423175713978725f51/",
             "image": "/assets/channel/SXB1uq9xr_Q.jpg",
             "title": "🌧️😱 ماذا لو صعد المطر إلى السماء بدلًا من السقوط؟! 🚀 | ماذا لو؟",
@@ -1449,6 +1467,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/what-if/video-7055545334676e7130704d/",
+            "image": "/assets/channel/pUTS4gnq0pM.jpg",
+            "title": "ماذا لو استطعنا رؤية الصوت؟! 😱🔊 كيف يرسم الصوت بالرمل؟ | كوكب فضول 🌍",
+            "video": "https://www.youtube.com/shorts/pUTS4gnq0pM"
+          },
           {
             "route": "/en/series/what-if/video-5358423175713978725f51/",
             "image": "/assets/channel/SXB1uq9xr_Q.jpg",
@@ -1767,9 +1791,9 @@
     }
   ],
   "latest": [
+    "jlJRoDuBF9Y",
+    "pUTS4gnq0pM",
     "IzTa0uXJJeY",
-    "wkMheI8jACo",
-    "9Ad5TY8PBk8",
-    "ig_C_JDplWE"
+    "wkMheI8jACo"
   ]
 }
