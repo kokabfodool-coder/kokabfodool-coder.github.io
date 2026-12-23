@@ -58,6 +58,8 @@ async function testLocal(browser) {
   assert.equal(await page.locator('[data-volume="effects"]').inputValue(), '25');
   assert.equal(await page.locator('[data-volume="voice"]').inputValue(), '35');
   await page.locator('.app-top a[href="/play-app/"]').first().click();
+  // The static welcome text is replaced by the dashboard's profile module.
+  await page.locator('[data-app-greeting]').filter({hasText:'نجمة'}).waitFor({state:'attached', timeout:8000});
   assert.match(await page.locator('[data-app-greeting]').textContent(), /نجمة/);
   await page.goto(origin + '/games/counting/?level=1');
   const board = page.locator('[data-game]');
