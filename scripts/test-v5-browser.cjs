@@ -65,6 +65,24 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await page.locator('.v5-nav a[href="#v5-watch"]').click();await visible('learn');await fit();
    assert.equal(await page.locator('#v5-series .v5-series').count(),10);
    await page.screenshot({path:'build/v5-screenshots/'+lang+'-'+width+'-learn.png',fullPage:true});
+   const whatIfCover=page.locator('.v5-cover > img[src="/assets/what-if-cover.webp"]');
+   await whatIfCover.scrollIntoViewIfNeeded();
+   const verifyTile=async img=>assert(await img.evaluate(async el=>{
+     await el.decode();
+     const box=el.getBoundingClientRect();
+     const tile=getComputedStyle(el.parentElement,'::before');
+     return Math.abs(box.width-box.height)<1 && box.width>0 &&
+       getComputedStyle(el).clipPath.startsWith('circle(') &&
+       tile.backgroundColor==='rgb(255, 255, 255)' && Math.abs(parseFloat(tile.width)-box.width)<1;
+   }), 'What If cover and white tile');
+   await verifyTile(whatIfCover);
+   if(width===390) await whatIfCover.locator('..').screenshot({path:'build/v5-screenshots/'+lang+'-what-if-card.png'});
+   await page.locator('a[href="#v5-series-what-if"]').last().click();
+   const hero=page.locator('.v5-series-detail-hero > img[src="/assets/what-if-cover.webp"]');
+   await hero.waitFor();
+   await verifyTile(hero);
+   await fit();
+   await seriesTab.click();await visible('learn');
    await page.locator('a[href="#v5-series-arabic-letters"]').last().click();
    await page.waitForSelector('#v5-series-detail .v5-detail-grid .v5-episode');
    assert.equal(await page.locator('#v5-series-detail .v5-detail-grid .v5-episode').count(),JSON.parse(fs.readFileSync('assets/app-learning-v5.json','utf8')).series.find(s=>s.id==='arabic-letters')[lang].episodes.length);

@@ -128,3 +128,32 @@
 :is(.episode-art,.v5-episode-art,.video-cover):has(img[src^="/assets/channel/"]) {overflow:hidden}
 :is(.episode-art,.v5-episode-art,.video-cover) img[src^="/assets/channel/"] {clip-path:inset(0 28.9%);transform:scale(2.36);object-fit:contain}
 :is(.episode-art,.v5-episode-art,.video-cover) img:is([src="/assets/channel/uJXQvetsqWs.jpg"],[src="/assets/channel/ExJD968OENI.jpg"],[src="/assets/channel/oRPCgEbTni4.jpg"],[src="/assets/channel/OPT5NWfooo8.jpg"],[src="/assets/channel/p_-OtgQm6rE.jpg"],[src="/assets/channel/3fdZm9y7a50.jpg"]) {clip-path:none;transform:none;object-fit:contain}
+
+/* What If? has an off-centre circular badge on a black 460px canvas.
+   Keep its blue rim; match the neighbouring white tiles on both screens. */
+.v5-cover > img[src="/assets/what-if-cover.webp"],
+.v5-series-detail-hero > img[src="/assets/what-if-cover.webp"] {
+  clip-path: circle(48% at 49.56% 49.35%);
+  filter: none;
+  position: relative;
+  z-index: 1;
+}
+.v5-cover:has(> img[src="/assets/what-if-cover.webp"])::before,
+.v5-series-detail-hero:has(> img[src="/assets/what-if-cover.webp"])::before {
+  content: "";
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 7px 10px #41286925;
+  pointer-events: none;
+}
+.v5-cover:has(> img[src="/assets/what-if-cover.webp"])::before {
+  position: absolute;
+  inset: 9px;
+}
+.v5-series-detail-hero > img[src="/assets/what-if-cover.webp"],
+.v5-series-detail-hero:has(> img[src="/assets/what-if-cover.webp"])::before {
+  grid-area: 1 / 2;
+  justify-self: center;
+  width: min(100%, 180px);
+  aspect-ratio: 1;
+}
