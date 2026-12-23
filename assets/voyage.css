@@ -145,7 +145,12 @@ html.playing-round #main [data-voyage] .game-board:not([hidden]){
 #main [data-voyage] .drive-gate .drive-gate-letter{line-height:1.4;font-size:clamp(1.7rem,min(9vw,5dvh),3.75rem)}
 #main [data-voyage] .drive-gate .drive-gate-label{font-size:clamp(.69rem,2.75vw,1rem);line-height:1.2}
 #main [data-voyage] .drive-gate[data-selected]:not([data-result]){outline:3px solid #fff488;outline-offset:3px}
-#main [data-voyage] .drive-scene .drive-car{width:clamp(64px,22vw,102px);transform-origin:50% 85%}
+#main [data-voyage] .drive-scene .drive-car{width:clamp(64px,22vw,102px);transform-origin:center}
+/* Centre the scaled kart inside the selected gate, including short screens.
+   The game owns --gate-x and --gate-y and measures them on a correct answer. */
+#main [data-voyage] .drive-scene[data-drive-state=pass] .drive-car{
+  transform:translate(-50%,50%) scale(.30);transform-origin:center
+}
 #main [data-voyage] .drive-scene:not([data-drive-state]) .drive-car{filter:hue-rotate(var(--car-hue,0deg)) drop-shadow(0 6px 4px #111c3db3)}
 #main [data-voyage] .drive-route-meter{border-color:var(--edge);color:var(--deep);background:white}
 #main [data-voyage] .drive-route-meter progress{accent-color:#147e9a}
@@ -392,22 +397,23 @@ html.playing-round #main [data-voyage]:is([data-voyage=healthy-hero],[data-voyag
     radial-gradient(ellipse 30% 6% at 50% 82%,#07263555,transparent),var(--view) center / 100% 100% no-repeat
 }
 html.playing-round #main [data-voyage=space-journey]{background:linear-gradient(#141746,#362e75 59%,#695998)}
-html.playing-round #main [data-voyage=space-journey]::after{
+html.playing-round #main .game-shell[data-voyage=space-journey]::after{
   background:var(--scene) center/cover no-repeat
 }
-html.playing-round #main [data-voyage=vowel-drive]::after{
+html.playing-round #main .game-shell[data-voyage=vowel-drive]::after{
   background:var(--scene) center 26%/cover no-repeat
 }
-html.playing-round #main [data-voyage=english-abc]::after{
+html.playing-round #main .game-shell[data-voyage=english-abc]::after{
   background:var(--scene) center/cover no-repeat
 }
 /* No decorative stars or extra countable objects alongside counting prompts. */
-html.playing-round #main [data-voyage=counting]::after{
+html.playing-round #main .game-shell[data-voyage=counting]::after{
   background:radial-gradient(ellipse 90% 78% at 100% 105%,#ffca6e 0 50%,transparent 51%),
     radial-gradient(ellipse 100% 80% at 5% 115%,#e8843f 0 66%,transparent 67%),
     linear-gradient(180deg,#a14e12,#ffb662)
 }
-#main [data-voyage=counting] .game-board>.game-progress::before{display:none}
+#main [data-voyage=counting] .game-board>.game-progress::before,
+#main [data-voyage=counting] .count-lab-readout .count-guide{display:none}
 #main [data-voyage] .game-board:not([hidden]){z-index:1}
 #main [data-voyage] .game-board .game-progress::before{background-color:#fff}
 html.playing-round #main .game-shell[data-voyage=memory]::after,

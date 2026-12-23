@@ -97,6 +97,13 @@ for attempt in range(15):
                     subprocess.run(['adb','shell','input','tap',*point],check=True)
                 print('Android UI:', label, 'tapped' if tap == 'yes' else 'visible', flush=True)
                 sys.exit(0)
+            # Some WebView versions omit the book subtree after returning from
+            # the zoom dialog. Request keyboard focus to refresh accessibility.
+            # Still require the exact page number and the real Next control.
+            if label in ('1/8', '2/8') and attempt in (1, 4, 7, 10) and normalize('كل القصص') in visible:
+                subprocess.run(['adb','shell','input','keyevent','KEYCODE_TAB'],check=True)
+                time.sleep(.5)
+                continue
             if behind_navigation:
                 subprocess.run(['adb','shell','input','swipe','193','690','193','490','280'],check=True)
                 time.sleep(.5)

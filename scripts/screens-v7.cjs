@@ -46,6 +46,14 @@ async function round(browser,id){
   await take(p,id+'-map');
   await p.locator('.game-level:not(:disabled)').first().click();
   await check(p,id);
+  if(id==='counting'){
+    const clean=await p.evaluate(()=>{
+      const theme=document.querySelector('[data-voyage]');
+      return !getComputedStyle(theme,'::after').backgroundImage.includes('counting.webp') &&
+        getComputedStyle(theme.querySelector('.count-guide')).display==='none';
+    });
+    assert(clean,'Counting page must not show stray stars');
+  }
   await take(p,id);
   await p.close();
 }
@@ -86,6 +94,11 @@ async function extras(b){
   await r.locator('[data-path-play]').click();
   const answer=await r.locator('#drive-data').evaluate(n=>JSON.parse(n.textContent).levels[0].rounds[11].vowel);
   await r.locator('[data-vowel="'+answer+'"]').click();
+  await r.waitForFunction(()=>{
+    const gate=document.querySelector('.drive-gate[data-result=correct]').getBoundingClientRect();
+    const car=document.querySelector('.drive-car').getBoundingClientRect();
+    return car.left>=gate.left && car.right<=gate.right && car.top>=gate.top && car.bottom<=gate.bottom;
+  });
   await r.locator('[data-drive-next]').click();
   await r.waitForSelector('[data-level-result]:not([hidden])');
   await check(r,'reward');
