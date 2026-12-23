@@ -104,3 +104,9 @@ export function mountWorlds() {
     card.prepend(worldCover(game));
   }
 }
+
+// Optional presentation only. No game waits for this layer to load.
+if (document.querySelector('.game-shell [data-level-map]')) {
+  import('./voyage.js').then(({mountVoyage})=>mountVoyage())
+    .catch(error=>console.warn('Using standard game view', error));
+}

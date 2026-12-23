@@ -1,6 +1,6 @@
 {
-  "version": "family-a67d1b5fb14d9815",
-  "bytes": 45082043,
+  "version": "voyage-114980e3ff685518",
+  "bytes": 45114641,
   "files": [
     "/",
     "/app/",
@@ -952,6 +952,12 @@
     "/assets/vowel-drive-audio/9.mp3",
     "/assets/vowel-drive.css",
     "/assets/vowel-drive.js",
+    "/assets/voyage-dunes.svg",
+    "/assets/voyage-hills.svg",
+    "/assets/voyage-orbit.svg",
+    "/assets/voyage-sea.svg",
+    "/assets/voyage.css",
+    "/assets/voyage.js",
     "/assets/what-if-cover.webp",
     "/assets/worksheets.css",
     "/assets/worksheets.js",

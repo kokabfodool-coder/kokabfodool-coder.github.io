@@ -1,0 +1,214 @@
+/* V7. Scope the paint to game pages. The original board owns controls, order and grading. */
+[data-voyage] {
+  --ink:#243453; --accent:#6543cd; --deep:#302068; --light:#ede8ff;
+  --edge:#d1c5fb; --pilot:none; --view:url(voyage-hills.svg);
+}
+[data-view=dunes]{--view:url(voyage-dunes.svg)}
+[data-view=hills]{--view:url(voyage-hills.svg)}
+[data-view=sea]{--view:url(voyage-sea.svg)}
+[data-view=orbit]{--view:url(voyage-orbit.svg)}
+[data-voyage=vowel-drive]{--accent:#1265cb;--deep:#123676;--light:#e4f5ff;--edge:#aacff4}
+[data-voyage=robo-lab]{--accent:#007872;--deep:#073f55;--light:#dcfcf1;--edge:#93ded5}
+[data-voyage=fudool-shop]{--accent:#b03449;--deep:#682342;--light:#fff1d6;--edge:#f2c08c}
+[data-voyage] .game-board{--rw:var(--accent);--rw-line:var(--edge);--rw-deep:var(--deep);--rw-pale:var(--light)}
+[data-voyage] button:focus-visible{outline:3px solid #442497;outline-offset:2px}
+[data-voyage] .game-sound-bar .game-sound{border-color:var(--edge);box-shadow:0 3px var(--edge);color:var(--deep)}
+[data-voyage] .premium-game-heading{border-radius:24px;box-shadow:0 6px 0 var(--edge)}
+/* Native pages normally hide the website hero. Give the map its own compact panorama. */
+#main [data-voyage] .game-board[data-level-map]{
+  background:linear-gradient(165deg,#fff 30%,var(--light));border-radius:24px;
+  box-shadow:0 5px var(--edge),0 12px 22px #15294a21;align-items:stretch;
+}
+html.fudool-android-shell #main .game-shell[data-voyage] .game-board[data-level-map]:not([hidden]){
+  overflow-y:auto;overscroll-behavior:contain;justify-content:start;align-content:start;
+}
+html.fudool-android-shell #main [data-voyage] .game-board[data-level-map]>*{flex:none}
+html.fudool-android-shell #main [data-voyage] .game-board[data-level-map] .game-level-list{
+  max-height:none;overflow:visible;flex:none;min-height:auto
+}
+#main [data-voyage] [data-level-map]>h2{
+  background:linear-gradient(90deg,var(--deep) 2%,transparent 94%),var(--scene) center 45% / cover;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  color:white;min-height:clamp(84px,13dvh,138px);padding:14px 5%;border-radius:18px;
+  text-shadow:0 2px 5px #061730b0;text-align:start;line-height:1.5
+}
+#main [data-voyage]:dir(rtl) [data-level-map]>h2{
+  background-image:linear-gradient(270deg,var(--deep) 2%,transparent 94%),var(--scene)
+}
+#main [data-voyage] [data-level-map]>h2::before{
+  content:attr(data-world);font-size:clamp(1.25rem,5vw,2rem);color:#fff3ae;line-height:1.45
+}
+#main [data-voyage] [data-level-map]>p{align-self:center;color:var(--deep)}
+#main [data-voyage] .game-path-choice{margin:0;gap:8px;padding:10px;background:white;border:1px solid var(--edge);border-radius:18px}
+#main [data-voyage] .game-path-choice h3{font-size:.93rem;color:var(--deep)}
+#main [data-voyage] .game-path-controls{gap:6px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#main [data-voyage] [data-age-path]{white-space:normal;min-width:0;font-size:clamp(.78rem,3.6vw,.97rem);padding:4px;line-height:1.4;color:var(--deep);border:1px solid var(--edge);background:var(--light);box-shadow:0 3px var(--edge);border-radius:14px}
+#main [data-voyage] [data-age-path][aria-pressed=true]{color:#fff;background:var(--accent);box-shadow:0 3px var(--deep);border-color:var(--accent)}
+#main [data-voyage] .game-path-choice p{font-size:.86rem;line-height:1.45}
+#main [data-voyage] [data-path-play]{justify-self:stretch;min-height:46px;padding:6px;border-radius:14px;background:linear-gradient(var(--accent),var(--deep));box-shadow:0 4px 0 var(--deep);color:white}
+#main [data-voyage] .reward-map-summary{margin:4px auto;width:100%;gap:6px}
+#main [data-voyage] .reward-stat{padding:5px 3px;gap:2px;background:#fff;border:1px solid var(--edge);border-radius:14px}
+#main [data-voyage] .reward-stat strong{line-height:1.2}
+#main [data-voyage] .reward-map-summary .reward-stat strong::before{content:"";display:inline-block;width:1em;height:1em;margin-right:6px;vertical-align:-.1em;background:var(--accent);clip-path:polygon(14% 3%,86% 3%,76% 41%,50% 63%,24% 41%,14% 3%,50% 63%,65% 72%,66% 82%,82% 82%,82% 97%,18% 97%,18% 82%,34% 82%,35% 72%,50% 63%)}
+#main [data-voyage] .reward-map-summary .reward-stat:nth-child(2) strong::before{background:#f5aa0c;clip-path:polygon(50% 0,65% 32%,100% 36%,74% 62%,81% 98%,50% 80%,19% 98%,26% 62%,0 36%,35% 32%)}
+#main [data-voyage] .reward-meter{height:9px}
+#main [data-voyage] .reward-meter::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),#25bc9a)}
+#main [data-voyage] [data-level-map] .fudool-level-world{background:transparent;padding:0;border:none;gap:6px;overflow:visible;align-content:start}
+#main [data-voyage] [data-level-map] .world-trail-scenery{display:none}
+#main [data-voyage] [data-level-map] .fudool-level-world>h3{margin:0;text-align:center;font-size:.95rem}
+#main [data-voyage] .world-trail{gap:8px 0;isolation:isolate}
+#main [data-voyage] .world-trail::before,#main [data-voyage] .world-trail::after{display:none}
+#main [data-voyage] .world-trail .voyage-leg{
+  grid-row:var(--row);grid-column:1/-1;align-self:stretch;
+  background:var(--view) center/100% 100%;border-radius:19px;box-shadow:inset 0 -5px #17326b33;
+  z-index:-2;pointer-events:none
+}
+.voyage-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;fill:none;stroke:white;stroke-linecap:round;stroke-width:8}
+.voyage-path path+path{stroke:var(--deep);stroke-width:3;stroke-dasharray:2 7}
+#main [data-voyage] [data-level-map] .world-trail .game-level{
+  grid-row:var(--row);grid-column:var(--slot);min-height:0;padding:20px 3px 16px;gap:2px;
+  opacity:1;border-radius:17px;justify-content:flex-start;overflow:visible
+}
+#main [data-voyage] .world-trail .game-level:after{display:none}
+#main [data-voyage] .world-trail .game-level .reward-level-orb{
+  width:50px;height:50px;color:#fff;background:linear-gradient(#fff4,transparent 65%),var(--accent);
+  position:relative;margin-bottom:6px;border:3px solid white;box-shadow:inset 0 -4px #10184026,0 4px var(--deep),0 8px 10px #132d514d
+}
+#main [data-voyage] .world-trail [data-reward-state=locked] .reward-level-orb{background:linear-gradient(#f9fcff,#b4d2e4);color:#344662;box-shadow:inset 0 -4px #34486a1c,0 4px #536b87,0 7px 8px #17345138}
+#main [data-voyage] [data-reward-state=locked] .reward-level-orb::after{
+  content:'';position:absolute;right:-6px;bottom:-5px;width:21px;height:21px;border-radius:50%;background:#384a66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='4' y='8' width='12' height='9' rx='2' fill='white'/%3E%3Cpath d='M6 9V6a4 4 0 0 1 8 0v3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/15px no-repeat
+}
+#main [data-voyage] .world-trail [data-reward-state=complete] .reward-level-orb{color:#713706;background:linear-gradient(#fff9a0,#ffb719);box-shadow:0 4px #b26216,0 8px 10px #33224b32}
+[data-departure] .reward-level-orb::before{content:'';position:absolute;top:-18px;width:19px;height:11px;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%)}
+#main [data-voyage] .world-trail .game-level small{background:var(--deep);color:#fff;border-radius:10px;padding:2px 7px;max-width:100%;font-weight:700}
+#main [data-voyage] .world-trail .game-level:disabled small{background:#2c405c}
+#main [data-voyage] .world-trail .game-level .reward-level-title{font-size:clamp(.74rem,2.2vw,.92rem);padding:3px 5px;background:#fff;line-height:1.47;color:var(--ink)}
+@media(max-width:590px){
+  #main [data-voyage] [data-level-map] .world-trail .game-level{grid-row:var(--smallrow);grid-column:var(--smallslot)}
+  #main [data-voyage] .world-trail .voyage-leg{grid-row:var(--smallrow)/span var(--span)}
+}
+@media(max-height:680px){
+  #main [data-voyage] [data-level-map]>h2{min-height:64px;padding:5px 12px}
+  #main [data-voyage] .game-path-choice{padding:6px}
+}
+/* Separate the panorama from instructional content. No clue can be inferred from an option style. */
+html.playing-round #main [data-voyage].game-shell{
+  background:linear-gradient(180deg,var(--deep),var(--accent) 40%,transparent 77%),var(--view) center bottom / 100% 60% no-repeat,var(--accent)
+}
+html.playing-round #main [data-voyage] .game-board:not([hidden]){
+  border-radius:24px;background:linear-gradient(175deg,#fff,var(--light));color:var(--ink);
+  box-shadow:inset 0 -5px #2631570b,0 5px 0 var(--edge),0 12px 25px #0926414a;
+  border:2px solid white
+}
+#main [data-voyage] .game-board .world-play-scenery{opacity:0}
+#main [data-voyage] .game-board .game-progress{
+  color:white;background:var(--deep);box-shadow:0 3px 0 var(--edge);border:0;
+  border-radius:20px;padding:5px 14px;max-width:100%;line-height:1.5;
+  display:flex;align-items:center;justify-content:center;gap:7px;text-align:center
+}
+#main [data-voyage] .game-board>.game-progress::before{content:"";background:var(--pilot) center/contain no-repeat,#fff;border-radius:50%;width:27px;flex:none;height:27px}
+#main [data-voyage] .game-board>h2{color:var(--deep);text-wrap:balance}
+#main [data-voyage] .game-board[data-level-map]>h2{color:white}
+#main [data-voyage] .game-board .game-cue:not(:empty){border-color:var(--edge);box-shadow:0 4px var(--edge),0 8px 14px #132a5112}
+#main [data-voyage] .game-options>.game-option:not([data-state=correct],[data-state=wrong],[aria-pressed=true],:disabled){
+  background:linear-gradient(165deg,#fff 60%,var(--light));border:2px solid var(--edge);box-shadow:0 4px 0 var(--edge),0 9px 13px #1b2a5320;color:var(--ink)
+}
+#main [data-voyage] .game-actions .button-primary,#main [data-voyage] .drive-listen{
+  background:linear-gradient(180deg,var(--accent),var(--deep));box-shadow:inset 0 2px #ffffff50,0 4px 0 var(--deep);color:white
+}
+#main [data-voyage] .game-actions .button-white{border-color:var(--edge);color:var(--deep);box-shadow:0 3px var(--edge)}
+#main [data-voyage] .game-board .game-feedback[data-state=correct]{color:#085439}
+#main [data-voyage] .game-board .game-feedback[data-state=wrong]{color:#97223a}
+/* Rally. A perspective strip with converging kerbs, independent of the steering hit area. */
+#main [data-voyage] .drive-board .drive-scene{border-radius:20px;border:3px solid white;background:#8cceed;box-shadow:0 5px #79abdc,0 9px 12px #13377624}
+#main [data-voyage] .drive-landscape{background-position:center 62%;background-size:cover}
+#main [data-voyage]:not([data-view=hills]) .drive-scene:not([data-skin=space]) .drive-landscape{background:var(--view) center / 100% 100%}
+#main [data-voyage] .drive-scene .drive-road{
+  inset:49% 0 0;clip-path:polygon(12% 0,88% 0,105% 100%,-5% 100%);
+  background:linear-gradient(#ffffff24,transparent 44%),repeating-linear-gradient(0deg,#fdf6da 0 12px,#fa604f 12px 24px)
+}
+#main [data-voyage] .drive-road:before{
+  inset:0;width:auto;transform:none;clip-path:polygon(14% 0,86% 0,102% 100%,-2% 100%);
+  background:linear-gradient(90deg,#122243,transparent 19% 81%,#122243),linear-gradient(#667ca2,#223055);
+}
+#main [data-voyage] .drive-road:after{
+  inset:0;width:100%;background:repeating-linear-gradient(0deg,#fff3be 0 12px,transparent 12px 26px);
+  transform:none;clip-path:polygon(37.5% 0,38.4% 0,33% 100%,31.4% 100%,37.5% 0,61.6% 0,62.5% 0,68.6% 100%,67% 100%,61.6% 0)
+}
+#main [data-voyage] .drive-gates{inset:12% 6% auto;gap:8px}
+#main [data-voyage] .drive-board .drive-scene .drive-gate{
+  min-height:0;min-block-size:0;height:clamp(85px,13.5dvh,129px);padding:3px 1px 6px;
+  border-width:4px;border-radius:26px 26px 12px 12px;
+  background:linear-gradient(135deg,#fffd,transparent 51%),var(--door);
+  box-shadow:0 0 0 2px white,0 7px var(--frame),0 12px 10px #18264d66,inset 0 -5px #2325440a;
+}
+#main [data-voyage] .drive-gate .drive-gate-letter{line-height:1.4;font-size:clamp(1.7rem,min(9vw,5dvh),3.75rem)}
+#main [data-voyage] .drive-gate .drive-gate-label{font-size:clamp(.69rem,2.75vw,1rem);line-height:1.2}
+#main [data-voyage] .drive-gate[data-selected]:not([data-result]){outline:3px solid #fff488;outline-offset:3px}
+#main [data-voyage] .drive-scene .drive-car{width:clamp(64px,22vw,102px);transform-origin:50% 85%}
+#main [data-voyage] .drive-scene:not([data-drive-state]) .drive-car{filter:hue-rotate(var(--car-hue,0deg)) drop-shadow(0 6px 4px #111c3db3)}
+#main [data-voyage] .drive-route-meter{border-color:var(--edge);color:var(--deep);background:white}
+#main [data-voyage] .drive-route-meter progress{accent-color:#147e9a}
+#main [data-voyage] .drive-controls .button{color:#172c58;background:linear-gradient(#ffed83,#ffb423);box-shadow:0 4px #bb6115;border:1px solid #ee9916}
+@media(orientation:landscape) and (max-height:550px){
+  #main [data-voyage] .drive-board .drive-scene .drive-gate{height:98px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #main [data-voyage] .drive-scene[data-drive-state=pass] .drive-road:after{animation:v7-rush .55s ease-out}
+  #main [data-voyage] .drive-scene[data-drive-state=pass] .drive-road{animation:v7-rush .55s ease-out}
+  #main [data-voyage] .drive-scene[data-lane="0"]:not([data-drive-state]) .drive-car{animation:v7-bank-left .35s ease-out}
+  #main [data-voyage] .drive-scene[data-lane="2"]:not([data-drive-state]) .drive-car{animation:v7-bank-right .35s ease-out}
+}
+@keyframes v7-rush{to{background-position:0 312px}}
+@keyframes v7-bank-left{50%{rotate:-6deg}}
+@keyframes v7-bank-right{50%{rotate:6deg}}
+/* Lab. Instruments and light only frame the observation. */
+#main [data-voyage=robo-lab] .game-cue:has(>.extra-cue){
+  width:min(100%,520px);position:relative;isolation:isolate;background:
+    radial-gradient(ellipse at 50% 75%,#a5fff9,transparent 58%),linear-gradient(150deg,#123c66,#08626b);
+  border:3px solid #62cdc6;border-radius:25px;box-shadow:0 5px #155574,inset 0 0 0 3px #ffffff2e
+}
+#main [data-voyage=robo-lab] .game-cue:has(>.extra-cue)::before{
+  content:'';position:absolute;inset:8px;z-index:-1;border-radius:18px;
+  background:linear-gradient(#85ebed28 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,#85ebed28 1px,transparent 1px) 0 0/20px 20px;
+  border:1px solid #74ece783;pointer-events:none
+}
+#main [data-voyage=robo-lab] .game-cue>.extra-cue{
+  background:radial-gradient(ellipse,#fff 56%,#dffffe);border:3px solid #59dddc;
+  box-shadow:0 4px #198691,0 0 0 5px #b8ffff40,0 0 23px #40f5d3;border-radius:24px;
+  padding:7px;min-width:36%;max-width:96%;color:#193651
+}
+#main [data-voyage=robo-lab] .extra-cue .fudool-art[data-atlas]{width:clamp(86px,28vw,126px);height:clamp(86px,28vw,126px)}
+#main [data-voyage=robo-lab] .game-cue>.button-white{background:#fff;border:1px solid #96ecdf;box-shadow:0 3px #62c4b5;color:#113658}
+#main [data-voyage=robo-lab] .ice-bench{background:linear-gradient(155deg,#e5fff6,#e4f2ff);border-color:#80cfc4}
+#main [data-voyage=robo-lab] .ice-glass{box-shadow:inset 4px 0 5px #fff9,inset -4px 0 #134c7826,0 4px #528eb538}
+#main [data-voyage=robo-lab] .science-observations{border:2px solid #a1dace;border-radius:12px}
+#main [data-voyage=robo-lab] .lab-heading{color:var(--deep)}
+/* Market: scalloped awning, varnished counter, checkout and cart. */
+#main [data-voyage=fudool-shop] .market-scene{border:2px solid #edab60;background:#fff7df;box-shadow:0 4px #de8e4c}
+#main [data-voyage=fudool-shop] .market-awning{
+  color:#fff;background:linear-gradient(180deg,transparent 65%,#5e183344),repeating-linear-gradient(90deg,#b22c47 0 24px,#d6404b 24px 48px);
+  text-shadow:0 2px 2px #762039;border:0;position:relative
+}
+.market-awning::after{content:'';position:absolute;inset:auto 0 -5px;height:10px;background:radial-gradient(ellipse at 50% 0,#982a3f 65%,transparent 69%) 0 0/24px 12px;pointer-events:none}
+#main [data-voyage=fudool-shop] .market-scene .market-shelf{
+  background:linear-gradient(#fff7df,transparent 70%),linear-gradient(transparent 80%,#f6c086 80% 83%,#b45f37 83% 90%,#eda35d 90%),
+  repeating-linear-gradient(90deg,#ffe5b8 0 33px,#f8cc91 33px 35px)
+}
+#main [data-voyage=fudool-shop] .market-product{border:2px solid #f6c280;box-shadow:0 3px #be713c,0 7px 10px #813d1633}
+#main [data-voyage=fudool-shop] .market-price{color:white;background:#b12c44;border:1px solid #9e2037;box-shadow:inset 0 2px #ff976580;border-radius:10px;line-height:1.35}
+#main [data-voyage=fudool-shop] .market-register{background:linear-gradient(#285b73,#1a304f);border:2px solid #68a5ad;box-shadow:0 3px #0c2447}
+#main [data-voyage=fudool-shop] .market-display{color:#89ffe2;background:#0a2235;border-color:#478687;letter-spacing:.05em}
+#main [data-voyage=fudool-shop] .market-receipt{box-shadow:0 3px #e5b978;background:repeating-linear-gradient(0deg,#fff,#fff 20px,#eef2fc 20px 21px)}
+#main [data-voyage=fudool-shop] .market-receipt .market-heading::before{
+  display:inline-block;content:'';width:27px;height:21px;vertical-align:middle;margin-inline-end:4px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath d='M1 2H6L10 18H26L30 6H8' stroke='%23852045' stroke-width='2.4' fill='%23ffcc69' stroke-linejoin='round'/%3E%3Cpath d='M12 10H26M16 7L17 16M23 7L22 16' stroke='%23c97713'/%3E%3Cg fill='%231a3853'%3E%3Ccircle cx='12' cy='23' r='3'/%3E%3Ccircle cx='24' cy='23' r='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat
+}
+#main [data-voyage=fudool-shop] .market-coins .market-coin-face{background:radial-gradient(ellipse at 28% 20%,#fff5af 1%,#ffcc46 45%,#fb9f14);border:2px solid #d78010;box-shadow:inset 0 0 0 2px #ffe49a,inset 0 0 0 4px #e09822,0 4px #b76117;color:#713610}
+@media(prefers-reduced-motion:no-preference){
+  .market-receipt:has(.market-line:not(.market-total)) .market-heading:before{animation:v7-roll .42s ease-out}
+  .market-pick[aria-pressed=true] .new-picture{animation:v7-roll .33s ease-out}
+  [data-voyage=robo-lab] .game-cue>.extra-cue{animation:v7-reveal .33s ease-out}
+}
+@keyframes v7-roll{45%{transform:translateY(-4px) rotate(-6deg)}}
+@keyframes v7-reveal{from{scale:.94;opacity:.76}}
