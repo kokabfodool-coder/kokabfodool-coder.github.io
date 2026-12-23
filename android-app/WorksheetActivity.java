@@ -30,7 +30,8 @@ public final class WorksheetActivity extends Activity {
     private File temporary;
 
     static boolean validPath(String path) {
-        return path != null && (path.matches("/print/(ar|en)/(arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers)\\.pdf")
+        return path != null && (path.matches("/print/(ar|en)/(activity-[3579]-0[1-8]|arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers)\\.pdf")
+                || path.matches("/books/[a-z0-9-]{1,90}/sample[.]pdf")
                 || path.matches("/print/worksheets/(5-6|7-8|9-10)/worksheet-\\d{2}\\.pdf"));
     }
 
@@ -41,7 +42,7 @@ public final class WorksheetActivity extends Activity {
             finish();
             return;
         }
-        arabic = path.startsWith("/print/ar/");
+        arabic = getIntent().getBooleanExtra("arabic",path.startsWith("/print/ar/"));
         index = state == null ? 0 : state.getInt("page");
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -73,14 +74,53 @@ public final class WorksheetActivity extends Activity {
         content.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(content);
 
+        previous.setEnabled(false);
+        next.setEnabled(false);
+        status.setText(arabic ? "جارٍ فتح الملف…" : "Opening document…");
+        new Thread(() -> prepareFile(path), "FudoolPdf").start();
+    }
+    private void prepareFile(String path) {
+        File copy = null;
+        java.net.HttpURLConnection remote = null;
         try {
-            temporary = File.createTempFile("worksheet-", ".pdf", getCacheDir());
-            try (InputStream input = getAssets().open("site" + path);
-                 FileOutputStream output = new FileOutputStream(temporary)) {
-                byte[] buffer = new byte[8192];
-                int count;
-                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            copy = File.createTempFile("worksheet-", ".pdf", getCacheDir());
+            boolean sample = path.startsWith("/books/");
+            InputStream stream;
+            try {
+                stream = getAssets().open((sample ? "site/assets/embedded" : "site") + path);
+            } catch (java.io.FileNotFoundException missing) {
+                if (!sample) throw missing;
+                remote = (java.net.HttpURLConnection)new java.net.URL("https://kokabfodool.com"+path).openConnection();
+                remote.setInstanceFollowRedirects(false);
+                remote.setConnectTimeout(5000);
+                remote.setReadTimeout(12000);
+                if(remote.getResponseCode()!=200)throw new IOException("Sample unavailable");
+                stream=remote.getInputStream();
             }
+            try (InputStream input = stream; FileOutputStream output = new FileOutputStream(copy)) {
+                byte[] buffer = new byte[16384];
+                int count,total=0;
+                while ((count = input.read(buffer)) != -1) {
+                    total+=count;
+                    if(remote!=null && total>16777216)throw new IOException("Sample too large");
+                    output.write(buffer,0,count);
+                }
+            }
+            final File ready=copy;
+            runOnUiThread(() -> {
+                if(isFinishing()||isDestroyed()){ready.delete();return;}
+                temporary=ready;
+                openFile();
+            });
+        } catch(IOException | RuntimeException failure) {
+            if(copy!=null)copy.delete();
+            runOnUiThread(() -> {if(!isDestroyed())status.setText(arabic ? "تعذر فتح الملف. تحقق من الاتصال." : "Could not open the file. Check your connection.");});
+        } finally {
+            if(remote!=null)remote.disconnect();
+        }
+    }
+    private void openFile() {
+        try {
             ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(temporary, ParcelFileDescriptor.MODE_READ_ONLY);
             try {
                 renderer = new PdfRenderer(descriptor);
@@ -92,7 +132,7 @@ public final class WorksheetActivity extends Activity {
         } catch (IOException | RuntimeException error) {
             previous.setEnabled(false);
             next.setEnabled(false);
-            status.setText(arabic ? "تعذر فتح ورقة العمل." : "Could not open this worksheet.");
+            status.setText(arabic ? "تعذر فتح الملف." : "Could not open this document.");
         }
     }
 

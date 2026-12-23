@@ -23,3 +23,6 @@
 .book-library-promo-app .book-promo-art{width:clamp(3.5rem,15vw,4.7rem)}
 .book-library-promo-app strong{font-size:clamp(1.08rem,4vw,1.4rem)}
 @media(max-width:360px){.book-library-promo .book-promo-link{gap:.65rem;padding:.65rem}.book-library-promo .book-promo-art{width:3.5rem}}
+
+.book-library-promo .book-promo-art{aspect-ratio:1;border-radius:16px;background:none;box-shadow:none}
+.book-library-promo .book-promo-link{text-decoration:none}

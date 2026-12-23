@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
                 if(req.isForMainFrame() && "https".equals(u.getScheme()) && host.equals(u.getHost()) && "/play-app/external/".equals(p)){openExternalLink(u.getQueryParameter("url"));return true;}
                 if ("https".equals(u.getScheme()) && host.equals(u.getHost())) {
                     if (req.isForMainFrame() && WorksheetActivity.validPath(p)) {
-                        startActivity(new Intent(MainActivity.this, WorksheetActivity.class).putExtra("worksheet", p));
+                        startActivity(new Intent(MainActivity.this, WorksheetActivity.class).putExtra("worksheet", p).putExtra("arabic", view.getUrl() == null || !view.getUrl().startsWith("https://" + host + "/en/")));
                         return true;
                     }
                     if (allowedPage(p)) return false;
@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
                 if (allowedBackupRequest(req)) return null;
                 if(!"https".equals(u.getScheme())||!host.equals(u.getHost()))return error(403,"Blocked");
                 if (!req.isForMainFrame() && "GET".equals(req.getMethod()) && u.getPath()!=null && u.getPath().startsWith("/channel-live/")) return channel(u.getPath());
+                if (!req.isForMainFrame() && "GET".equals(req.getMethod()) && u.getPath()!=null && u.getPath().startsWith("/books/")) return bookData(u.getPath());
                 return local(u,req.getRequestHeaders());
             }
             @Override public void onPageFinished(WebView view, String url) {
@@ -160,7 +161,10 @@ public class MainActivity extends Activity {
         boolean allowedTikTok = "www.tiktok.com".equals(h) && "/@kokab_fodool".equals(u.getPath());
         boolean youtube = "www.youtube.com".equals(h) || "youtube.com".equals(h)
                 || "m.youtube.com".equals(h) || "youtu.be".equals(h);
-        boolean allowedHost = "kokabfodool.com".equals(h) || youtube
+        boolean facebook = "https://www.facebook.com/1428246047048522".equals(value);
+        boolean paperBook = h!=null && h.matches("(www[.])?amazon[.](com|ae|co[.]uk|sa|ca)") && u.getPath()!=null &&
+                u.getPath().matches("/dp/[A-Z0-9]{10}/?") && u.getQuery()==null && u.getFragment()==null;
+        boolean allowedHost = facebook || paperBook || "kokabfodool.com".equals(h) || youtube
                 || "www.instagram.com".equals(h) || "wa.me".equals(h) || allowedTikTok;
         if (!"https".equals(u.getScheme()) || u.getUserInfo() != null
                 || (u.getPort() != -1 && u.getPort() != 443) || !allowedHost) return;
@@ -172,7 +176,7 @@ public class MainActivity extends Activity {
         }
 
         // Social and messaging destinations still require an explicit handoff.
-        String destination = "wa.me".equals(h) ? "WhatsApp" : allowedTikTok ? "TikTok" : "Instagram";
+        String destination = facebook ? "Facebook" : paperBook ? "Amazon" : "wa.me".equals(h) ? "WhatsApp" : allowedTikTok ? "TikTok" : "Instagram";
         new AlertDialog.Builder(this)
                 .setTitle(ar ? "للأهل فقط" : "For parents only")
                 .setMessage(ar
@@ -205,14 +209,22 @@ public class MainActivity extends Activity {
         return p.equals("/")||p.equals("/en/")||p.matches("^/(en/)?(play-app|games|app|privacy|terms|faq|stories)(/.*)?$");
     }
     // Fetch only our public catalogue and new thumbnails. Never forward WebView headers.
+    private WebResourceResponse bookData(String path) {
+        boolean json="/books/catalog.json".equals(path);
+        if(!json && !path.matches("/books/[a-z0-9-]{1,90}/media/[a-z0-9-]{1,90}[.]webp"))return error(404,"Not Found");
+        return readPublicFile(path, json, json ? "application/json" : "image/webp");
+    }
     private WebResourceResponse channel(String path) {
         boolean json="/channel-live/catalog".equals(path);
         if (!json && !path.matches("/channel-live/[A-Za-z0-9_-]{11}[.]jpg")) return error(404,"Not Found");
         String suffix=json ? "app-learning-v5.json" : "channel/"+path.substring(path.lastIndexOf('/')+1);
         String type=json?"application/json":"image/jpeg";
+        return readPublicFile("/assets/"+suffix, json, type);
+    }
+    private WebResourceResponse readPublicFile(String path, boolean json, String type) {
         java.net.HttpURLConnection request=null;
         try {
-            request=(java.net.HttpURLConnection)new java.net.URL("https://kokabfodool.com/assets/"+suffix).openConnection();
+            request=(java.net.HttpURLConnection)new java.net.URL("https://kokabfodool.com"+path).openConnection();
             request.setInstanceFollowRedirects(false);
             request.setConnectTimeout(4500);
             request.setReadTimeout(6500);
@@ -228,7 +240,8 @@ public class MainActivity extends Activity {
                 }
             }
             byte[] bytes=body.toByteArray();
-            if(!json && (bytes.length<2 || bytes[0]!=(byte)255 || bytes[1]!=(byte)216))return error(415,"Bad image");
+            if("image/webp".equals(type) && (bytes.length<12 || bytes[0]!='R' || bytes[1]!='I' || bytes[2]!='F' || bytes[3]!='F' || bytes[8]!='W' || bytes[9]!='E' || bytes[10]!='B' || bytes[11]!='P'))return error(415,"Bad image");
+            if("image/jpeg".equals(type) && (bytes.length<2 || bytes[0]!=(byte)255 || bytes[1]!=(byte)216))return error(415,"Bad image");
             return new WebResourceResponse(type,json?"UTF-8":null,200,"OK",
                 Collections.singletonMap("Cache-Control",json?"no-store":"private, max-age=604800"),
                 new ByteArrayInputStream(bytes));

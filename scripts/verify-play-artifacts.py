@@ -22,8 +22,19 @@ for artifact, prefix in [('apk', ''), ('aab', 'base/')]:
             assert archive.read(prefix + 'assets/site/' + path) == Path(path).read_bytes(), path
         for lang in ('', 'en/'):
             home = archive.read(prefix + 'assets/site/' + lang + 'play-app/index.html').decode()
-            assert f'data-v5-external="/{lang}books/"' in home
+            assert 'href="#v5-family"' in home and 'href="#v5-books"' in home
+            assert 'href="#v5-pro"' in home and 'href="#v5-worksheets"' in home
+            assert 'https://www.facebook.com/1428246047048522' in home
+            assert f'data-v5-external="/{lang}books/"' not in home
             cover = re.search(r'class="book-promo-art"[^>]*>\s*<img[^>]*src="(/assets/[^"]+\.webp)"', home)
             assert cover and cover.group(1) in pack['files'], 'Book promo cover must be available offline'
             assert archive.read(prefix + 'assets/site' + cover.group(1)).startswith(b'RIFF')
+        embedded = prefix+'assets/site/assets/embedded'
+        assert archive.read(embedded+'/books/catalog.json') == Path('books/catalog.json').read_bytes()
+        for b in json.loads(Path('books/catalog.json').read_text())['books']:
+            for item in [b['cover'],b['sample'],*(x['image'] for x in b['previews'])]:
+                assert archive.read(embedded+item) == Path(item[1:]).read_bytes()
+        for ws in json.loads(Path('assets/worksheets.json').read_text())['worksheets']:
+            for key in ('pdfAr','pdfEn'):
+                assert archive.read(prefix+'assets/site'+ws[key]).startswith(b'%PDF')
     print(artifact.upper(), len(paths), 'exact shared assets; no native libraries')

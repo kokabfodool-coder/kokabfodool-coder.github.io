@@ -89,8 +89,8 @@ function showSeries(id,slug){
  holder.append(node('h2','',tr('كل الحلقات','All episodes')+' · '+local.episodes.length));const grid=node('div','v5-detail-grid');local.episodes.forEach(ep=>{const item=button('','v5-episode',()=>openExternal(ep.video||ep.route));const art=node('span','v5-episode-art');const cover=image(ep.image);cover.alt=ep.title;art.append(cover,node('span','v5-play-circle','▶'));item.append(art,node('strong','',ep.title));grid.append(item)});holder.append(grid);
  }).catch(()=>{if(current===token)holder.replaceChildren(node('p','app-note',tr('تعذر تحميل المكتبة.','Could not load the library.')),button(tr('إعادة المحاولة','Retry'),'v5-series-open',()=>showSeries(id,slug)))})
 }
-function route(){const hash=location.hash||'#top';let view='home',match=hash.match(/^#v5-series-([a-z-]+)(?:\/([a-z0-9-]+))?$/);if(hash==='#v5-watch'||match&&config[match[1]])view='learn';else if(hash==='#v5-games')view='games';else if(hash==='#v5-achievements')view='achievements';else if(hash==='#v5-more')view='more';else if(hash==='#v5-worksheets')view='worksheets';else if(hash==='#v5-pages')view='stories';else if(hash==='#v5-pro')view='pro';
- views.forEach(v=>v.hidden=v.dataset.v5View!==view);const target={home:'#top',learn:'#v5-watch',games:'#v5-games',achievements:'#v5-achievements',more:'#v5-more',worksheets:'#v5-more',stories:'#v5-pages',pro:'#v5-pro'}[view];nav.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='learn'&&match&&config[match[1]])showSeries(match[1],match[2]);else{token++;detail.hidden=true;series.hidden=false;latest.hidden=false;if(popular)popular.hidden=false}window.scrollTo(0,0)}
+function route(){const hash=location.hash||'#top';let view='home',match=hash.match(/^#v5-series-([a-z-]+)(?:\/([a-z0-9-]+))?$/);if(hash==='#v5-family')view='family';else if(hash==='#v5-books'||hash.startsWith('#v5-books/'))view='books';else if(hash==='#v5-watch'||match&&config[match[1]])view='learn';else if(hash==='#v5-games')view='games';else if(hash==='#v5-achievements')view='achievements';else if(hash==='#v5-more')view='more';else if(hash==='#v5-worksheets')view='worksheets';else if(hash==='#v5-pages')view='stories';else if(hash==='#v5-pro')view='pro';
+ views.forEach(v=>v.hidden=v.dataset.v5View!==view);const target={home:'#top',family:'#top',books:'#top',learn:'#v5-watch',games:'#v5-games',achievements:'#v5-achievements',more:'#v5-more',worksheets:'#v5-more',stories:'#v5-pages',pro:'#v5-pro'}[view];nav.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='learn'&&match&&config[match[1]])showSeries(match[1],match[2]);else{token++;detail.hidden=true;series.hidden=false;latest.hidden=false;if(popular)popular.hidden=false}window.scrollTo(0,0)}
 // Native WebView can restore a deep scroll position after returning from a game.
 if(nativeApp && 'scrollRestoration' in history) history.scrollRestoration='manual';
 function resetGamesScroll(){
@@ -107,15 +107,28 @@ addEventListener('hashchange',route);route();
 const worksheetRoot=document.querySelector('[data-worksheet-library]'),worksheetAge=document.querySelector('[data-worksheet-age]');
 if(worksheetRoot){
  document.querySelectorAll('[data-v5-open-worksheets]').forEach(b=>b.addEventListener('click',()=>location.hash='#v5-worksheets'));
- document.querySelectorAll('[data-worksheet-back]').forEach(b=>b.addEventListener('click',()=>location.hash='#v5-more'));
+ let sheetFrom='#v5-more';
+ const back=document.querySelector('[data-worksheet-back]');
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href="#v5-worksheets"]');
+  if(!a)return;
+  sheetFrom=location.hash==='#v5-family'?'#v5-family':'#v5-more';
+  back.textContent=sheetFrom==='#v5-family'?tr('العودة إلى أدوات الأهل والمعلمين','Back to parents & teachers'):tr('العودة إلى المزيد','Back to More');
+ });
+ back.addEventListener('click',()=>location.hash=sheetFrom);
+ const query=document.querySelector('[data-sheet-search]'), counter=document.querySelector('[data-sheet-count]');
+ const normalize=s=>s.normalize('NFD').replace(/[\u064B-\u065F\u0300-\u036f]/g,'').replace(/[إأآ]/g,'ا').trim().toLowerCase();
  let worksheets=[];
- const safePdf=/^\/print\/(?:worksheets\/(?:5-6|7-8|9-10)\/worksheet-\d{2}|(?:ar|en)\/(?:arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers))\.pdf$/;
+ const safePdf=/^\/print\/(?:worksheets\/(?:5-6|7-8|9-10)\/worksheet-\d{2}|(?:ar|en)\/(?:activity-[3579]-0[1-8]|arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers))\.pdf$/;
  function renderWorksheets(){
   const age=Number(worksheetAge.value)||0;worksheetRoot.replaceChildren();
-  const matches=worksheets.filter(w=>safePdf.test(ar?w.pdfAr:w.pdfEn)&&(!age||age>=w.ageMin&&age<=w.ageMax));
-  if(!matches.length){worksheetRoot.append(node('p','app-note',tr('لا توجد أوراق لهذا العمر حاليًا.','No worksheets for this age yet.')));return}
+  const term=normalize(query.value);
+  const matches=worksheets.filter(w=>normalize([w.titleAr,w.titleEn,w.skillAr,w.skillEn].join(' ')).includes(term)&&safePdf.test(ar?w.pdfAr:w.pdfEn)&&(!age||age>=w.ageMin&&age<=w.ageMax));
+  counter.textContent=tr('عدد النتائج ','Results ')+matches.length+' / '+worksheets.length;
+  if(!matches.length){worksheetRoot.append(node('p','app-note',tr('جرّب كلمة أخرى أو غيّر الفئة العمرية.','Try a different word or age group.')));return}
   matches.forEach(w=>{const card=node('a','v5-worksheet-card');card.href=ar?w.pdfAr:w.pdfEn;card.setAttribute('aria-label',tr('افتح ورقة العمل: ','Open worksheet: ')+(ar?w.titleAr:w.titleEn));card.append(node('strong','',ar?w.titleAr:w.titleEn),node('span','',ar?w.skillAr:w.skillEn),node('small','',tr(`العمر ${w.ageMin}–${w.ageMax} · ${w.noteAr||''}`,`Ages ${w.ageMin}–${w.ageMax} · ${w.noteEn||''}`)));worksheetRoot.append(card)});
  }
+ query.addEventListener('input',renderWorksheets);
  worksheetAge?.addEventListener('change',renderWorksheets);
  fetch('/assets/worksheets.json',{cache:offline?'default':'no-cache'}).then(r=>{if(!r.ok)throw Error('worksheets');return r.json()}).then(data=>{worksheets=Array.isArray(data.worksheets)?data.worksheets:[];renderWorksheets()}).catch(()=>worksheetRoot.replaceChildren(node('p','app-note',tr('تعذر تحميل أوراق العمل. حاول مجددًا.','Could not load worksheets. Please retry.'))));
 }
@@ -128,7 +141,8 @@ document.querySelectorAll('[data-v5-open-library]').forEach(b=>b.addEventListene
 function openExternal(value){
  let u;try{u=new URL(value,'https://kokabfodool.com')}catch{return}
  const tiktok = u.origin === 'https://www.tiktok.com' && u.pathname === '/@kokab_fodool';
- if((!tiktok && !['https://kokabfodool.com','https://www.youtube.com','https://youtube.com','https://m.youtube.com','https://youtu.be','https://www.instagram.com','https://wa.me'].includes(u.origin))||u.username||u.password)return;
+ const facebook=u.href==='https://www.facebook.com/1428246047048522';
+ if((!facebook && !tiktok && !['https://kokabfodool.com','https://www.youtube.com','https://youtube.com','https://m.youtube.com','https://youtu.be','https://www.instagram.com','https://wa.me'].includes(u.origin))||u.username||u.password)return;
  if(nativeApp)location.assign('/play-app/external/?url='+encodeURIComponent(u.href));else location.assign(u.href);
 }
 document.querySelectorAll('[data-v5-external]').forEach(b=>b.addEventListener('click',()=>openExternal(b.dataset.v5External)));

@@ -22,3 +22,14 @@ for relative in sorted(Path('print').rglob('*.pdf')):
 icon = resources / 'drawable' / 'app_icon.png'
 icon.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile('assets/app-icon-512.png', icon)
+
+# Keep the read-only catalogue, illustrated previews and public samples available offline.
+books = json.loads(Path('books/catalog.json').read_text())['books']
+for source in ['books/catalog.json'] + [
+        file.lstrip('/') for book in books
+        for file in [book['cover'],book['sample'],*(page['image'] for page in book['previews'])]]:
+    item = Path(source)
+    assert item.parts[0] == 'books' and '..' not in item.parts
+    target = site/'assets'/'embedded'/item
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(item,target)

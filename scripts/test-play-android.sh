@@ -155,6 +155,23 @@ if [[ ${1:-} == --channel ]]; then
   adb shell input keyevent KEYCODE_BACK
   find_label 'Instagram' no
   echo "PASS Social link notice has no maths entry and can be cancelled."
+  adb shell am force-stop "$package"
+  adb shell am start -W -n "$activity"
+  find_label 'للأهل والمعلمين' yes
+  find_label 'مكتبة الكتب' yes
+  find_label 'ألغاز الغابة' yes
+  find_label 'اقرأ العيّنة المجانية' yes
+  find_label 'صفحة 1 / 8' no
+  find_label 'التالي' yes
+  find_label 'صفحة 2 / 8' no
+  echo "PASS Native book reader and private offline samples"
+  adb shell am force-stop "$package"
+  adb shell am start -W -n "$activity"
+  find_label 'للأهل والمعلمين' yes
+  find_label 'أوراق العمل' yes
+  find_label 'الحروف العربية' yes
+  find_label 'صفحة 1' no
+  echo "PASS Family centre opens native worksheet reader"
   exit 0
 fi
 

@@ -1,6 +1,6 @@
 {
- "version": "6.10.0",
- "count": 43,
+ "version": "6.12.5",
+ "count": 75,
  "worksheets": [
   {
    "id": "arabic-letters-kit",
@@ -9,8 +9,7 @@
    "ageMin": 3,
    "ageMax": 4,
    "ages": [
-    3,
-    5
+    3
    ],
    "skillAr": "الحروف العربية",
    "skillEn": "Arabic letters",
@@ -64,8 +63,7 @@
    "ageMin": 3,
    "ageMax": 4,
    "ages": [
-    3,
-    5
+    3
    ],
    "skillAr": "الإنجليزية",
    "skillEn": "English",
@@ -140,8 +138,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "اللغة العربية",
    "skillEn": "Arabic literacy",
@@ -160,8 +157,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "اللغة العربية",
    "skillEn": "Arabic literacy",
@@ -180,8 +176,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -200,8 +195,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -220,8 +214,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -240,8 +233,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -260,8 +252,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "القراءة",
    "skillEn": "Reading",
@@ -280,8 +271,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -300,8 +290,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -320,8 +309,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -340,8 +328,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "القراءة",
    "skillEn": "Reading",
@@ -360,8 +347,7 @@
    "ageMin": 5,
    "ageMax": 6,
    "ages": [
-    5,
-    6
+    5
    ],
    "skillAr": "المهارات الاجتماعية",
    "skillEn": "Social skills",
@@ -380,8 +366,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "القراءة",
    "skillEn": "Reading",
@@ -400,8 +385,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -420,8 +404,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -440,8 +423,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -460,8 +442,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -480,8 +461,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -500,8 +480,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -520,8 +499,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -540,8 +518,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "اللغة العربية",
    "skillEn": "Arabic literacy",
@@ -560,8 +537,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "القراءة",
    "skillEn": "Reading",
@@ -580,8 +556,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "التفكير",
    "skillEn": "Thinking",
@@ -600,8 +575,7 @@
    "ageMin": 7,
    "ageMax": 8,
    "ages": [
-    7,
-    8
+    7
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -620,8 +594,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "القراءة",
    "skillEn": "Reading",
@@ -640,8 +613,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -660,8 +632,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -680,8 +651,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -700,8 +670,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "الرياضيات",
    "skillEn": "Maths",
@@ -720,8 +689,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -740,8 +708,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -760,8 +727,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "العلوم",
    "skillEn": "Science",
@@ -780,8 +746,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "التفكير",
    "skillEn": "Thinking",
@@ -800,8 +765,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "الكتابة",
    "skillEn": "Writing",
@@ -820,8 +784,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "مهارات الحياة",
    "skillEn": "Life skills",
@@ -840,8 +803,7 @@
    "ageMin": 9,
    "ageMax": 10,
    "ages": [
-    9,
-    10
+    9
    ],
    "skillAr": "المشاريع",
    "skillEn": "Projects",
@@ -852,6 +814,614 @@
    "questions": 4,
    "noteAr": "4 أسئلة · A4",
    "noteEn": "4 questions · A4"
+  },
+  {
+   "id": "activity-3-01",
+   "titleAr": "أبحث عن شكل",
+   "titleEn": "Find the shape",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "تمييز الأشكال",
+   "skillEn": "Shape recognition",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-01.pdf",
+   "pdfEn": "/print/en/activity-3-01.pdf"
+  },
+  {
+   "id": "activity-3-02",
+   "titleAr": "صغير وكبير",
+   "titleEn": "Big and small",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "المقارنة البصرية",
+   "skillEn": "Comparing sizes",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-02.pdf",
+   "pdfEn": "/print/en/activity-3-02.pdf"
+  },
+  {
+   "id": "activity-3-03",
+   "titleAr": "من النقطة إلى النجمة",
+   "titleEn": "From dot to star",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "التحكم بالقلم",
+   "skillEn": "Pencil control",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-03.pdf",
+   "pdfEn": "/print/en/activity-3-03.pdf"
+  },
+  {
+   "id": "activity-3-04",
+   "titleAr": "ضيف مختلف",
+   "titleEn": "Odd one out",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "الملاحظة",
+   "skillEn": "Observation",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-04.pdf",
+   "pdfEn": "/print/en/activity-3-04.pdf"
+  },
+  {
+   "id": "activity-3-05",
+   "titleAr": "دائرة لكل شكل",
+   "titleEn": "One for each",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "العد والمطابقة",
+   "skillEn": "Counting",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-05.pdf",
+   "pdfEn": "/print/en/activity-3-05.pdf"
+  },
+  {
+   "id": "activity-3-06",
+   "titleAr": "أين اختبأ الشكل؟",
+   "titleEn": "Where is the shape?",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "فوق وتحت وداخل وخارج",
+   "skillEn": "Positional language",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-06.pdf",
+   "pdfEn": "/print/en/activity-3-06.pdf"
+  },
+  {
+   "id": "activity-3-07",
+   "titleAr": "قطار الأشكال",
+   "titleEn": "Shape train",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "استكمال النمط",
+   "skillEn": "Patterns",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-07.pdf",
+   "pdfEn": "/print/en/activity-3-07.pdf"
+  },
+  {
+   "id": "activity-3-08",
+   "titleAr": "أكمل الرسم",
+   "titleEn": "Finish the picture",
+   "ageMin": 3,
+   "ageMax": 4,
+   "ages": [
+    3
+   ],
+   "skillAr": "الخيال والرسم",
+   "skillEn": "Creative drawing",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-3-08.pdf",
+   "pdfEn": "/print/en/activity-3-08.pdf"
+  },
+  {
+   "id": "activity-5-01",
+   "titleAr": "نجوم في المدار",
+   "titleEn": "Stars in orbit",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "عد واكتب",
+   "skillEn": "Counting and writing",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-01.pdf",
+   "pdfEn": "/print/en/activity-5-01.pdf"
+  },
+  {
+   "id": "activity-5-02",
+   "titleAr": "شكلان متشابهان",
+   "titleEn": "Matching pairs",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "الانتباه للتفاصيل",
+   "skillEn": "Visual matching",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-02.pdf",
+   "pdfEn": "/print/en/activity-5-02.pdf"
+  },
+  {
+   "id": "activity-5-03",
+   "titleAr": "متاهة الأعداد",
+   "titleEn": "Number trails",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "تسلسل الأعداد",
+   "skillEn": "Number sequences",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-03.pdf",
+   "pdfEn": "/print/en/activity-5-03.pdf"
+  },
+  {
+   "id": "activity-5-04",
+   "titleAr": "حرف البداية",
+   "titleEn": "First letters",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "الوعي الصوتي",
+   "skillEn": "Initial sounds",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-04.pdf",
+   "pdfEn": "/print/en/activity-5-04.pdf"
+  },
+  {
+   "id": "activity-5-05",
+   "titleAr": "أصدقاء العدد عشرة",
+   "titleEn": "Friends of ten",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "تكوين العدد عشرة",
+   "skillEn": "Number bonds",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-05.pdf",
+   "pdfEn": "/print/en/activity-5-05.pdf"
+  },
+  {
+   "id": "activity-5-06",
+   "titleAr": "سر التكرار",
+   "titleEn": "Pattern detective",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "الأنماط المتكررة",
+   "skillEn": "Repeating patterns",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-06.pdf",
+   "pdfEn": "/print/en/activity-5-06.pdf"
+  },
+  {
+   "id": "activity-5-07",
+   "titleAr": "مهندس الأشكال",
+   "titleEn": "Shape builder",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "الرسم الهندسي",
+   "skillEn": "Geometry",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-07.pdf",
+   "pdfEn": "/print/en/activity-5-07.pdf"
+  },
+  {
+   "id": "activity-5-08",
+   "titleAr": "كلمات من عالمي",
+   "titleEn": "Words around me",
+   "ageMin": 5,
+   "ageMax": 6,
+   "ages": [
+    5
+   ],
+   "skillAr": "التصنيف اللغوي",
+   "skillEn": "Sorting words",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-5-08.pdf",
+   "pdfEn": "/print/en/activity-5-08.pdf"
+  },
+  {
+   "id": "activity-7-01",
+   "titleAr": "رحلة البذرة",
+   "titleEn": "Seed diary",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "الملاحظة العلمية",
+   "skillEn": "Observation",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-01.pdf",
+   "pdfEn": "/print/en/activity-7-01.pdf"
+  },
+  {
+   "id": "activity-7-02",
+   "titleAr": "نقود المكتبة",
+   "titleEn": "Bookshop budget",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "التعامل بالنقود",
+   "skillEn": "Money",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-02.pdf",
+   "pdfEn": "/print/en/activity-7-02.pdf"
+  },
+  {
+   "id": "activity-7-03",
+   "titleAr": "رسالة من الشاطئ",
+   "titleEn": "Beach detectives",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "قراءة واستدلال",
+   "skillEn": "Reading clues",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-03.pdf",
+   "pdfEn": "/print/en/activity-7-03.pdf"
+  },
+  {
+   "id": "activity-7-04",
+   "titleAr": "خريطة الكنز",
+   "titleEn": "Treasure map",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "الاتجاهات",
+   "skillEn": "Directions",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-04.pdf",
+   "pdfEn": "/print/en/activity-7-04.pdf"
+  },
+  {
+   "id": "activity-7-05",
+   "titleAr": "بداية الحكاية",
+   "titleEn": "Story workshop",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "التعبير الكتابي",
+   "skillEn": "Creative writing",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-05.pdf",
+   "pdfEn": "/print/en/activity-7-05.pdf"
+  },
+  {
+   "id": "activity-7-06",
+   "titleAr": "ساعة القطار",
+   "titleEn": "Train times",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "قراءة الوقت",
+   "skillEn": "Time",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-06.pdf",
+   "pdfEn": "/print/en/activity-7-06.pdf"
+  },
+  {
+   "id": "activity-7-07",
+   "titleAr": "مطعم العصافير",
+   "titleEn": "Bird café",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "المجموعات المتساوية",
+   "skillEn": "Equal groups",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-07.pdf",
+   "pdfEn": "/print/en/activity-7-07.pdf"
+  },
+  {
+   "id": "activity-7-08",
+   "titleAr": "مواد من حولنا",
+   "titleEn": "Everyday materials",
+   "ageMin": 7,
+   "ageMax": 8,
+   "ages": [
+    7
+   ],
+   "skillAr": "خواص المواد",
+   "skillEn": "Materials",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-7-08.pdf",
+   "pdfEn": "/print/en/activity-7-08.pdf"
+  },
+  {
+   "id": "activity-9-01",
+   "titleAr": "ماء الحديقة",
+   "titleEn": "Garden water",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "مسائل متعددة الخطوات",
+   "skillEn": "Multi-step reasoning",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-01.pdf",
+   "pdfEn": "/print/en/activity-9-01.pdf"
+  },
+  {
+   "id": "activity-9-02",
+   "titleAr": "نشرة الطقس",
+   "titleEn": "Weather desk",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "تحليل البيانات",
+   "skillEn": "Data analysis",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-02.pdf",
+   "pdfEn": "/print/en/activity-9-02.pdf"
+  },
+  {
+   "id": "activity-9-03",
+   "titleAr": "الظل المتنقل",
+   "titleEn": "Moving shadows",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "تصميم تجربة",
+   "skillEn": "Experiment design",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-03.pdf",
+   "pdfEn": "/print/en/activity-9-03.pdf"
+  },
+  {
+   "id": "activity-9-04",
+   "titleAr": "خبر أم رأي؟",
+   "titleEn": "Fact or opinion?",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "التفكير النقدي",
+   "skillEn": "Critical thinking",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-04.pdf",
+   "pdfEn": "/print/en/activity-9-04.pdf"
+  },
+  {
+   "id": "activity-9-05",
+   "titleAr": "حديقة على الورق",
+   "titleEn": "Garden architect",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "المساحة والمحيط",
+   "skillEn": "Area and perimeter",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-05.pdf",
+   "pdfEn": "/print/en/activity-9-05.pdf"
+  },
+  {
+   "id": "activity-9-06",
+   "titleAr": "بريد من المستقبل",
+   "titleEn": "Future mail",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "الكتابة الإقناعية",
+   "skillEn": "Persuasive writing",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-06.pdf",
+   "pdfEn": "/print/en/activity-9-06.pdf"
+  },
+  {
+   "id": "activity-9-07",
+   "titleAr": "شفرة الروبوت",
+   "titleEn": "Robot code",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "التفكير الحاسوبي",
+   "skillEn": "Computational thinking",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-07.pdf",
+   "pdfEn": "/print/en/activity-9-07.pdf"
+  },
+  {
+   "id": "activity-9-08",
+   "titleAr": "فرز النفايات",
+   "titleEn": "Waste audit",
+   "ageMin": 9,
+   "ageMax": 10,
+   "ages": [
+    9
+   ],
+   "skillAr": "النسب والاستدامة",
+   "skillEn": "Ratios and sustainability",
+   "pageAr": null,
+   "pageEn": null,
+   "questions": 4,
+   "noteAr": "٤ أنشطة · A4",
+   "noteEn": "4 tasks · A4",
+   "pdfAr": "/print/ar/activity-9-08.pdf",
+   "pdfEn": "/print/en/activity-9-08.pdf"
   }
  ]
 }

@@ -96,5 +96,5 @@ assert not any(path.startswith(('/books/','/en/books/')) for path in pack['files
 for prefix, expected_href in (('', SITE+'/books/'), ('en/', SITE+'/en/books/')):
     family=Page((R/(prefix+'app/family/index.html')).read_text())
     assert any(t == 'a' and a.get('href') == expected_href and 'data-parent-social' in a for t,a in family.tags)
-    assert any(t == 'script' and a.get('src') == '/assets/parent-social.js' for t,a in family.tags)
-print(f'PASS: {len(books)} catalog books; generated AR/EN pages, filters, sitemap, parent gate and {len(expected_samples)} short PDF sample(s).')
+    assert any(t == 'script' and a.get('src','').split('?')[0] == '/assets/parent-social.js' for t,a in family.tags)
+print(f'PASS: {len(books)} catalog books; generated AR/EN pages, filters, sitemap, family links and {len(expected_samples)} short PDF sample(s).')
