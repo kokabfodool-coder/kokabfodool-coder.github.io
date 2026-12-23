@@ -203,9 +203,17 @@ const root='http://127.0.0.1:8714';
  await native.locator('[data-v5-external*="tiktok"]').click();
  await native.waitForURL(/external.*tiktok/);
  await native.goto(root+'/app/family/');
- const gatedBookLink=native.locator('[data-parent-social][href*="books"]');
- assert.equal(await gatedBookLink.count(),1);
- assert.match(await gatedBookLink.getAttribute('href'),/^\/play-app\/external\/?\?url=https%3A%2F%2Fkokabfodool\.com%2Fbooks%2F$/);
- console.log('PASS TikTok and book library native gate handoff');
+ for(const lang of ['', '/en']){
+  await native.goto(root+lang+'/app/family/');
+  const bookLink=native.locator('#family-books a[data-parent-social]');
+  assert.equal(await bookLink.getAttribute('href'),lang+'/play-app/#v5-books');
+  await bookLink.click();
+  await native.locator('.family-volume').first().waitFor();
+  assert.equal(new URL(native.url()).hash,'#v5-books');
+  await native.locator('.family-volume').first().click();
+  await native.locator('.family-sample').first().waitFor();
+  assert.equal(new URL(native.url()).pathname,lang+'/play-app/');
+ }
+ console.log('PASS TikTok handoff and embedded Arabic and English book navigation');
  } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.kill());
