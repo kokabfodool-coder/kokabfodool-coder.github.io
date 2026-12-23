@@ -473,3 +473,8 @@ html.playing-round #main .game-shell[data-voyage] .game-sound-bar{
 }
 #main [data-voyage] .game-board .game-feedback[data-state=correct]{font-weight:800}
 #main [data-voyage] .game-board .game-feedback[data-state=wrong]{font-weight:800}
+/* In an RTL layout a neutral less-than glyph can be mirrored to greater-than.
+   Isolate numeric answers, keeping the grid and instruction order unchanged. */
+#main [data-voyage=counting] .game-options .game-option:not(.game-picture-choice){
+  direction:ltr;unicode-bidi:isolate
+}

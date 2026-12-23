@@ -100,7 +100,7 @@ for attempt in range(15):
             # Some WebView versions omit the book subtree after returning from
             # the zoom dialog. Request keyboard focus to refresh accessibility.
             # Still require the exact page number and the real Next control.
-            if label in ('1/8', '2/8') and attempt in (1, 4, 7, 10) and normalize('كل القصص') in visible:
+            if label in ('1/8', '2/8') and attempt in (1, 4, 7, 10) and any(normalize('مدينة الطاقة النظيفة') in v for v in visible):
                 subprocess.run(['adb','shell','input','keyevent','KEYCODE_TAB'],check=True)
                 time.sleep(.5)
                 continue
@@ -205,7 +205,25 @@ adb exec-out screencap -p > build/play-device/android-offline-garden.png
 find_label 'كل القصص' yes
 adb shell input swipe 385 1090 385 490 300
 find_label 'رحلة إلى مدينة الطاقة النظيفة' yes
-find_label '1/8' no
+if ! find_label '1/8' no; then
+  # Isolate a stale WebView accessibility tree after the zoom dialog.
+  # Only retry if the expected story loaded and the reader subtree is absent.
+  python3 - <<'PYRETRY'
+import xml.etree.ElementTree as ET
+tree = ET.parse('build/play-device/android-failure.xml')
+captions = ' '.join(n.get(k,'') for n in tree.iter() for k in ('text','content-desc'))
+if 'مدينة الطاقة النظيفة' not in captions or 'التالي' in captions or '/8' in captions:
+    raise SystemExit('Unexpected story or page state')
+PYRETRY
+  echo "Retrying clean energy from a cold start after an incomplete UI dump"
+  for file in build/play-device/android-failure*; do mv "$file" "${file/failure/reader-first-dump}"; done
+  adb shell am force-stop "$package"
+  adb shell am start -W -n "$activity"
+  find_label 'الحكايات' yes
+  adb shell input swipe 385 1090 385 490 300
+  find_label 'رحلة إلى مدينة الطاقة النظيفة' yes
+  find_label '1/8' no
+fi
 find_label 'التالي' yes
 find_label '2/8' no
 adb exec-out screencap -p > build/play-device/android-offline-clean-energy.png

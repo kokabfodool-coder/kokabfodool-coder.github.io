@@ -75,6 +75,23 @@ async function extras(b){
   assert.equal(await maths.locator('.game-cue .new-picture').evaluate(el=>getComputedStyle(el).direction),'ltr');
   await take(maths,'subtraction');
   await maths.close();
+  const compare=await open(b,'counting',390,844,'',true,{scores:Array(10).fill(3)});
+  await compare.locator('[data-age-path="6-7"]').click();
+  await compare.locator('[data-level-number="11"]').click();
+  await check(compare,'comparison');
+  for(let i=0;i<8;i++){
+    const text=await compare.locator('.extra-cue').innerText();
+    const [a,b]=text.split('?').map(Number);
+    assert(Number.isFinite(a)&&Number.isFinite(b));
+    const sign=a<b?'<':a>b?'>':'=';
+    const option=compare.locator('.game-options .game-option').filter({hasText:new RegExp('^'+sign+'$')});
+    assert.equal(await option.evaluate(n=>getComputedStyle(n).direction),'ltr');
+    await option.click();
+    assert.equal(await option.getAttribute('data-state'),'correct');
+    if(!i)await take(compare,'comparison');
+    if(i<7)await compare.locator('[data-next]').click();
+  }
+  await compare.close();
   const appended=await open(b,'counting',390,844,'',true,{scores:Array(31).fill(3)});
   await appended.locator('[data-age-path="3-5"]').click();
   await appended.waitForSelector('.voyage-leg[data-view=sea]');
