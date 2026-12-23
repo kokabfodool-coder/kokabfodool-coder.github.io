@@ -23,3 +23,36 @@ jobs:
           name: Game-screens
           path: build/worlds-v7
           retention-days: 5
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build a separate test install without changing the Play app or its saved data
+        run: |
+          set -euo pipefail
+          sed -i "s/applicationId 'kokab.fodool'/applicationId 'kokab.fodool.preview7'/" android-app/build.gradle
+          sed -i 's/android:label="@string\/app_name"/android:label="فضول V7 تجريبي"/' android-app/play/AndroidManifest.xml
+          gradle -p android-app --no-daemon assembleDebug
+          cp build/play-gradle/outputs/apk/debug/*.apk Fudool-V7-Preview.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify Fudool-V7-Preview.apk
+          "$tools/aapt" dump badging Fudool-V7-Preview.apk > preview-info.txt
+          grep -F "package: name='kokab.fodool.preview7'" preview-info.txt
+          grep -F 'فضول V7 تجريبي' preview-info.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fudool-V7-Preview
+          path: Fudool-V7-Preview.apk
+          retention-days: 5

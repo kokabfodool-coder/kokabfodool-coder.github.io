@@ -60,6 +60,28 @@ async function extras(b){
   assert.equal(sizes.at(-1).view,'sea');
   await take(page,'sea');
   await page.close();
+  // Preserve mathematical order in RTL and honour non-contiguous appended levels.
+  const maths=await open(b,'grand-challenge',390,844,'',true,{scores:Array(7).fill(3)});
+  await maths.locator('[data-level-number="8"]').click();
+  await check(maths,'subtraction');
+  assert.equal(await maths.locator('.game-cue .new-picture').evaluate(el=>getComputedStyle(el).direction),'ltr');
+  await take(maths,'subtraction');
+  await maths.close();
+  const appended=await open(b,'counting',390,844,'',true,{scores:Array(31).fill(3)});
+  await appended.locator('[data-age-path="3-5"]').click();
+  await appended.waitForSelector('.voyage-leg[data-view=sea]');
+  await appended.locator('[data-level-number="32"]').click();
+  await check(appended,'appended');
+  assert.equal(sizes.at(-1).view,'sea');
+  await appended.close();
+  const workshop=await open(b,'word-factory',390,844,'',true,{scores:Array(15).fill(3)});
+  await workshop.locator('[data-level-number="16"]').scrollIntoViewIfNeeded();
+  await take(workshop,'orbit-map');
+  await workshop.locator('[data-level-number="16"]').click();
+  await check(workshop,'orbit');
+  assert.equal(sizes.at(-1).view,'orbit');
+  await take(workshop,'orbit');
+  await workshop.close();
   const r=await open(b,id,390,844,'',true,{scores:[],checkpoints:{0:{round:11,mistakes:0}}});
   await r.locator('[data-path-play]').click();
   const answer=await r.locator('#drive-data').evaluate(n=>JSON.parse(n.textContent).levels[0].rounds[11].vowel);

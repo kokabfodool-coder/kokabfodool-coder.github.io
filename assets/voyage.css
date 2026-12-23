@@ -93,7 +93,7 @@ html.fudool-android-shell #main [data-voyage] .game-board[data-level-map] .game-
 }
 /* Separate the panorama from instructional content. No clue can be inferred from an option style. */
 html.playing-round #main [data-voyage].game-shell{
-  background:linear-gradient(180deg,var(--deep),var(--accent) 40%,transparent 77%),var(--view) center bottom / 100% 50% no-repeat,var(--accent)
+  background:linear-gradient(180deg,var(--deep),var(--accent) 46%,var(--deep))
 }
 html.playing-round #main [data-voyage] .game-board:not([hidden]){
   border-radius:24px;background:linear-gradient(175deg,#fff,var(--light));color:var(--ink);
@@ -381,27 +381,42 @@ html.playing-round #main .game-shell[data-voyage]::after{
   content:"";position:absolute;pointer-events:none;bottom:0;inset-inline:0;z-index:0;
   height:var(--floor,0);max-height:57dvh;opacity:.99;
   background:linear-gradient(180deg,var(--accent),transparent 35%),var(--scene) 50% 51%/cover no-repeat;
-  mask-image:linear-gradient(transparent,#000 31%);border:0;transform:none;
+  mask-image:linear-gradient(transparent,#000 22%);border:0;transform:none;
 }
 html.playing-round #main [data-voyage]:is([data-voyage=robo-lab],[data-voyage=code-robo])::after{
   background:var(--sticker) 29% 76% / auto min(78%,26dvh) no-repeat,
      linear-gradient(180deg,var(--accent),transparent 47%),var(--scene) center 55%/cover no-repeat
 }
-html.playing-round #main [data-voyage]:is([data-voyage=counting],[data-voyage=sound-quiz],[data-voyage=memory],[data-voyage=healthy-hero],[data-voyage=world-mishaal])::after{
+html.playing-round #main [data-voyage]:is([data-voyage=healthy-hero],[data-voyage=world-mishaal])::after{
   background:var(--sticker) center 68% / auto min(55%,16dvh) no-repeat,
-    radial-gradient(ellipse 30% 6% at 50% 82%,#07263555,transparent)
+    radial-gradient(ellipse 30% 6% at 50% 82%,#07263555,transparent),var(--view) center / 100% 100% no-repeat
 }
 html.playing-round #main [data-voyage=space-journey]{background:linear-gradient(#141746,#362e75 59%,#695998)}
 html.playing-round #main [data-voyage=space-journey]::after{
   background:var(--scene) center/cover no-repeat
 }
 html.playing-round #main [data-voyage=vowel-drive]::after{
-  background:var(--scene) center 34%/cover no-repeat
+  background:var(--scene) center 26%/cover no-repeat
 }
 html.playing-round #main [data-voyage=english-abc]::after{
   background:var(--scene) center/cover no-repeat
 }
+/* No decorative stars or extra countable objects alongside counting prompts. */
+html.playing-round #main [data-voyage=counting]::after{
+  background:radial-gradient(ellipse 90% 78% at 100% 105%,#ffca6e 0 50%,transparent 51%),
+    radial-gradient(ellipse 100% 80% at 5% 115%,#e8843f 0 66%,transparent 67%),
+    linear-gradient(180deg,#a14e12,#ffb662)
+}
+#main [data-voyage=counting] .game-board>.game-progress::before{display:none}
 #main [data-voyage] .game-board:not([hidden]){z-index:1}
+#main [data-voyage] .game-board .game-progress::before{background-color:#fff}
+html.playing-round #main .game-shell[data-voyage=memory]::after,
+html.playing-round #main .game-shell[data-voyage=sound-quiz]::after{background:var(--view) center/100% 100% no-repeat}
+#main [data-voyage] .game-board>.game-progress{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+  #main [data-voyage] .game-board:has(.game-feedback[data-state=correct])>.game-progress::before{animation:v7-wave .6s ease-out}
+  #main [data-voyage] .game-board:has(.game-feedback[data-state=wrong])>.game-progress::before{animation:v7-guide .5s ease-out}
+}
 #main [data-voyage=robo-lab] .game-cue>.extra-cue.has-fudool-art{
   display:grid;place-items:center;aspect-ratio:1;width:clamp(99px,30vw,143px);height:auto;
   min-width:0;box-sizing:border-box;padding:6px
@@ -444,3 +459,11 @@ html.playing-round #main [data-voyage=english-abc]::after{
   #main [data-voyage=word-factory] .factory-picture.new-picture{width:80px;height:80px}
   #main [data-voyage=word-factory] .factory-header{padding:3px}
 }
+
+html.playing-round #main .game-shell[data-voyage] .game-sound-bar{
+  background:linear-gradient(90deg, var(--deep) 0%, transparent 28%, transparent 72%,var(--deep) 100%),
+    linear-gradient(#15224533,#0c1d4e30),var(--view) 50% 42% / 100% 280% no-repeat;
+  border-bottom:2px solid #ffffff4d
+}
+#main [data-voyage] .game-board .game-feedback[data-state=correct]{font-weight:800}
+#main [data-voyage] .game-board .game-feedback[data-state=wrong]{font-weight:800}
