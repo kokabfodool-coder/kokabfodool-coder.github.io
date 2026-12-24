@@ -583,6 +583,13 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/english-fun/video-46576543485f6768504b77/",
+            "image": "/assets/channel/FWeCH_ghPKw.jpg",
+            "title": "⭐ H is for House! 🏠 | تعلّم حرف H بالإنجليزية مع لُمعة | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/FWeCH_ghPKw",
+            "category": "letters"
+          },
+          {
             "route": "/series/english-fun/video-7448435977594f667a7a77/",
             "image": "/assets/channel/tHCYwYOfzzw.jpg",
             "title": "⭐ Learn Letter G with Lumaa! 🍇 G is for Grapes | English Alphabet for Kids",
@@ -692,6 +699,13 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/english-fun/video-46576543485f6768504b77/",
+            "image": "/assets/channel/FWeCH_ghPKw.jpg",
+            "title": "⭐ H is for House! 🏠 | تعلّم حرف H بالإنجليزية مع لُمعة | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/FWeCH_ghPKw",
+            "category": "letters"
+          },
           {
             "route": "/en/series/english-fun/video-7448435977594f667a7a77/",
             "image": "/assets/channel/tHCYwYOfzzw.jpg",
@@ -1120,6 +1134,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/guess/video-59394a416f6a4d6e6d3163/",
+            "image": "/assets/channel/Y9JAojMnm1c.jpg",
+            "title": "🧲 أيّ المفتاحين سيقفز؟ 🔑🤔 | خمّن مع فضّول! | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/Y9JAojMnm1c"
+          },
+          {
             "route": "/series/guess/video-5331354161357a4e6e7055/",
             "image": "/assets/channel/S15Aa5zNnpU.jpg",
             "title": "من ينام وعينه مفتوحة؟ 😲 | خمّن مع فضّول",
@@ -1250,6 +1270,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/guess/video-59394a416f6a4d6e6d3163/",
+            "image": "/assets/channel/Y9JAojMnm1c.jpg",
+            "title": "🧲 أيّ المفتاحين سيقفز؟ 🔑🤔 | خمّن مع فضّول! | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/Y9JAojMnm1c"
+          },
           {
             "route": "/en/series/guess/video-5331354161357a4e6e7055/",
             "image": "/assets/channel/S15Aa5zNnpU.jpg",
@@ -1791,9 +1817,9 @@
     }
   ],
   "latest": [
+    "FWeCH_ghPKw",
+    "Y9JAojMnm1c",
     "jlJRoDuBF9Y",
-    "pUTS4gnq0pM",
-    "IzTa0uXJJeY",
-    "wkMheI8jACo"
+    "pUTS4gnq0pM"
   ]
 }
