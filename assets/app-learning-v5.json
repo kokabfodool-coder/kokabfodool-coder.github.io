@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-4e42583374546a6f397151/",
+            "image": "/assets/channel/NBX3tTjo9qQ.jpg",
+            "title": "حرف الذال بالضمة ذُ 🌽 ذُرَةٌ | تعليم الحروف العربية للأطفال مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/NBX3tTjo9qQ"
+          },
+          {
             "route": "/series/arabic-letters/video-6a6c4a526f447542463959/",
             "image": "/assets/channel/jlJRoDuBF9Y.jpg",
             "title": "دُ… دُبٌّ! 🐻🍯 تعلّم حرف الدال بالضمة مع لُمعة ⭐ | كوكب فضول",
@@ -231,6 +237,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-4e42583374546a6f397151/",
+            "image": "/assets/channel/NBX3tTjo9qQ.jpg",
+            "title": "حرف الذال بالضمة ذُ 🌽 ذُرَةٌ | تعليم الحروف العربية للأطفال مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/NBX3tTjo9qQ"
+          },
           {
             "route": "/en/series/arabic-letters/video-6a6c4a526f447542463959/",
             "image": "/assets/channel/jlJRoDuBF9Y.jpg",
@@ -1817,9 +1829,9 @@
     }
   ],
   "latest": [
+    "NBX3tTjo9qQ",
     "FWeCH_ghPKw",
     "Y9JAojMnm1c",
-    "jlJRoDuBF9Y",
-    "pUTS4gnq0pM"
+    "jlJRoDuBF9Y"
   ]
 }
