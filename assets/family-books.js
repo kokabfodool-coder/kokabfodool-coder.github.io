@@ -6,7 +6,7 @@ function countBook(book,source){
   }catch{}
 }
 function registerBook(a,id,src){
-  const key={'72-space-maze-missions':'space','72-dinosaur-puzzle-missions':'dino','72-ocean-puzzle-missions':'ocean','72-jungle-puzzle-missions':'jungle'}[id];
+  const key=/^[a-z0-9-]{1,90}$/.test(id)&&id;
   if(!key)return;
   const track=e=>{if(e.type==='click'||e.button===1)countBook(key,src)};
   a.addEventListener('click',track);a.addEventListener('auxclick',track);
@@ -56,9 +56,10 @@ function registerBook(a,id,src){
       }
       part.append(pages,node('h2','',tr('فكرة للأهل والمعلمين','A tip for families')),node('p','family-lead',label(b.parentTip)));
       if (b.amazonUrl && /^https:\/\/(?:www\.)?amazon\.(?:com|ae|co\.uk|sa|ca)\/dp\/[A-Z0-9]{10}\/?$/.test(b.amazonUrl)){
-        const target=({"https://www.amazon.com/dp/B0HXMSXK87":"https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_AB9700FD2E6463F1BDB64E3322779A63_afap_abs&ref_=aa_maas&tag=maas","https://www.amazon.com/dp/B0HXMT9JJG":"https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_8D08E0848CCFF026921AF82DFCDA2683_afap_abs&ref_=aa_maas&tag=maas"})[b.amazonUrl]||b.amazonUrl;
-        const dest=native?'/play-app/external/?url='+encodeURIComponent(target):target;
-        const buyBook=link(dest,tr('الكتاب الورقي على أمازون','Paperback on Amazon'),'family-sample');registerBook(buyBook,b.id,'app');part.append(buyBook);
+        const tag=b.attribution?.site||'';
+        const target=tag.startsWith(b.amazonUrl+'?')&&/^\?maas=maas_adg_[0-9A-F]{32}_afap_abs&ref_=aa_maas&tag=maas$/.test(tag.slice(b.amazonUrl.length))?tag:b.amazonUrl;
+        const dest=native?'/play-app/external/?url='+encodeURIComponent(b.amazonUrl):target;
+        const buyBook=link(dest,tr('الكتاب الورقي على أمازون','Paperback on Amazon'),'family-sample');if(!native)registerBook(buyBook,b.trackingKey||b.id,'site');part.append(buyBook);
       }
     }
     root.replaceChildren(part);
