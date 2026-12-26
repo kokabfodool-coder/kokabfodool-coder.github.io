@@ -6,30 +6,31 @@ function countBook(book,source){
   }catch{}
 }
 
-const [b,s]=(new URLSearchParams(location.search).get('ref')||location.hash.slice(1)).split('-');
-const asin={space:'B0HXMSXK87',dino:'B0HXMT9JJG'}[b];
-if(/^(space|dino)$/.test(b)&&['facebook','instagram','youtube','site','app'].includes(s)){
- const go=document.querySelector('#go');
- const destinations={
-  "space": {
-    "app": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_AB9700FD2E6463F1BDB64E3322779A63_afap_abs&ref_=aa_maas&tag=maas",
-    "instagram": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_8C5D9AC73326DC350A54285D26A71055_afap_abs&ref_=aa_maas&tag=maas",
-    "site": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_5B8BDABBC4DD47E4324AD1C6F43BA6D1_afap_abs&ref_=aa_maas&tag=maas",
-    "facebook": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_0DE8104B9BA6193438E88007174C6721_afap_abs&ref_=aa_maas&tag=maas",
-    "youtube": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_7F3680B9A694E47B9F0CF419FEFE79B1_afap_abs&ref_=aa_maas&tag=maas"
-  },
-  "dino": {
-    "instagram": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_1B4D145F61939F067A64A3CDA8E3B2B2_afap_abs&ref_=aa_maas&tag=maas",
-    "site": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_B907FFDB06E3866859966C1800300EA2_afap_abs&ref_=aa_maas&tag=maas",
-    "app": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_8D08E0848CCFF026921AF82DFCDA2683_afap_abs&ref_=aa_maas&tag=maas",
-    "youtube": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_1B9A6FF2CFDF310D5FFBD9BBCD6A6EC3_afap_abs&ref_=aa_maas&tag=maas",
-    "facebook": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_F2463C7EBA898FA49CDF9C1DC11C7466_afap_abs&ref_=aa_maas&tag=maas"
+
+(async()=>{
+ const params=new URLSearchParams(location.search);
+ const ref=/^([a-z0-9-]{1,90})-(facebook|instagram|youtube|site|app)$/.exec(params.get('ref')||location.hash.slice(1));
+ const asin=params.get('asin');
+ if(!ref&&!/^[A-Z0-9]{10}$/.test(asin||''))return;
+ const source=ref?ref[2]:'app';
+ const go=document.querySelector('#go'),msg=document.querySelector('#msg');
+ msg.textContent='جارٍ فتح الكتاب…';
+ try{
+  const r=await fetch('/books/catalog.json',{cache:'no-store',credentials:'omit'});
+  if(!r.ok)throw Error();
+  const {books}=await r.json();
+  const book=books.find(x=>ref?(x.trackingKey||x.id)===ref[1]:x.asin===asin);
+  if(!book||!/^https:\/\/www\.amazon\.(com|co\.uk|ca|com\.au|de|fr|ae|sa)\/dp\/[A-Z0-9]{10}\/?$/.test(book.amazonUrl)||!book.amazonUrl.split('/').includes(book.asin))throw Error();
+  const url=book.amazonUrl,tag=book.attribution?.[source]||'';
+  go.href=tag.startsWith(url+'?')&&/^\?maas=maas_adg_[0-9A-F]{32}_afap_abs&ref_=aa_maas&tag=maas$/.test(tag.slice(url.length))?tag:url;
+  go.textContent='فتح الكتاب على أمازون';
+  msg.textContent=book.title.ar||book.title.en;
+  function launch(){
+   if(document.visibilityState!=='visible')return;
+   document.removeEventListener('visibilitychange',launch);
+   countBook(book.trackingKey||book.id,source);location.replace(go.href);
   }
-};
- go.href=destinations[b][s];
- go.textContent='فتح الكتاب على أمازون';
- document.querySelector('#msg').textContent=b==='space'?'🚀 مغامرات الفضاء':'🦖 عالم الديناصورات';
- function launch(){if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',launch);countBook(b,s);location.replace(go.href)}
- document.addEventListener('visibilitychange',launch);launch();
-}
+  document.addEventListener('visibilitychange',launch);launch();
+ }catch{msg.textContent='تعذّر فتح الكتاب. أعد المحاولة أو افتح المكتبة.'}
+})();
 </script></html>
