@@ -10,7 +10,23 @@ const [b,s]=(new URLSearchParams(location.search).get('ref')||location.hash.slic
 const asin={space:'B0HXMSXK87',dino:'B0HXMT9JJG'}[b];
 if(/^(space|dino)$/.test(b)&&['facebook','instagram','youtube','site','app'].includes(s)){
  const go=document.querySelector('#go');
- go.href='https://www.amazon.com/dp/'+asin;
+ const destinations={
+  "space": {
+    "app": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_AB9700FD2E6463F1BDB64E3322779A63_afap_abs&ref_=aa_maas&tag=maas",
+    "instagram": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_8C5D9AC73326DC350A54285D26A71055_afap_abs&ref_=aa_maas&tag=maas",
+    "site": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_5B8BDABBC4DD47E4324AD1C6F43BA6D1_afap_abs&ref_=aa_maas&tag=maas",
+    "facebook": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_0DE8104B9BA6193438E88007174C6721_afap_abs&ref_=aa_maas&tag=maas",
+    "youtube": "https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_7F3680B9A694E47B9F0CF419FEFE79B1_afap_abs&ref_=aa_maas&tag=maas"
+  },
+  "dino": {
+    "instagram": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_1B4D145F61939F067A64A3CDA8E3B2B2_afap_abs&ref_=aa_maas&tag=maas",
+    "site": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_B907FFDB06E3866859966C1800300EA2_afap_abs&ref_=aa_maas&tag=maas",
+    "app": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_8D08E0848CCFF026921AF82DFCDA2683_afap_abs&ref_=aa_maas&tag=maas",
+    "youtube": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_1B9A6FF2CFDF310D5FFBD9BBCD6A6EC3_afap_abs&ref_=aa_maas&tag=maas",
+    "facebook": "https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_F2463C7EBA898FA49CDF9C1DC11C7466_afap_abs&ref_=aa_maas&tag=maas"
+  }
+};
+ go.href=destinations[b][s];
  go.textContent='فتح الكتاب على أمازون';
  document.querySelector('#msg').textContent=b==='space'?'🚀 مغامرات الفضاء':'🦖 عالم الديناصورات';
  function launch(){if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',launch);countBook(b,s);location.replace(go.href)}
