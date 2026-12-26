@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>كتب كوكب فضول | Amazon</title><style>body{background:#10134c;color:white;text-align:center;font:20px system-ui;padding:16vh 5%}a{display:inline-block;padding:14px 24px;color:#10134c;background:#ffd651;border-radius:40px;font-weight:bold;text-decoration:none}</style><h1>كتب كوكب فضول</h1><p id="msg">اختر مغامرتك</p><a href="/books/" id="go">مكتبة الكتب</a><script>
+function countBook(book,source){
+  try{
+    const endpoint='https://kokabfodool-clicks.onrender.com/click/'+book+'/'+source;
+    if(!navigator.sendBeacon?.(endpoint,'1'))fetch(endpoint,{method:'POST',body:'1',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+  }catch{}
+}
+
+const [b,s]=(new URLSearchParams(location.search).get('ref')||location.hash.slice(1)).split('-');
+const asin={space:'B0HXMSXK87',dino:'B0HXMT9JJG'}[b];
+if(/^(space|dino)$/.test(b)&&['facebook','instagram','youtube','site','app'].includes(s)){
+ const go=document.querySelector('#go');
+ go.href='https://www.amazon.com/dp/'+asin;
+ go.textContent='فتح الكتاب على أمازون';
+ document.querySelector('#msg').textContent=b==='space'?'🚀 مغامرات الفضاء':'🦖 عالم الديناصورات';
+ function launch(){if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',launch);countBook(b,s);location.replace(go.href)}
+ document.addEventListener('visibilitychange',launch);launch();
+}
+</script></html>
