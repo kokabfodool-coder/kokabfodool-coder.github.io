@@ -1,0 +1,25 @@
+<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>نقرات الكتب | كوكب فضول</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:830px;background:#f1f5fc;color:#17204a;font:16px/1.7 system-ui;padding:18px}header{background:linear-gradient(120deg,#121549,#39329a);padding:23px;border-radius:20px;color:white}h1,h2,p{margin:5px 0}h1{font-size:26px}h2{font-size:19px}section,form{background:white;border-radius:16px;padding:18px;margin:14px 0}input,button,select{font:inherit;border:1px solid #ccd3ee;border-radius:12px;background:white;padding:9px;max-width:100%;margin:4px 0}button{background:#3734a2;color:white;cursor:pointer;padding:9px 18px}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:10px 2px;border-bottom:1px solid #e1e7f1}th:first-child,td:first-child{text-align:right}tr:last-child{color:#3231a2;font-weight:bold}a{color:#3135b0}small{color:#566585}header b{color:#6fffea}#notice{color:#8a3806}summary{cursor:pointer}#links div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px}#links input{flex:1;min-width:100px;font-size:13px}</style>
+<header><b>كوكب فضول ✦ مكتبة الكتب</b><h1>النقرات إلى أمازون</h1>النقرات المسجّلة بتوقيت الإمارات، وقد يتكرر الزائر الواحد.</header>
+<form id="login"><input id="pass" dir="ltr" type="password" required placeholder="رمز الاطّلاع" aria-label="رمز الاطّلاع" autocomplete="current-password"> <button>عرض الإحصائيات</button> <select id="period" aria-label="الفترة"><option value="0">منذ بدء التتبع</option><option value="1">اليوم</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option></select><p id="notice" role="status"></p></form>
+<main hidden><section><h2 id="total"></h2><table><thead><tr><th>المصدر</th><th>🚀 الفضاء</th><th>🦖 الديناصورات</th><th>الكل</th></tr></thead><tbody id="rows"></tbody></table></section><section><h2>حسب اليوم</h2><table><thead><tr><th>التاريخ</th><th>الفضاء</th><th>الديناصورات</th><th>المجموع</th></tr></thead><tbody id="days"></tbody></table></section></main>
+<section><h2>روابط الحملات</h2><small>انسخ الرابط المناسب لكل منشور. فتح الرابط يحسب نقرة.</small><div id="links"></div></section>
+<section><a href="https://kdpreports.amazon.com/orders">الطلبات في KDP ↗</a> · <a href="https://kdpreports.amazon.com/royalties">العوائد ↗</a><p>هذه الأرقام تقيس الضغط على أزرار الشراء وفتح روابط الحملات. لا تشمل الزيارات المباشرة داخل أمازون.</p><details><summary>فحص الاتصال</summary><button id="test">إرسال نقرة اختبار مستبعدة</button><span id="result"></span></details></section>
+<script>
+const $=s=>document.querySelector(s),base='https://kokabfodool-clicks.onrender.com/',sources={facebook:'فيسبوك',instagram:'إنستغرام',youtube:'يوتيوب',site:'الموقع',app:'التطبيق'};
+let data=[];
+for(const [b,name] of Object.entries({space:'🚀 الفضاء',dino:'🦖 الديناصورات'})){
+const box=document.createElement('details');box.innerHTML='<summary>'+name+'</summary>';
+for(const [s,label] of Object.entries(sources)){
+const line=document.createElement('div');line.innerHTML=label+' <input dir="ltr" readonly aria-label="'+label+'" value="https://kokabfodool.com/books/go/?ref='+b+'-'+s+'"><button>نسخ</button>';
+const btn=line.querySelector('button'),input=line.querySelector('input');btn.onclick=async()=>{input.select();try{await navigator.clipboard.writeText(input.value);btn.textContent='تم النسخ'}catch{btn.textContent='انسخ يدويًا'}};box.append(line)}
+$('#links').append(box)}
+function paint(){const n=+$('#period').value,items=data.filter(x=>!n||x.age<n);
+function row(label,arr){const sum=b=>arr.reduce((v,x)=>v+(x.book===b?x.n:0),0),a=sum('space'),b=sum('dino');return '<tr><td>'+label+'</td><td>'+a+'</td><td>'+b+'</td><td>'+(a+b)+'</td></tr>'}
+$('#rows').innerHTML=Object.entries(sources).map(([s,l])=>row(l,items.filter(x=>x.source===s))).join('')+row('المجموع',items);
+$('#days').innerHTML=[...new Set(items.map(i=>i.d))].map(d=>row(d,items.filter(x=>x.d===d))).join('')||'<tr><td colspan="4">لا نقرات في هذه الفترة</td></tr>';
+$('#total').textContent='إجمالي النقرات · '+items.reduce((v,x)=>v+x.n,0);$('main').hidden=false}
+$('#period').onchange=paint;
+$('#login').onsubmit=async e=>{e.preventDefault();$('main').hidden=true;$('#notice').textContent='جارٍ تحديث الأعداد… قد يستغرق الاتصال الأول دقيقة.';try{const r=await fetch(base+'stats',{method:'POST',body:$('#pass').value.trim(),credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error(r.status);data=await r.json();paint();$('#notice').textContent='آخر تحديث '+new Date().toLocaleString('ar-AE',{timeZone:'Asia/Dubai'})}catch(e){$('#notice').textContent=e.message==='401'?'رمز غير صحيح':'تعذر الاتصال، أعد المحاولة'}};
+$('#test').onclick=async()=>{try{const r=await fetch(base+'click/space/test',{method:'POST',body:'1'});$('#result').textContent=r.ok?'تم الاتصال':'تعذر الحفظ'}catch{$('#result').textContent='تعذر الاتصال'}};
+</script></html>
