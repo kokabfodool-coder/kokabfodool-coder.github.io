@@ -162,7 +162,7 @@ function registerBook(a,id,src){
       const safeUrl = validAmazonListing(book);
       if (safeUrl) {
         if (status) status.textContent = isEnglish ? 'Available on Amazon' : 'متوفر على أمازون';
-        for (const link of links) { registerBook(link,book.id,'site'); link.href = safeUrl; link.hidden = false; }
+        for (const link of links) { registerBook(link,book.id,'site'); link.href = ({"https://www.amazon.com/dp/B0HXMSXK87":"https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_5B8BDABBC4DD47E4324AD1C6F43BA6D1_afap_abs&ref_=aa_maas&tag=maas","https://www.amazon.com/dp/B0HXMT9JJG":"https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_B907FFDB06E3866859966C1800300EA2_afap_abs&ref_=aa_maas&tag=maas"})[String(safeUrl)] || safeUrl; link.hidden = false; }
         if (note) note.textContent = isEnglish ? 'Check price, delivery and availability for your country on Amazon.' : 'تحقق من السعر والتوصيل والتوفر لبلدك على أمازون.';
       }
     }
