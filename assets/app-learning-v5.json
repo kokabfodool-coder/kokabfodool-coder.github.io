@@ -1447,6 +1447,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/what-if/video-7a3264624963463934646f/",
+            "image": "/assets/channel/z2dbIcF94do.jpg",
+            "title": "ماذا لو اقترب القمر من الأرض؟ 🌕😱 | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/z2dbIcF94do"
+          },
+          {
             "route": "/series/what-if/video-7055545334676e7130704d/",
             "image": "/assets/channel/pUTS4gnq0pM.jpg",
             "title": "ماذا لو استطعنا رؤية الصوت؟! 😱🔊 كيف يرسم الصوت بالرمل؟ | كوكب فضول 🌍",
@@ -1529,6 +1535,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/what-if/video-7a3264624963463934646f/",
+            "image": "/assets/channel/z2dbIcF94do.jpg",
+            "title": "ماذا لو اقترب القمر من الأرض؟ 🌕😱 | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/z2dbIcF94do"
+          },
           {
             "route": "/en/series/what-if/video-7055545334676e7130704d/",
             "image": "/assets/channel/pUTS4gnq0pM.jpg",
@@ -1853,9 +1865,9 @@
     }
   ],
   "latest": [
+    "z2dbIcF94do",
     "mEcdEEuDTKw",
     "hdu0Vs68uks",
-    "NBX3tTjo9qQ",
-    "FWeCH_ghPKw"
+    "NBX3tTjo9qQ"
   ]
 }
