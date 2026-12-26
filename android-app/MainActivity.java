@@ -184,7 +184,7 @@ public class MainActivity extends Activity {
                         : "You’re leaving Kokab Fodool to open " + destination + ". Do not share a child’s personal information.")
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(ar ? "فتح الرابط" : "Open link",
-                        (dialog, which) -> launchExternalLink(u, ar))
+                        (dialog, which) -> launchExternalLink(paperBook ? Uri.parse("https://kokabfodool.com/books/go/?asin=" + u.getLastPathSegment()) : u, ar))
                 .show();
     }
 
