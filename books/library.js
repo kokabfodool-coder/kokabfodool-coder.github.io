@@ -1,5 +1,18 @@
 // Progressive enhancement only: generated cards remain visible and usable offline.
 (() => {
+function countBook(book,source){
+  try{
+    const endpoint='https://kokabfodool-clicks.onrender.com/click/'+book+'/'+source;
+    if(!navigator.sendBeacon?.(endpoint,'1'))fetch(endpoint,{method:'POST',body:'1',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+  }catch{}
+}
+function registerBook(a,id,src){
+  const key={'72-space-maze-missions':'space','72-dinosaur-puzzle-missions':'dino','72-ocean-puzzle-missions':'ocean','72-jungle-puzzle-missions':'jungle'}[id];
+  if(!key)return;
+  const track=e=>{if(e.type==='click'||e.button===1)countBook(key,src)};
+  a.addEventListener('click',track);a.addEventListener('auxclick',track);
+}
+
   const isEnglish = document.documentElement.lang === 'en';
   const hosts = new Set(['www.amazon.com','www.amazon.co.uk','www.amazon.ca','www.amazon.com.au','www.amazon.de','www.amazon.fr','www.amazon.ae','www.amazon.sa']);
   const cards = [...document.querySelectorAll('.book-card[data-book-id]')];
@@ -149,7 +162,7 @@
       const safeUrl = validAmazonListing(book);
       if (safeUrl) {
         if (status) status.textContent = isEnglish ? 'Available on Amazon' : 'متوفر على أمازون';
-        for (const link of links) { link.href = safeUrl; link.hidden = false; }
+        for (const link of links) { registerBook(link,book.id,'site'); link.href = safeUrl; link.hidden = false; }
         if (note) note.textContent = isEnglish ? 'Check price, delivery and availability for your country on Amazon.' : 'تحقق من السعر والتوصيل والتوفر لبلدك على أمازون.';
       }
     }
