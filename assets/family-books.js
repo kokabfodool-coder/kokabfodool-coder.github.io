@@ -1,4 +1,17 @@
 (() => {
+function countBook(book,source){
+  try{
+    const endpoint='https://kokabfodool-clicks.onrender.com/click/'+book+'/'+source;
+    if(!navigator.sendBeacon?.(endpoint,'1'))fetch(endpoint,{method:'POST',body:'1',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+  }catch{}
+}
+function registerBook(a,id,src){
+  const key={'72-space-maze-missions':'space','72-dinosaur-puzzle-missions':'dino','72-ocean-puzzle-missions':'ocean','72-jungle-puzzle-missions':'jungle'}[id];
+  if(!key)return;
+  const track=e=>{if(e.type==='click'||e.button===1)countBook(key,src)};
+  a.addEventListener('click',track);a.addEventListener('auxclick',track);
+}
+
   const root=document.querySelector('[data-family-books]');
   if(!root)return;
   const ar=document.documentElement.lang==='ar',tr=(x,y)=>ar?x:y;
@@ -44,7 +57,7 @@
       part.append(pages,node('h2','',tr('فكرة للأهل والمعلمين','A tip for families')),node('p','family-lead',label(b.parentTip)));
       if (b.amazonUrl && /^https:\/\/(?:www\.)?amazon\.(?:com|ae|co\.uk|sa|ca)\/dp\/[A-Z0-9]{10}\/?$/.test(b.amazonUrl)){
         const dest=native?'/play-app/external/?url='+encodeURIComponent(b.amazonUrl):b.amazonUrl;
-        part.append(link(dest,tr('الكتاب الورقي على أمازون','Paperback on Amazon'),'family-sample'));
+        const buyBook=link(dest,tr('الكتاب الورقي على أمازون','Paperback on Amazon'),'family-sample');registerBook(buyBook,b.id,'app');part.append(buyBook);
       }
     }
     root.replaceChildren(part);
