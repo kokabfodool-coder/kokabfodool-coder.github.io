@@ -832,6 +832,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-6d45636445457544544b77/",
+            "image": "/assets/channel/mEcdEEuDTKw.jpg",
+            "title": "العلم والصقر 🇦🇪 | اكتشف رموز الإمارات مع المستكشف مشعال | كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=mEcdEEuDTKw"
+          },
+          {
             "route": "/series/mishal/video-7250734d6a377065554345/",
             "image": "/assets/channel/rPsMj7peUCE.jpg",
             "title": "🌿 كيف تنمو الأشجار في ماء البحر المالح؟! 😱 | سرّ أشجار القُرْم مع مشعال 🚀",
@@ -884,6 +890,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/mishal/video-6d45636445457544544b77/",
+            "image": "/assets/channel/mEcdEEuDTKw.jpg",
+            "title": "العلم والصقر 🇦🇪 | اكتشف رموز الإمارات مع المستكشف مشعال | كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=mEcdEEuDTKw"
+          },
           {
             "route": "/en/series/mishal/video-7250734d6a377065554345/",
             "image": "/assets/channel/rPsMj7peUCE.jpg",
@@ -940,6 +952,12 @@
       "id": "robo",
       "ar": {
         "episodes": [
+          {
+            "route": "/series/robo/video-6864753056733638756b73/",
+            "image": "/assets/channel/hdu0Vs68uks.jpg",
+            "title": "لماذا تظهر قطرات الماء على الكوب البارد؟ 💧🤖 | واو مع روبو",
+            "video": "https://www.youtube.com/shorts/hdu0Vs68uks"
+          },
           {
             "route": "/series/robo/video-776b4d686549386a41436f/",
             "image": "/assets/channel/wkMheI8jACo.jpg",
@@ -1041,6 +1059,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/robo/video-6864753056733638756b73/",
+            "image": "/assets/channel/hdu0Vs68uks.jpg",
+            "title": "لماذا تظهر قطرات الماء على الكوب البارد؟ 💧🤖 | واو مع روبو",
+            "video": "https://www.youtube.com/shorts/hdu0Vs68uks"
+          },
           {
             "route": "/en/series/robo/video-776b4d686549386a41436f/",
             "image": "/assets/channel/wkMheI8jACo.jpg",
@@ -1829,9 +1853,9 @@
     }
   ],
   "latest": [
+    "mEcdEEuDTKw",
+    "hdu0Vs68uks",
     "NBX3tTjo9qQ",
-    "FWeCH_ghPKw",
-    "Y9JAojMnm1c",
-    "jlJRoDuBF9Y"
+    "FWeCH_ghPKw"
   ]
 }
