@@ -7,7 +7,7 @@ function countBook(book,source){
   }catch{}
 }
 function registerBook(a,id,src){
-  const key={'72-space-maze-missions':'space','72-dinosaur-puzzle-missions':'dino','72-ocean-puzzle-missions':'ocean','72-jungle-puzzle-missions':'jungle'}[id];
+  const key=/^[a-z0-9-]{1,90}$/.test(id)&&id;
   if(!key)return;
   const track=e=>{if(e.type==='click'||e.button===1)countBook(key,src)};
   a.addEventListener('click',track);a.addEventListener('auxclick',track);
@@ -162,7 +162,9 @@ function registerBook(a,id,src){
       const safeUrl = validAmazonListing(book);
       if (safeUrl) {
         if (status) status.textContent = isEnglish ? 'Available on Amazon' : 'متوفر على أمازون';
-        for (const link of links) { registerBook(link,book.id,'site'); link.href = ({"https://www.amazon.com/dp/B0HXMSXK87":"https://www.amazon.com/dp/B0HXMSXK87?maas=maas_adg_5B8BDABBC4DD47E4324AD1C6F43BA6D1_afap_abs&ref_=aa_maas&tag=maas","https://www.amazon.com/dp/B0HXMT9JJG":"https://www.amazon.com/dp/B0HXMT9JJG?maas=maas_adg_B907FFDB06E3866859966C1800300EA2_afap_abs&ref_=aa_maas&tag=maas"})[String(safeUrl)] || safeUrl; link.hidden = false; }
+        const tag=book.attribution?.site||'';
+        const dest=tag.startsWith(safeUrl+'?')&&/^\?maas=maas_adg_[0-9A-F]{32}_afap_abs&ref_=aa_maas&tag=maas$/.test(tag.slice(safeUrl.length))?tag:safeUrl;
+        for(const link of links){registerBook(link,book.trackingKey||book.id,'site');link.href=dest;link.hidden=false;}
         if (note) note.textContent = isEnglish ? 'Check price, delivery and availability for your country on Amazon.' : 'تحقق من السعر والتوصيل والتوفر لبلدك على أمازون.';
       }
     }
