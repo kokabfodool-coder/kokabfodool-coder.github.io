@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-5941645265346243474863/",
+            "image": "/assets/channel/YAdRe4bCGHc.jpg",
+            "title": "حرف الراء بالضمة رُ 🍒 رُمَّانٌ | الحروف العربية المرحة مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/YAdRe4bCGHc"
+          },
+          {
             "route": "/series/arabic-letters/video-4e42583374546a6f397151/",
             "image": "/assets/channel/NBX3tTjo9qQ.jpg",
             "title": "حرف الذال بالضمة ذُ 🌽 ذُرَةٌ | تعليم الحروف العربية للأطفال مع لُمعة ⭐",
@@ -237,6 +243,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-5941645265346243474863/",
+            "image": "/assets/channel/YAdRe4bCGHc.jpg",
+            "title": "حرف الراء بالضمة رُ 🍒 رُمَّانٌ | الحروف العربية المرحة مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/YAdRe4bCGHc"
+          },
           {
             "route": "/en/series/arabic-letters/video-4e42583374546a6f397151/",
             "image": "/assets/channel/NBX3tTjo9qQ.jpg",
@@ -595,6 +607,13 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/english-fun/video-666a45642d4c4b4a334b55/",
+            "image": "/assets/channel/fjEd-LKJ3KU.jpg",
+            "title": "Learn Letter L l – Lion 🦁 | English Letters with Lumaa | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/fjEd-LKJ3KU",
+            "category": "letters"
+          },
+          {
             "route": "/series/english-fun/video-46576543485f6768504b77/",
             "image": "/assets/channel/FWeCH_ghPKw.jpg",
             "title": "⭐ H is for House! 🏠 | تعلّم حرف H بالإنجليزية مع لُمعة | كوكب فضول",
@@ -711,6 +730,13 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/english-fun/video-666a45642d4c4b4a334b55/",
+            "image": "/assets/channel/fjEd-LKJ3KU.jpg",
+            "title": "Learn Letter L l – Lion 🦁 | English Letters with Lumaa | كوكب فضول",
+            "video": "https://www.youtube.com/shorts/fjEd-LKJ3KU",
+            "category": "letters"
+          },
           {
             "route": "/en/series/english-fun/video-46576543485f6768504b77/",
             "image": "/assets/channel/FWeCH_ghPKw.jpg",
@@ -1170,6 +1196,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/guess/video-5261566338346667497949/",
+            "image": "/assets/channel/RaVc84fgIyI.jpg",
+            "title": "أيّ بذرة ستطير مع الرياح؟ 🌱💨 | خمّن مع فضّول!",
+            "video": "https://www.youtube.com/shorts/RaVc84fgIyI"
+          },
+          {
             "route": "/series/guess/video-59394a416f6a4d6e6d3163/",
             "image": "/assets/channel/Y9JAojMnm1c.jpg",
             "title": "🧲 أيّ المفتاحين سيقفز؟ 🔑🤔 | خمّن مع فضّول! | كوكب فضول",
@@ -1306,6 +1338,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/guess/video-5261566338346667497949/",
+            "image": "/assets/channel/RaVc84fgIyI.jpg",
+            "title": "أيّ بذرة ستطير مع الرياح؟ 🌱💨 | خمّن مع فضّول!",
+            "video": "https://www.youtube.com/shorts/RaVc84fgIyI"
+          },
           {
             "route": "/en/series/guess/video-59394a416f6a4d6e6d3163/",
             "image": "/assets/channel/Y9JAojMnm1c.jpg",
@@ -1865,9 +1903,9 @@
     }
   ],
   "latest": [
-    "z2dbIcF94do",
-    "mEcdEEuDTKw",
-    "hdu0Vs68uks",
-    "NBX3tTjo9qQ"
+    "RaVc84fgIyI",
+    "YAdRe4bCGHc",
+    "fjEd-LKJ3KU",
+    "z2dbIcF94do"
   ]
 }
