@@ -1,0 +1,26 @@
+name: Family sign-in and cross-device tests
+on:
+  push:
+    branches: [development/family-v8]
+    paths: ['.github/workflows/family-flow.yml','scripts/family-qa/flows.cjs']
+permissions:
+  contents: read
+jobs:
+  family-flow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/family-qa/flows.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: family-review
+          path: family-review/
