@@ -1,6 +1,6 @@
 {
-  "version": "daily-0c635926b71e3a9b",
-  "bytes": 45536134,
+  "version": "daily-be4d8784ae9d73da",
+  "bytes": 45606605,
   "files": [
     "/",
     "/app/",
@@ -1334,6 +1334,9 @@
     "/stories/sunken-city-secrets/page-10.webp",
     "/stories/sunken-city-secrets/story.json",
     "/terms/",
-    "/assets/channel/481uK_RNCV0.jpg"
+    "/assets/channel/481uK_RNCV0.jpg",
+    "/assets/channel/XGQuJloUrGY.jpg",
+    "/assets/channel/IDFTAIjKHrI.jpg",
+    "/assets/channel/OYomgtTWWyg.jpg"
   ]
 }
