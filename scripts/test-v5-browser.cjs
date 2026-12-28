@@ -27,13 +27,26 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
        a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
    }),'Family entry above hero, fully visible and clickable');
    const entryText=await entry.innerText();
+   const checkPlus=async()=>{
+     const summary=page.locator('#book-library .book-promo-copy > span');
+     const plus=lang==='ar'?'خدمات كوكب فضول بلس':'Kokab Fodool Plus services';
+     assert((await summary.innerText()).includes(plus));
+     assert(await summary.evaluate(s=>{
+       const card=s.closest('a').getBoundingClientRect(), r=s.getBoundingClientRect();
+       return r.height>0 && r.top>=card.top && r.bottom<=card.bottom &&
+         r.left>=card.left && r.right<=card.right && s.scrollWidth<=s.clientWidth+1 &&
+         s.scrollHeight<=s.clientHeight+1;
+     }),'Family summary visible without clipping');
+   };
+   await checkPlus();
    await entry.click();
    await page.locator('[data-v5-view="family"]').waitFor({state:'visible'});
    assert.equal(await page.locator('.family-title + .family-grid a').count(),3);
    await page.locator('[data-v5-view="family"] > .family-back').click();
    await page.locator('[data-v5-view="home"]').waitFor({state:'visible'});
    assert.equal((await page.locator('#book-library .book-promo-link').innerText()).trim(),entryText.trim());
-   console.log('PASS website family entry before hero and direct access to three tools',lang,width);
+   await checkPlus();
+   console.log('PASS website family entry and app card show Plus without clipping',lang,width);
    await page.goto(origin+(lang==='ar'?'/play-app/':'/en/play-app/'),{waitUntil:'networkidle'});
    const visible=async v=>{await page.locator('[data-v5-view="'+v+'"]').waitFor({state:'visible',timeout:8000});};
    const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow '+lang+' '+width);
