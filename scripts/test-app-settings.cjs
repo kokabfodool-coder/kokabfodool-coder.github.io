@@ -249,9 +249,11 @@ async function testCloudForm(browser) {
     }
     browser = await chromium.launch({headless: true, executablePath: process.env.FUDOOL_CHROMIUM});
     require('node:child_process').execFileSync(process.execPath,['scripts/test-upgrade-v8.mjs'],{stdio:'inherit'});
+    require('node:child_process').execFileSync(process.execPath,['scripts/test-sync-v8.mjs'],{stdio:'inherit'});
     await testLocal(browser);
     console.log('PASS settings, spoken name, volume, legacy migration and non-destructive transfer (ar/en)');
     await testCloudForm(browser);
+    await require('./test-hub-v8.cjs')(browser,origin);
     console.log('PASS staged parent email form, verification, save/restore conflict retry and sign-out with simulated Firebase');
   } finally {
     if (browser) await browser.close();

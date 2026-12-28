@@ -1,11 +1,11 @@
-import {snapshot,apply,limit,signal,atomic,key,get} from './family-state.js';
+import {combine,snapshot,apply,limit,signal,atomic,key,get} from './family-state.js';
 import './family-controls.js';
 import {settings,enabled,touch} from './play-feedback.js';
 import {activeProfile, renameProfile} from './profile-state.js?v=2';
 import {audioPreferences, listenToAudioPreferences, setAudioPreference} from './audio-settings.js?v=1';
 import {bindGameAudio} from './game-audio.js?v=7';
 import {speak, stopSpeech} from './game-voice.js?v=2';
-import {backupVersion, restoreLevels, snapshotLevels} from './progress-transfer.js?v=1';
+import {unpackLevels,backupVersion, restoreLevels, snapshotLevels} from './progress-transfer.js?v=1';
 
 const language = document.documentElement.lang;
 const tr = (ar, en) => language === 'ar' ? ar : en;
@@ -84,6 +84,7 @@ function importProgress(source, profileId) {
     if (source.length > limit) throw Error('large backup');
     const file=JSON.parse(source),{version,levels}=file;
     if (![backupVersion,2].includes(version) || profileId !== activeProfile().id || profileId!==active.id) throw Error('wrong backup');
+    if(version===1)unpackLevels(levels);else combine(snapshot(),file);
     if(!confirm(tr('استعادة التقدّم لهذا اللاعب مع الاحتفاظ بأفضل النجوم؟ ','Restore to this player, keeping higher stars? ')+label.textContent))return;
     if(version===1)atomic([[key('previous'),snapshot()]]);
     const count=version===2?apply(file,profileId,{identity:!snapshotLevels()&&!get('binding').uid}):restoreLevels(levels,profileId);

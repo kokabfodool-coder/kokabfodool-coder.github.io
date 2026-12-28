@@ -80,6 +80,7 @@ export async function backgroundSync(id,pull){
  const binding=get('binding',id);
  if(!binding.uid)return;
  const config=await request('/assets/parent-backup-config.json');
+ if(!config.familySync)return;
  const storage='fudool-parent-session-v1:'+config.projectId,session=read(storage);
  if(!session?.verified||session.uid!==binding.uid)return;
  const fresh=await request('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(config.apiKey),
