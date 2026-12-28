@@ -19,9 +19,10 @@ function record(id) {
 }
 
 function update(id, changes) {
-    Object.assign(record(id), changes);
-    try { localStorage.setItem(localKey, JSON.stringify(progress)); }
-    catch { /* The session still works when storage is blocked. */ }
+    if(localKey!=='fudool-pages-v1:'+activeProfile().id){location.reload();return}
+    Object.assign(record(id), changes,{at:Date.now()});
+    try { localStorage.setItem(localKey, JSON.stringify(progress));signal(); }
+    catch { signal(false); }
 }
 
 function node(tag, text = '') {
@@ -341,3 +342,6 @@ if (root) {
             root.append(node('p', 'تعذر تحميل القصة أو المكتبة. جرّب مجددًا عند توفر الاتصال.'));
         });
 }
+
+import {signal} from './family-state.js';
+import './family-runtime.js';

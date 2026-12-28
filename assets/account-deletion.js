@@ -41,6 +41,7 @@ async function deleteAccount() {
     const writes = Array.from({length: 6}, (_, index) => ({
       delete: database + '/documents/familyBackups/' + localId + '/slots/' + (index + 1),
     }));
+    if(config.familySync)writes.push(...writes.map(w=>({delete:w.delete.replace('/familyBackups/','/familySync/')})));
     await call('https://firestore.googleapis.com/v1/' + database + '/documents:commit',
       {token: idToken, data: {writes}});
   }

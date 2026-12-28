@@ -15,8 +15,8 @@ android {
         applicationId 'kokab.fodool'
         minSdk 24
         targetSdk 36
-        versionCode 94
-        versionName '7.0.1'
+        versionCode 95
+        versionName '8.0.0'
     }
     signingConfigs {
         release {
@@ -53,3 +53,9 @@ tasks.register('stageFudoolAssets', Exec) {
         contentRoot.get().asFile.absolutePath, generatedResources.get().asFile.absolutePath
 }
 tasks.named('preBuild').configure { dependsOn 'stageFudoolAssets' }
+
+dependencies {
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}

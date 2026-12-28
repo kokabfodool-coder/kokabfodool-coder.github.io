@@ -58,12 +58,16 @@ function save(id, levelCount, update) {
   const old=memory.get(id)??read(storageKey+id);
   const effectiveCount=Math.max(levelCount,Array.isArray(old?.scores)?old.scores.length:0);
   const state = progress(id, effectiveCount);
+  if(activeProfile().id!==profile.id)return;
+  const prior=state.scores.slice();
   update(state);
   try {
     localStorage.setItem(storageKey + id, JSON.stringify(state));
     memory.delete(id);
+    signal();
+    if(state.scores.some((n,i)=>n>prior[i]))track({stars:state.scores.reduce((sum,n,i)=>sum+n-prior[i],0),levels:state.scores.filter((n,i)=>n&&!prior[i]).length},profile.id);
   } catch {
-    memory.set(id, state);
+    memory.set(id, state);signal(false);
   }
 }
 
@@ -458,6 +462,7 @@ export function bindJourney({id, levels}, board, renderRound) {
     solve() {
       if (solved) return;
       solved = true;
+      if(activeProfile().id===profile.id)track({rounds:1},profile.id);
       const finished = round + 1 === levels[level].rounds.length;
       playSound('correct', finished);
       if (!finished) encourage(false);
@@ -483,3 +488,6 @@ export function bindJourney({id, levels}, board, renderRound) {
     },
   };
 }
+
+import {signal,track} from './family-state.js';
+import './family-runtime.js';

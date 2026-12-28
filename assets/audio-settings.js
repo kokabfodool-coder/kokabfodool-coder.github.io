@@ -1,6 +1,6 @@
 const levelsKey = 'fudool-audio-levels-v1';
 const muteKey = 'fudool-game-sound';
-const defaults = {effects: 100, voice: 100, lastEffects: 100};
+const defaults = {effects: 100, voice: 100, music: 100, lastEffects: 100};
 let fallback;
 
 function volume(value, otherwise) {
@@ -15,13 +15,14 @@ export function audioPreferences() {
     return {
       effects: localStorage.getItem(muteKey) === 'off' ? 0 : effects,
       voice: volume(saved?.voice, defaults.voice),
+      music: volume(saved?.music, defaults.music),
       lastEffects: volume(saved?.lastEffects, effects || defaults.effects) || defaults.effects,
     };
   } catch { return {...defaults}; }
 }
 
 export function setAudioPreference(channel, value) {
-  if (channel !== 'effects' && channel !== 'voice') throw Error('unknown audio channel');
+  if (channel !== 'effects' && channel !== 'voice' && channel !== 'music') throw Error('unknown audio channel');
   const settings = audioPreferences();
   settings[channel] = volume(value, settings[channel]);
   if (channel === 'effects' && settings.effects) settings.lastEffects = settings.effects;

@@ -18,7 +18,10 @@ export function profiles() {
   return [primary, ...(Array.isArray(rows) ? rows.filter(p =>
     p && typeof p.id === 'string' && /^p-[a-z0-9-]+$/.test(p.id) &&
     typeof p.name === 'string' && avatars.includes(p.avatar)
-  ) : [])];
+  ) : [])].map(p=>{
+    const meta=read('fudool-v8:'+p.id+':identity');
+    return meta&&avatars.includes(meta.avatar)?{...p,avatar:meta.avatar,age:meta.age}:p;
+  });
 }
 
 export function activeProfile() {

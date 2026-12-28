@@ -1,0 +1,31 @@
+.f8-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:16px}
+.f8-tile,.f8-panel,.f8-stat,.family-dialog{box-sizing:border-box;background:#fff;color:#342255;border:1px solid #e1d5fc;border-radius:22px;box-shadow:0 4px 0 #e4dbf7;padding:15px;overflow-wrap:anywhere;line-height:1.55}
+.f8-tile,.f8-stat{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;font:inherit;cursor:pointer}
+.f8-tile:hover,.f8-tile:focus-visible{border-color:#8c5bdc;background:#faf7ff}
+.f8-tile img,.f8-player img{width:52px;height:52px;object-fit:contain;border-radius:16px}
+.f8-stat{display:block;cursor:default;background:#f7f4ff}
+:is(.f8-stat,.f8-tile) small{display:block;color:#675a80;font-size:.86rem;margin-top:3px;line-height:1.6}
+.f8-tile strong,.f8-stat strong{font-weight:850}
+.f8-panel{margin:16px auto;scroll-margin:90px}
+.f8-panel h2{margin:0 0 10px;font-size:1.25rem}
+.f8-panel a,.f8-panel button,.family-dialog :is(a,button){display:block;text-align:start;background:#f2edff;color:#5530a5;padding:12px 14px;font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:15px;text-decoration:none;margin:8px 0;max-width:100%;overflow-wrap:anywhere}
+.family-dialog{width:min(390px,92vw);max-height:85dvh;margin:auto;padding:22px}
+.family-dialog::backdrop{background:#2411459c}
+.family-dialog input{display:block;max-width:100%;box-sizing:border-box;padding:12px;font:inherit;border:2px solid #bfaee4;border-radius:14px;letter-spacing:.25em}
+.family-dialog .f8-player{display:flex;align-items:center;gap:12px;width:100%}
+.f8-player[aria-pressed=true]{outline:2px solid #8751d8}
+.family-status.warning{position:fixed;inset:8px 10px auto;background:#7d270f;color:white;padding:12px;text-align:center;font-weight:bold;border-radius:18px;z-index:25000;pointer-events:none}
+.f8-controls,.settings-card:has([data-player-form]){display:grid;gap:.8rem}
+.f8-controls[hidden],.settings-card[hidden],.f8-panel[hidden]{display:none!important}
+.app-game-card,[data-video-key]{position:relative}
+:is(.app-game-card,[data-video-key]) button.f8-heart{position:absolute;z-index:4;top:7px;inset-inline-end:7px;display:grid;place-items:center;width:40px;height:40px;padding:0;font:700 25px/1 sans-serif;color:#743caa;background:white;border-radius:50%;border:1px solid #ddcbf6;box-shadow:0 3px 7px #25144924;cursor:pointer}
+button.f8-heart[aria-pressed=true]{color:#d92463}
+@media(max-width:530px){.f8-tile{flex-direction:column;align-items:start;gap:7px;padding:12px}.f8-grid{gap:10px}.f8-tile img{width:42px;height:42px}.f8-stat,.f8-tile{font-size:.95rem}}
+@media(max-width:350px){.f8-grid{grid-template-columns:1fr}.f8-tile{flex-direction:row;align-items:center}}
+.family-dark{color-scheme:dark;background:#17162f}
+.family-dark body,.family-dark :is(.app-experience,.app-v5,.v5-section,.game-page,.app-settings){color:#f6f2ff!important;background:#17162f!important}
+.family-dark :is(.settings-card,.f8-tile,.f8-panel,.f8-stat,.family-dialog,.app-top,.app-game-card,.app-stat,.v5-nav,.app-profile-choice,.v5-family-banner,.v5-learning-hero,.v5-episode,.family-tile,.v5-series-card,.fudool-skill-card,.book-library-promo,.app-hero,.app-report-row,.family-grid,.v5-worksheet-card){color:#f9f7ff!important;background:#2a2546!important;border-color:#534675!important;box-shadow:0 3px 0 #151124!important}
+.family-dark :is(.settings-card,.f8-tile,.f8-panel,.f8-stat,.app-game-card,.v5-section-head,.settings-intro,.family-tile,.app-hero,.v5-episode,.v5-learning-hero,.v5-family-banner,.v5-series-card,.fudool-skill-card,.app-top) :is(h1,h2,h3,strong,small,p,label,output):not(.button *,.f8-stat *){color:#f6f2ff!important}
+.family-dark :is(.app-note,.settings-note,.v5-section>h2,.app-experience>h1,.app-experience>h2){color:#dcd4ff!important}
+.family-dark .v5-nav a:not([aria-current=page]){color:#e9dfff!important}
+.family-dark .f8-panel a,.family-dark .family-dialog :is(a,button),.family-dark .f8-panel button{background:#493976;color:white}

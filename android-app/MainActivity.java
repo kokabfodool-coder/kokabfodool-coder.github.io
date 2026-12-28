@@ -21,6 +21,7 @@ public class MainActivity extends Activity {
     private String host;
     private String home;
     private String backupProject;
+    private String webClientId;
     private String backupKey;
     private boolean returningFromGame;
     @Override public void onCreate(Bundle state){
@@ -44,7 +45,7 @@ public class MainActivity extends Activity {
         readBackupConfig();
         s.setBlockNetworkLoads(backupProject == null);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
-        device = new FudoolDevice(this, web, backupProject != null);
+        device = new FudoolDevice(this, web, backupProject != null, webClientId);
         web.addJavascriptInterface(device, "FudoolDevice");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient(){
@@ -121,6 +122,8 @@ public class MainActivity extends Activity {
             String project = config.optString("projectId");
             String key = config.optString("apiKey");
             if (project.matches("[a-z][a-z0-9-]{4,28}[a-z0-9]") && key.matches("AIza[a-zA-Z0-9_-]{30,45}")) {
+                String client = config.optString("googleClientId");
+                if(client.matches("[0-9]+-[A-Za-z0-9_-]+[.]apps[.]googleusercontent[.]com")) webClientId=client;
                 backupProject = project;
                 backupKey = key;
             }
@@ -138,7 +141,7 @@ public class MainActivity extends Activity {
                 || (url.getPort() != -1 && url.getPort() != 443) || path == null) return false;
         if ("identitytoolkit.googleapis.com".equals(url.getHost())) {
             return ("POST".equals(method) || "OPTIONS".equals(method))
-                    && path.matches("/v1/accounts:(signUp|signInWithPassword|lookup|sendOobCode|delete)")
+                    && path.matches("/v1/accounts:(signUp|signInWithIdp|signInWithPassword|lookup|sendOobCode|delete)")
                     && backupKey.equals(url.getQueryParameter("key"));
         }        if ("securetoken.googleapis.com".equals(url.getHost())) {
             return ("POST".equals(method) || "OPTIONS".equals(method))
@@ -149,7 +152,7 @@ public class MainActivity extends Activity {
         if (path.equals(database + "/documents:commit")) {
             return "POST".equals(method) || "OPTIONS".equals(method);
         }
-        String base = database + "/documents/familyBackups/";
+        String base = database + (path.startsWith(database+"/documents/familySync/") ? "/documents/familySync/" : "/documents/familyBackups/");
         return path.startsWith(base)
                 && path.substring(base.length()).matches("[a-zA-Z0-9_-]{1,128}/slots/[1-6]")
                 && ("GET".equals(method) || "OPTIONS".equals(method));

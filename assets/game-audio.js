@@ -40,11 +40,12 @@ export function bindGameAudio(button) {
   const Audio = window.AudioContext ?? window.webkitAudioContext;
   if (!Audio) return () => {};
   let context;
-  let output;
+  let output, music;
   let request = 0;
 
   function mix() {
     const gain = audioPreferences().effects / 100 * (instructionSources.size ? .19 : 1);
+    music?.gain.setTargetAtTime(audioPreferences().music/100*(instructionSources.size ? .19:1),context.currentTime,.028);
     output?.gain.setTargetAtTime(gain, context.currentTime, .028);
   }
 
@@ -57,7 +58,7 @@ export function bindGameAudio(button) {
     mix();
   }
 
-  function schedule(notes, start, strength) {
+  function schedule(notes, start, strength, target=output) {
     for (const [frequency, offset, duration] of notes) {
       const time = start + offset;
       const tone = context.createOscillator();
@@ -67,7 +68,7 @@ export function bindGameAudio(button) {
       envelope.gain.setValueAtTime(.001, time);
       envelope.gain.linearRampToValueAtTime(strength, time + .02);
       envelope.gain.exponentialRampToValueAtTime(.001, time + duration);
-      tone.connect(envelope).connect(output);
+      tone.connect(envelope).connect(target);
       tone.start(time);
       tone.stop(time + duration);
       tone.onended = () => { tone.disconnect(); envelope.disconnect(); };
@@ -84,13 +85,15 @@ export function bindGameAudio(button) {
         output = context.createGain();
         output.gain.value = audioPreferences().effects / 100 * (instructionSources.size ? .19 : 1);
         output.connect(context.destination);
+        music=context.createGain();music.gain.value=audioPreferences().music/100;
+        music.connect(context.destination);
         instructionListeners.add(mix);
       }
       if (context.state !== 'running') await context.resume();
       if (!audioPreferences().effects || id !== request || context.state !== 'running') return;
       const start = context.currentTime + .015;
       schedule(notes, start, sound === 'correct' || sound === 'wrong' ? .07 : .048);
-      if (won) schedule(sounds.win, start + .27, .065);
+      if (won && audioPreferences().music) schedule(sounds.win, start + .27, .065,music);
     } catch {
       // A device may block audio while the game remains playable.
     }

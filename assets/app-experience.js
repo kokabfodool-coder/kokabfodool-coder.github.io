@@ -96,7 +96,9 @@ function mountGameFilters(grid, categories) {
       stopSpeech();
       learning=buildLearningPlan(age,journeyItems);
       renderJourney(root.querySelector('[data-smart-journey]'));
-      try { localStorage.setItem(key, JSON.stringify(age)); } catch {}
+      try { localStorage.setItem(key, JSON.stringify(age));
+        localStorage.setItem('fudool-v8:'+profile.id+':identity',JSON.stringify({avatar:profile.avatar,age,at:Date.now()}));signal();
+      } catch {signal(false)}
       render();
     });
     filters.append(button);
@@ -234,3 +236,9 @@ if (root) {
 }
 if(family){renderLearningReport(family.querySelector('[data-learning-report]'));family.querySelector('[data-family-name]').textContent=name(profile);profileList(family.querySelector('[data-profile-list]'));stats(family.querySelector('[data-app-stats]'));const rows=family.querySelector('[data-report-rows]');for(const e of entries){const row=el('div','','app-report-row'),bar=el('progress');bar.max=e.g[1];bar.value=e.scores.filter(Boolean).length;bar.setAttribute('aria-label',tr('المستويات المكتملة','Completed levels'));row.append(el('strong',tr(e.g[2],e.g[3])),el('span',bar.value+' / '+bar.max+' · '+sum(e.scores)+' ★'),bar);rows.append(row)}
 const form=family.querySelector('form'),status=family.querySelector('[data-profile-message]');if(profiles().length>=6)form.hidden=true;form.addEventListener('submit',e=>{e.preventDefault();try{const fd=new FormData(form);addProfile(String(fd.get('nickname')),String(fd.get('avatar')),String(fd.get('age')));location.reload()}catch{status.textContent=tr('تعذر إنشاء الملف. استخدم اسمًا مستعارًا قصيرًا أو تحقق من مساحة التخزين.','Could not create profile. Use a short nickname or check storage.')}});}
+
+import {hub,weekly} from './family-hub.js';
+import {signal} from './family-state.js';
+if(root)hub(games,stars,completed);
+if(family)weekly(learning);
+

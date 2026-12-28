@@ -1,3 +1,5 @@
+import {get,key,atomic,apply,snapshot,signal} from './family-state.js';
+import {read,profiles} from './profile-state.js?v=2';
 import {activeProfile} from './profile-state.js?v=2';
 import {backupVersion, mergeLevels, restoreLevels, snapshotLevels} from './progress-transfer.js?v=1';
 
@@ -6,7 +8,7 @@ const tr = (arText, enText) => ar ? arText : enText;
 const authBase = 'https://identitytoolkit.googleapis.com/v1/accounts:';
 const databaseBase = 'https://firestore.googleapis.com/v1/';
 
-async function request(url, {method = 'GET', token, data, form} = {}) {
+export async function request(url, {method = 'GET', token, data, form} = {}) {
   const headers = {};
   if (token) headers.Authorization = 'Bearer ' + token;
   if (data) headers['Content-Type'] = 'application/json';
@@ -50,6 +52,54 @@ export async function mountParentBackup(root, playerLabel) {
     'USER_NOT_FOUND', 'PROJECT_NUMBER_MISMATCH']);
   let session;
   let busy = false;
+  const initialId=activeProfile().id;
+  const syncArea=document.createElement('section');
+  slot.closest('label').before(syncArea);
+  function syncPanel(){
+    syncArea.replaceChildren();
+    if(!session?.verified||!config.familySync)return;
+    const binding=get('binding',initialId);
+    const message=document.createElement('p');
+    message.textContent=tr('المزامنة الاختيارية تحفظ الجولات والنجوم والحكايات والمفضلة والشخصية وفئة العمر دون الاسم.','Optional sync stores rounds, stars, stories, favourites, avatar and age range without a nickname.');
+    syncArea.append(message);
+    function button(label,action){
+      const b=document.createElement('button');b.className='button button-white';b.type='button';b.textContent=label;
+      b.onclick=()=>run(async()=>{if(activeProfile().id!==initialId)return location.reload();await action()});
+      syncArea.append(b);
+    }
+    if(!binding.uid){
+      button(tr('تفعيل مزامنة هذا اللاعب','Enable player sync'),async()=>{
+        if(!confirm(tr('ربط اللاعب الحالي بحساب الأهل وتفعيل المزامنة التلقائية؟','Link this player and enable automatic sync?')))return;
+        const cloud=await import('./family-cloud.js');
+        await cloud.enable(config,session.uid,await accessToken(),initialId);
+        signal();status.textContent=tr('تم ربط اللاعب.','Player linked.');
+      });
+    }else{
+      if(binding.uid===session.uid)button(tr('مزامنة الآن','Sync now'),async()=>{
+        const cloud=await import('./family-cloud.js');
+        await cloud.sync(config,session.uid,await accessToken(),initialId,true);
+        signal();status.textContent=tr('اكتملت المزامنة.','Sync complete.');
+      });
+      button(tr('إيقاف المزامنة على الجهاز','Disconnect on this device'),async()=>{
+        if(confirm(tr('فصل هذا الملف؟ تبقى النسختان محفوظتين.','Disconnect this player and keep both copies?'))){
+          atomic([[key('binding'),undefined]]);signal();
+        }
+      });
+    }
+    button(tr('استعادة لاعب من العائلة','Recover family player'),async()=>{
+      const cloud=await import('./family-cloud.js');
+      const slots=await cloud.listSlots(config,session.uid,await accessToken());
+      const options=slots.map((x,i)=>x&&!profiles().some(p=>get('binding',p.id).owner===x.owner)?
+        (i+1)+' · '+x.data.profile.avatar+' · '+x.data.profile.age+' · ★ '+Array.from(x.data.levels).reduce((sum,v)=>sum+(Number(v)||0),0):null).filter(Boolean);
+      if(!options.length){status.textContent=tr('لا توجد ملفات أخرى لاستعادتها.','No other players to restore.');return}
+      if(profiles().length>=6){status.textContent=tr('بلغت الحد الأقصى للملفات المحلية.','Local profiles are full.');return}
+      const n=Number(prompt(tr('أدخل رقم الملف لاستعادته كلاعب مستقل','Enter the number to recover as a separate player')+'\n'+options.join('\n')));
+      if(!options.some(x=>x.startsWith(n+' ·')))return;
+      const nickname=prompt(tr('اسم مستعار على هذا الجهاز','Nickname for this device'));
+      if(!nickname?.trim())return;
+      cloud.recover(slots[n-1],session.uid,n,nickname);location.reload();
+    });
+  }
 
   function auth(action, data) {
     return request(authBase + action + apiKey, {method: 'POST', data});
@@ -138,9 +188,10 @@ export async function mountParentBackup(root, playerLabel) {
     }
   }
 
-  async function saveSlot(number, levels) {
+  async function saveSlot(number, levels, emptyOnly) {
     for (let attempt = 0; attempt < 3; attempt++) {
       const remote = await readSlot(number);
+      if(emptyOnly&&remote.levels)throw Error("occupied");
       const combined = mergeLevels(remote.levels, levels);
       if (combined === remote.levels) return;
       const currentDocument = remote.updated ? {updateTime: remote.updated} : {exists: false};
@@ -160,7 +211,8 @@ export async function mountParentBackup(root, playerLabel) {
     authForm.hidden = !!session;
     pending.hidden = !session || session.verified === true;
     account.hidden = !session || session.verified !== true;
-    if (session) reset.hidden = true;
+    reset.hidden=!!session;
+    syncPanel();
     pending.querySelector('[data-parent-pending-email]').textContent = session?.email ?? '';
     account.querySelector('[data-parent-email]').textContent = session?.email ?? '';
     account.querySelector('[data-parent-player]').textContent = playerLabel();
@@ -168,7 +220,8 @@ export async function mountParentBackup(root, playerLabel) {
 
   async function run(operation, {quiet = false} = {}) {
     if (busy) return;
-    busy = true;
+    if(activeProfile().id!==initialId)return location.reload();
+    busy = true;slot.disabled=true;
     root.setAttribute('aria-busy', 'true');
     for (const button of root.querySelectorAll('button')) button.disabled = true;
     try { await operation(); }
@@ -186,7 +239,7 @@ export async function mountParentBackup(root, playerLabel) {
         }
       }
     } finally {
-      busy = false;
+      busy = false;slot.disabled=false;
       root.removeAttribute('aria-busy');
       for (const button of root.querySelectorAll('button')) button.disabled = false;
       showAccount();
@@ -200,6 +253,45 @@ export async function mountParentBackup(root, playerLabel) {
       'Verification link sent. Check your inbox and spam folder.');
   }
 
+  async function acceptLogin(signed){
+      const next = {email: signed.email || emailInput.value.trim(), uid: signed.localId, refreshToken: signed.refreshToken,
+        token: signed.idToken, expiresAt: Date.now() + Number(signed.expiresIn) * 1000, signedAt: Date.now()};
+      if (!validAccount(next) || !next.token) throw Error('invalid session');
+      session = next;
+      saveSession();
+      password.value = '';
+      status.textContent = '';
+      showAccount();
+      if (!await checkEmail()) await sendVerification();
+  }
+  if(/^[0-9]+-[A-Za-z0-9_-]+[.]apps[.]googleusercontent[.]com$/.test(config.googleClientId)){
+    const googleButton=document.createElement('button');
+    googleButton.type='button';googleButton.className='button button-white';
+    googleButton.textContent=tr('تسجيل الدخول باستخدام Google','Sign in with Google');
+    authForm.append(googleButton);
+    const accept=credential=>run(async()=>{
+      if(!credential)throw Error('cancelled');
+      const signed=await auth('signInWithIdp',{requestUri:'https://kokabfodool.com/app/settings/',
+       postBody:new URLSearchParams({id_token:credential,providerId:'google.com'}).toString(),returnSecureToken:true,returnIdpCredential:true});
+      await acceptLogin(signed);
+    });
+    if(window.FudoolDevice?.parentGoogleSignIn){
+      window.fudoolGoogleResult=accept;
+      googleButton.onclick=()=>window.FudoolDevice.parentGoogleSignIn();
+    }else{
+      googleButton.onclick=()=>{
+        googleButton.disabled=true;
+        const sdk=document.createElement('script');sdk.src='https://accounts.google.com/gsi/client';
+        sdk.onload=()=>{
+          const host=document.createElement('div');googleButton.replaceWith(host);
+          window.google.accounts.id.initialize({client_id:config.googleClientId,callback:result=>accept(result.credential),auto_select:false});
+          window.google.accounts.id.renderButton(host,{type:'standard',size:'large',width:220});
+        };
+        sdk.onerror=()=>{googleButton.disabled=false;status.textContent=tr('تحقق من اتصال الإنترنت.','Check your connection.')};
+        document.head.append(sdk);
+      };
+    }
+  }
   authForm.addEventListener('submit', event => {
     event.preventDefault();
     const create = event.submitter?.value === 'sign-up';
@@ -214,15 +306,7 @@ export async function mountParentBackup(root, playerLabel) {
     run(async () => {
       const signed = await auth(create ? 'signUp' : 'signInWithPassword',
         {email, password: secret, returnSecureToken: true});
-      const next = {email: signed.email || email, uid: signed.localId, refreshToken: signed.refreshToken,
-        token: signed.idToken, expiresAt: Date.now() + Number(signed.expiresIn) * 1000, signedAt: Date.now()};
-      if (!validAccount(next) || !next.token) throw Error('invalid session');
-      session = next;
-      saveSession();
-      password.value = '';
-      status.textContent = '';
-      showAccount();
-      if (!await checkEmail()) await sendVerification();
+      await acceptLogin(signed);
     });
   });
 
@@ -242,30 +326,44 @@ export async function mountParentBackup(root, playerLabel) {
   pending.querySelector('[data-parent-resend]').addEventListener('click', () => run(sendVerification));
 
   account.querySelector('[data-parent-save]').addEventListener('click', () => run(async () => {
-    const levels = snapshotLevels();
+    const number=slot.value,player=initialId;
+    const links=read('fudool-legacy-map:'+session.uid)??{};
+    if(links[number]&&links[number]!==player){status.textContent=tr('هذه الخانة مرتبطة بلاعب آخر.','Slot belongs to a different player.');return}
+    const levels = snapshotLevels(player);
     if (!levels) {
       status.textContent = tr('أكمل مستوى أولًا لتتمكن من حفظه.', 'Finish a level before saving progress.');
       return;
     }
     await accessToken();
-    await saveSlot(slot.value, levels);
+    if(activeProfile().id!==player)throw Error('player changed');
+    if(!links[number]&&(await readSlot(number)).levels){
+      status.textContent=tr('خانة مستخدمة. استعدها بعد التحقق من اللاعب أو اختر خانة فارغة.','Occupied slot. Check and restore it first or choose an empty slot.');return;
+    }
+    await saveSlot(number, levels,!links[number]);
+    atomic([['fudool-legacy-map:'+session.uid,{...links,[number]:player}]]);
     status.textContent = tr('تم تحديث نسخة اللاعب في الخانة المختارة.', 'Backup updated in the selected slot.');
   }));
   account.querySelector('[data-parent-restore]').addEventListener('click', () => run(async () => {
-    const playerId = activeProfile().id;
+    const playerId = activeProfile().id,number=slot.value;
+    const links=read('fudool-legacy-map:'+session.uid)??{};
+    if(links[number]&&links[number]!==playerId){status.textContent=tr('هذه الخانة مرتبطة بلاعب آخر.','Slot belongs to a different player.');return}
     await accessToken();
-    const {levels} = await readSlot(slot.value);
+    const {levels} = await readSlot(number);
     if (playerId !== activeProfile().id) throw Error('player changed');
     if (!levels) {
       status.textContent = tr('هذه الخانة فارغة.', 'This backup slot is empty.');
       return;
     }
+    if(!confirm(tr('تأكد أن النسخة تخص هذا اللاعب قبل الدمج. الخانة ','Confirm the same player before merging. Slot ')+number+' · '+playerLabel()))return;
+    atomic([[key('previous'),snapshot()]]);
     const count = restoreLevels(levels, playerId);
+    atomic([['fudool-legacy-map:'+session.uid,{...links,[number]:playerId}]]);signal();
     status.textContent = count ? tr(count === 1 ? 'استُعيد تقدّم مستوى واحد.' : `استُعيد تقدّم ${count} مستوى.`,
         `Progress restored for ${count} ${count === 1 ? 'level' : 'levels'}.`)
       : tr('التقدّم على الجهاز يطابق النسخة أو يتجاوزها.', 'Progress on this device already meets or exceeds this backup.');
   }));
   function signOut() {
+    for(const player of profiles())if(get('binding',player.id).uid===session?.uid&&session?.uid)atomic([[key('binding',player.id),undefined]]);
     session = undefined;
     saveSession();
     authForm.reset();
@@ -288,8 +386,15 @@ export async function mountParentBackup(root, playerLabel) {
     }
     if (!window.confirm(tr('حذف حساب ولي الأمر وجميع نسخه المحفوظة؟', 'Delete the parent account and all its online backups?'))) return;
     const idToken = await accessToken();
-    await commit([...slot.options].map(option => ({delete: documentName(option.value)})));
-    await auth('delete', {idToken});
+    const writes=[...slot.options].map(option=>({delete:documentName(option.value)}));
+    if(config.familySync)writes.push(...[...slot.options].map(option=>({delete:documentName(option.value).replace('/familyBackups/','/familySync/')})));
+    await commit(writes);
+    try{
+      await auth('delete', {idToken});
+    }catch{
+      status.textContent=tr('حُذفت النسخ السحابية وقد يبقى الحساب مفتوحًا. تحقق من تسجيل الدخول وأعد محاولة حذف الحساب. لم تُحذف بيانات الجهاز.','Cloud copies deleted. Account deletion unconfirmed. Check sign-in and retry. Local progress is intact.');
+      return;
+    }
     signOut();
     status.textContent = tr('حُذف الحساب والنسخ المحفوظة عبر الإنترنت.', 'The account and its online backups were deleted.');
   }));

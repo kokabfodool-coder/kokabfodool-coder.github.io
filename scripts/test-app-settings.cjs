@@ -106,6 +106,7 @@ async function testLocal(browser) {
   assert.equal(await web.locator('[data-player-label]').textContent(), 'Little Star');
   await attachFile(web, {version: 1, levels: 'memory:<bad>'});
   await web.getByText('Restore failed. Choose a Kokab Fodool progress file.').waitFor();
+  web.on('dialog',dialog=>dialog.accept());
   await attachFile(web, JSON.parse(contents));
   await web.getByText('Progress restored for 1 level.').waitFor();
   const saved = await web.evaluate(() => ({
@@ -214,6 +215,7 @@ async function testCloudForm(browser) {
   await page.reload();
   await page.locator('[data-parent-tools]').waitFor();
   assert.equal(await page.locator('[data-parent-email]').textContent(), 'tester@example.com');
+  page.once('dialog',dialog=>dialog.accept());
   await page.locator('[data-parent-restore]').click();
   await page.getByText('Progress restored for 2 levels.').waitFor();
   await page.evaluate(() => localStorage.setItem('fudool-games-v1:counting', JSON.stringify({scores: [3, 2]})));
@@ -246,6 +248,7 @@ async function testCloudForm(browser) {
       try { await fetch(origin); break; } catch { await new Promise(resolve => setTimeout(resolve, 200)); }
     }
     browser = await chromium.launch({headless: true, executablePath: process.env.FUDOOL_CHROMIUM});
+    require('node:child_process').execFileSync(process.execPath,['scripts/test-upgrade-v8.mjs'],{stdio:'inherit'});
     await testLocal(browser);
     console.log('PASS settings, spoken name, volume, legacy migration and non-destructive transfer (ar/en)');
     await testCloudForm(browser);

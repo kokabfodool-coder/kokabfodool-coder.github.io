@@ -1,6 +1,10 @@
 package com.kokabfodool.shell;
 
 import android.app.Activity;
+import androidx.credentials.*;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -21,7 +25,7 @@ import java.util.Set;
 public final class FudoolDevice {
     private static final int CREATE_BACKUP = 67;
     private static final int OPEN_BACKUP = 68;
-    private static final int MAX_BACKUP_BYTES = 4096;
+    private static final int MAX_BACKUP_BYTES = 262144;
 
     private final Activity activity;
     private final WebView web;
@@ -33,7 +37,10 @@ public final class FudoolDevice {
     private boolean pickerOpen;
     private boolean closed;
 
-    FudoolDevice(Activity activity, WebView web, boolean emailBackupAvailable) {
+    private final String webClientId;
+    private boolean signingIn;
+    FudoolDevice(Activity activity, WebView web, boolean emailBackupAvailable, String client) {
+        this.webClientId = client;
         this.activity = activity;
         this.web = web;
         this.emailBackupAvailable = emailBackupAvailable;
@@ -133,6 +140,37 @@ public final class FudoolDevice {
                             new String[]{"application/json", "text/plain", "application/octet-stream"});
             pick(picker, OPEN_BACKUP);
         });
+    }
+
+    @JavascriptInterface
+    public void parentGoogleSignIn() {
+        activity.runOnUiThread(() -> {
+            if (closed || !isSettings() || webClientId == null || signingIn) return;
+            signingIn = true;
+            try {
+                GetCredentialRequest request = new GetCredentialRequest.Builder()
+                        .addCredentialOption(new GetSignInWithGoogleOption.Builder(webClientId).build()).build();
+                CredentialManager.create(activity).getCredentialAsync(activity,request,null,
+                        activity::runOnUiThread, new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                    @Override public void onResult(GetCredentialResponse response) {
+                        try {
+                            Credential value = response.getCredential();
+                            if (value instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(value.getType())) {
+                                googleResult(GoogleIdTokenCredential.createFrom(value.getData()).getIdToken());
+                                return;
+                            }
+                        } catch (Exception ignored) {}
+                        googleResult("");
+                    }
+                    @Override public void onError(GetCredentialException error) { googleResult(""); }
+                });
+            } catch (Exception ignored) { googleResult(""); }
+        });
+    }
+
+    private void googleResult(String token) {
+        signingIn = false;
+        if (!closed && isSettings()) web.evaluateJavascript("window.fudoolGoogleResult?.(" + JSONObject.quote(token) + ")", null);
     }
 
     private boolean isSettings() {

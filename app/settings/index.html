@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#49308f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; frame-src 'none'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
 <title>الإعدادات | كوكب فضول</title>
 <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/noto-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,6 +38,7 @@
 <section class="settings-card settings-preferences" aria-labelledby="display-preferences-title"><h2 id="display-preferences-title">العرض والراحة</h2><p class="settings-note">خيارات تُحفظ على هذا الجهاز وتُطبّق على صفحات التطبيق.</p><label class="settings-check"><input type="checkbox" data-app-preference="large-text"><span><strong>تكبير النصوص</strong><small>زيادة حجم النصوص لتحسين القراءة.</small></span></label><label class="settings-check"><input type="checkbox" data-app-preference="reduce-motion"><span><strong>تقليل الحركة</strong><small>تخفيف الحركات والانتقالات على الشاشة.</small></span></label><p class="settings-alert" data-preferences-status role="status"></p></section><section class="settings-card" aria-labelledby="sound-settings-title">
   <h2 id="sound-settings-title">مستويات الصوت</h2>
   <label><span class="settings-range-title">المؤثرات<output for="volume-effects" dir="ltr">100%</output></span><input id="volume-effects" data-volume="effects" type="range" min="0" max="100" step="5" value="100"></label>
+  <label><span class="settings-range-title">موسيقى الفوز<output for="volume-music" dir="ltr">100%</output></span><input id="volume-music" data-volume="music" type="range" min="0" max="100" step="5" value="100"></label>
   <label><span class="settings-range-title">الشرح والتشجيع<output for="volume-voice" dir="ltr">100%</output></span><input id="volume-voice" data-volume="voice" type="range" min="0" max="100" step="5" value="100"></label>
   <div class="settings-actions"><button type="button" class="button button-white" data-preview-effects>جرّب المؤثرات</button><button type="button" class="button button-white" data-preview-voice>جرّب صوت الترحيب</button></div>
   <p class="settings-note">يستخدم نطق الاسم صوت اللغة المثبّت على الجهاز.</p>
@@ -45,7 +46,7 @@
 </section>
 <section class="settings-card" aria-labelledby="progress-settings-title">
   <h2 id="progress-settings-title">نقل التقدّم · للأهل</h2>
-  <p class="settings-note">احفظ ملف مستويات اللاعب الحالي ونجومه. افتح الإعدادات على الجهاز الآخر لاستعادته. يمكنك اختيار Google Drive إذا ظهر في نافذة الملفات.</p>
+  <p class="settings-note">احفظ نسخة للاعب الحالي تشمل النجوم والجولات والحكايات والمفضلة. ابنِ نسخة منفصلة لكل لاعب. لا يُحفظ الاسم في الملف.</p>
   <div class="settings-actions"><button type="button" class="button button-primary" data-export-progress>حفظ ملف التقدّم</button><button type="button" class="button button-white" data-import-progress>استعادة ملف</button></div>
   <input type="file" accept="application/json,.json" data-backup-input hidden>
   <p class="settings-alert" data-backup-status role="status"></p>
@@ -69,7 +70,7 @@
       <button class="button button-white" type="button" data-parent-signout>تسجيل الخروج</button>
     </div>
   </div>
-  <button class="button button-white" type="button" data-parent-reset hidden>نسيت كلمة المرور؟</button>
+  <button class="button button-white" type="button" data-parent-reset>نسيت كلمة المرور؟</button>
   <div data-parent-tools hidden>
     <p class="settings-note">حسابك <strong><bdi data-parent-email></bdi></strong></p>
     <p class="settings-note"><bdi data-parent-player></bdi> · اختر الخانة نفسها لهذا اللاعب عند استخدام جهاز آخر.</p>

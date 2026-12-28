@@ -1,9 +1,11 @@
+import {snapshot,apply,limit,signal,atomic,key,get} from './family-state.js';
+import './family-controls.js';
 import {settings,enabled,touch} from './play-feedback.js';
 import {activeProfile, renameProfile} from './profile-state.js?v=2';
 import {audioPreferences, listenToAudioPreferences, setAudioPreference} from './audio-settings.js?v=1';
 import {bindGameAudio} from './game-audio.js?v=7';
 import {speak, stopSpeech} from './game-voice.js?v=2';
-import {backupVersion, maxBackupBytes, restoreLevels, snapshotLevels} from './progress-transfer.js?v=1';
+import {backupVersion, restoreLevels, snapshotLevels} from './progress-transfer.js?v=1';
 
 const language = document.documentElement.lang;
 const tr = (ar, en) => language === 'ar' ? ar : en;
@@ -79,25 +81,30 @@ let pendingImport;
 
 function importProgress(source, profileId) {
   try {
-    if (source.length > maxBackupBytes) throw Error('large backup');
-    const {version, levels} = JSON.parse(source);
-    if (version !== backupVersion || profileId !== activeProfile().id) throw Error('wrong backup');
-    const count = restoreLevels(levels, profileId);
+    if (source.length > limit) throw Error('large backup');
+    const file=JSON.parse(source),{version,levels}=file;
+    if (![backupVersion,2].includes(version) || profileId !== activeProfile().id || profileId!==active.id) throw Error('wrong backup');
+    if(!confirm(tr('استعادة التقدّم لهذا اللاعب مع الاحتفاظ بأفضل النجوم؟ ','Restore to this player, keeping higher stars? ')+label.textContent))return;
+    if(version===1)atomic([[key('previous'),snapshot()]]);
+    const count=version===2?apply(file,profileId,{identity:!snapshotLevels()&&!get('binding').uid}):restoreLevels(levels,profileId);
+    signal();
     backupStatus.textContent = count ? tr(count === 1 ? 'استُعيد تقدّم مستوى واحد.' : `استُعيد تقدّم ${count} مستوى.`,
         `Progress restored for ${count} ${count === 1 ? 'level' : 'levels'}.`)
-      : tr('التقدّم على الجهاز يطابق النسخة أو يتجاوزها.', 'Progress on this device already meets or exceeds the backup.');
+      : tr('اكتملت الاستعادة واحتُفظ بأفضل النجوم.', 'Restored, keeping best scores.');
   } catch {
     backupStatus.textContent = tr('تعذّرت الاستعادة. اختر ملف تقدّم من كوكب فضول.', 'Restore failed. Choose a Kokab Fodool progress file.');
   }
 }
 
 exportButton.addEventListener('click', () => {
-  const levels = snapshotLevels();
-  if (!levels) {
+  if(active.id!==activeProfile().id)return location.reload();
+  let file;
+  try{file=snapshot()}catch{backupStatus.textContent=tr('تعذّر تجهيز النسخة.','Unable to prepare backup.');return}
+  if(!file.levels&&!Object.keys(file.games).length&&!Object.keys(file.stories).length&&!Object.keys(file.likes).length){
     backupStatus.textContent = tr('أكمل مستوى أولًا لتتمكن من حفظه.', 'Finish a level before saving progress.');
     return;
   }
-  const data = JSON.stringify({version: backupVersion, levels});
+  const data = JSON.stringify(file);
   if (device?.saveBackup) {
     device.saveBackup(data);
     return;
@@ -111,6 +118,7 @@ exportButton.addEventListener('click', () => {
   backupStatus.textContent = tr('طُلب تنزيل ملف تقدّم اللاعب الحالي.', 'The current player’s progress file was sent to downloads.');
 });
 importButton.addEventListener('click', () => {
+  if(active.id!==activeProfile().id)return location.reload();
   pendingImport = activeProfile().id;
   if (device?.openBackup) device.openBackup();
   else fileInput.click();
@@ -120,7 +128,7 @@ fileInput.addEventListener('change', async () => {
   const target = pendingImport;
   fileInput.value = '';
   if (!file) return;
-  try { importProgress(file.size > maxBackupBytes ? '' : await file.text(), target); }
+  try { importProgress(file.size > limit ? '' : await file.text(), target); }
   catch { importProgress('', target); }
 });
 window.fudoolBackupFile = (status, contents) => {
@@ -129,7 +137,7 @@ window.fudoolBackupFile = (status, contents) => {
   else if (status === 'error') backupStatus.textContent = tr('تعذّر فتح ملف التقدّم أو حفظه.', 'Could not open or save the progress file.');
 };
 
-if (device?.emailBackupAvailable?.()) {
+if (device?.emailBackupAvailable?.() || (!device && ['kokabfodool.com','www.kokabfodool.com'].includes(location.hostname) && location.protocol==='https:')) {
   const parentPanel = root.querySelector('[data-parent-backup]');
   import('./parent-backup.js?v=2')
     .then(module => module.mountParentBackup(parentPanel, () => label.textContent))
