@@ -31,12 +31,24 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
      const summary=page.locator('#book-library .book-promo-copy > span');
      const plus=lang==='ar'?'خدمات كوكب فضول بلس':'Kokab Fodool Plus services';
      assert((await summary.innerText()).includes(plus));
-     assert(await summary.evaluate(s=>{
-       const card=s.closest('a').getBoundingClientRect(), r=s.getBoundingClientRect();
-       return r.height>0 && r.top>=card.top && r.bottom<=card.bottom &&
-         r.left>=card.left && r.right<=card.right && s.scrollWidth<=s.clientWidth+1 &&
-         s.scrollHeight<=s.clientHeight+1;
-     }),'Family summary visible without clipping');
+     // Arabic glyphs may overhang the CSS line box. Check the rendered lines
+     // against the actual card and any ancestor that clips its contents.
+     const bounds=await summary.evaluate(async s=>{
+       await document.fonts.ready;
+       const link=s.closest('a'), card=link.getBoundingClientRect();
+       const range=document.createRange();
+       range.selectNodeContents(s);
+       const lines=[...range.getClientRects()].filter(r=>r.width>0);
+       const inside=box=>lines.every(r=>r.top>=box.top-1 && r.bottom<=box.bottom+1 &&
+         r.left>=box.left-1 && r.right<=box.right+1);
+       let fits=lines.length>0 && inside(card) && card.top>=0 && card.bottom<=innerHeight;
+       for(let el=s;el!==link;el=el.parentElement){
+         if(getComputedStyle(el).overflow!=='visible') fits= fits && inside(el.getBoundingClientRect());
+       }
+       return {fits,lines:lines.length,top:card.top,bottom:card.bottom,
+         content:[s.scrollWidth,s.scrollHeight],box:[s.clientWidth,s.clientHeight]};
+     });
+     assert(bounds.fits,'Family card '+lang+' '+width+' '+JSON.stringify(bounds));
    };
    await checkPlus();
    await entry.click();
