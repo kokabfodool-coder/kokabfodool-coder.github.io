@@ -1,0 +1,37 @@
+name: Verify and attach the signed bundle for Play internal testing
+on:
+  push:
+    branches: ['release/family-v8-play-update-96']
+    paths: ['.github/workflows/attach-verified-aab-96.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          github-token: ${{ github.token }}
+          run-id: 52261519882
+          path: verified
+      - name: Verify the exact release candidate before attaching it
+        run: |
+          set -euo pipefail
+          cd verified
+          echo '8ef47a2c095c128fd1072d11e43781879a78ee621accc6a611b996cc4d811fff  Kawkab-Fudool-8.0.0.aab' | sha256sum --check -
+          grep -F 'android:versionCode="96"' aab-manifest.xml
+          grep -F 'package="kokab.fodool"' aab-manifest.xml
+          mv Kawkab-Fudool-8.0.0.aab Kawkab-Fudool-8.0.0-96.aab
+      - name: Attach the original bundle for direct download
+        uses: actions/upload-artifact@v7
+        id: bundle
+        with:
+          archive: false
+          path: verified/Kawkab-Fudool-8.0.0-96.aab
+          if-no-files-found: error
+          retention-days: 3
+      - name: Link the bundle in the run summary
+        run: echo '[Kawkab-Fudool-8.0.0-96.aab](${{ steps.bundle.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
