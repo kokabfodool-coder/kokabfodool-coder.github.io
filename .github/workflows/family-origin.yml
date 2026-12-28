@@ -1,0 +1,21 @@
+name: Verify website Google button without signing in
+on:
+  push:
+    branches: [development/family-v8]
+    paths: ['.github/workflows/family-origin.yml','scripts/family-qa/origin.cjs']
+permissions:
+  contents: read
+jobs:
+  origin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/family-qa/origin.cjs
