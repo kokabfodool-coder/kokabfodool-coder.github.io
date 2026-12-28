@@ -20,6 +20,7 @@ function promptCode(title){
   const input=Object.assign(document.createElement('input'),{type:'password',inputMode:'numeric',pattern:'[0-9]{4,8}',maxLength:8,required:true,autocomplete:'off'});
   const ok=Object.assign(document.createElement('button'),{value:'yes',textContent:t('تأكيد','Confirm')});
   const cancel=Object.assign(document.createElement('button'),{value:'no',textContent:t('إلغاء','Cancel'),formNoValidate:true});
+  form.onsubmit=e=>{e.preventDefault();dialog.close(e.submitter?.value||'yes')};
   label.append(input);form.append(label,ok,cancel);dialog.append(form);
   dialog.addEventListener('close',()=>{const value=dialog.returnValue==='yes'?input.value:'';dialog.remove();resolve(value)},{once:true});
   document.body.append(dialog);dialog.showModal();input.focus();

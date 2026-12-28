@@ -20,8 +20,8 @@ module.exports=async function testHub(browser,origin){
   await page.locator('[data-volume=music]').waitFor();
   const avatar=page.locator('[aria-labelledby=player-settings-title] select').first();
   await avatar.selectOption('mishal');
-  await page.locator('.settings-preferences input[type=checkbox]').nth(2).check();
-  await page.reload();await page.waitForSelector('html.family-dark');
+  await page.getByRole('checkbox',{name:lang==='ar'?'الوضع الليلي':'Dark mode'}).check();
+  await page.waitForSelector('html.family-dark');await page.reload();await page.waitForSelector('html.family-dark');
   assert.equal(await avatar.inputValue(),'mishal');
   await page.locator('.f8-controls button').first().click();
   for(let i=0;i<2;i++){

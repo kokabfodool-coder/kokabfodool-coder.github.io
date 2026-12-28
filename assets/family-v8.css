@@ -17,8 +17,10 @@
 .family-status.warning{position:fixed;inset:8px 10px auto;background:#7d270f;color:white;padding:12px;text-align:center;font-weight:bold;border-radius:18px;z-index:25000;pointer-events:none}
 .f8-controls,.settings-card:has([data-player-form]){display:grid;gap:.8rem}
 .f8-controls[hidden],.settings-card[hidden],.f8-panel[hidden]{display:none!important}
-.app-game-card,[data-video-key]{position:relative}
-:is(.app-game-card,[data-video-key]) button.f8-heart{position:absolute;z-index:4;top:7px;inset-inline-end:7px;display:grid;place-items:center;width:40px;height:40px;padding:0;font:700 25px/1 sans-serif;color:#743caa;background:white;border-radius:50%;border:1px solid #ddcbf6;box-shadow:0 3px 7px #25144924;cursor:pointer}
+.f8-choice{position:relative;min-width:0;display:grid}
+.f8-choice[hidden]{display:none!important}
+.f8-choice>:is(.app-game-card,.v5-episode){width:100%;box-sizing:border-box;min-width:0;height:100%}
+.f8-choice>button.f8-heart{position:absolute;z-index:4;top:7px;inset-inline-end:7px;display:grid;place-items:center;width:40px;height:40px;padding:0;font:700 25px/1 sans-serif;color:#743caa;background:white;border-radius:50%;border:1px solid #ddcbf6;box-shadow:0 3px 7px #25144924;cursor:pointer}
 button.f8-heart[aria-pressed=true]{color:#d92463}
 @media(max-width:530px){.f8-tile{flex-direction:column;align-items:start;gap:7px;padding:12px}.f8-grid{gap:10px}.f8-tile img{width:42px;height:42px}.f8-stat,.f8-tile{font-size:.95rem}}
 @media(max-width:350px){.f8-grid{grid-template-columns:1fr}.f8-tile{flex-direction:row;align-items:center}}
