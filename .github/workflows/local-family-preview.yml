@@ -1,0 +1,144 @@
+name: Family 96 standalone phone preview
+on:
+  push:
+    branches: ['qa/family-preview-96']
+    paths: ['.github/workflows/local-family-preview.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Isolate local installation and keep the launcher distinguishable
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name, old, new in [
+              ('android-app/build.gradle', "applicationId 'kokab.fodool'", "applicationId 'kokab.fodool.preview'"),
+              ('android-app/play/AndroidManifest.xml','android:label="@string/app_name"', 'android:label="تجربة فضول"')]:
+              file=Path(name)
+              s=file.read_text()
+              assert s.count(old)==1
+              file.write_text(s.replace(old,new))
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Prepare signing key
+        id: signing
+        env:
+          RELEASE_BUNDLE: ${{ secrets.FUDOOL_RELEASE_BUNDLE }}
+          RELEASE_KEY_B64: ${{ secrets.FUDOOL_KEYSTORE_BASE64 }}
+          RELEASE_ALIAS: ${{ secrets.FUDOOL_KEY_ALIAS }}
+          RELEASE_STORE: ${{ secrets.FUDOOL_STORE_PASSWORD }}
+          RELEASE_PASS: ${{ secrets.FUDOOL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEY="$RUNNER_TEMP/fudool-signing.jks"
+          if [ -n "$RELEASE_BUNDLE" ]; then
+            python3 - "$KEY" <<'PY'
+          import os,sys,json,base64,pathlib
+          b=json.loads(base64.b64decode(os.environ['RELEASE_BUNDLE'].strip(),validate=True))
+          assert b['certificate_sha256']=='ee4e5f8887447d750263ce35798c3c0c0e5a7a01a03d678712ad49d48abdb729'
+          pathlib.Path(sys.argv[1]).write_bytes(base64.b64decode(b['keystore_base64'],validate=True))
+          for k,v in [('FUDOOL_KEY_ALIAS',b['alias']),('FUDOOL_STORE_PASSWORD',b['store_password']),('FUDOOL_KEY_PASSWORD',b['key_password']),('FUDOOL_CERT_SHA256',b['certificate_sha256'])]:
+              assert '\n' not in v and '\r' not in v
+              if 'PASSWORD' in k: print('::add-mask::'+v)
+              with open(os.environ['GITHUB_ENV'],'a') as f: f.write(k+'='+v+'\n')
+          PY
+            echo "kind=release" >> "$GITHUB_OUTPUT"
+          elif [ -n "$RELEASE_KEY_B64" ]; then
+            test -n "$RELEASE_ALIAS" && test -n "$RELEASE_STORE" && test -n "$RELEASE_PASS"
+            printf '%s' "$RELEASE_KEY_B64" | base64 -d > "$KEY"
+            echo "FUDOOL_KEY_ALIAS=$RELEASE_ALIAS" >> "$GITHUB_ENV"
+            echo "FUDOOL_STORE_PASSWORD=$RELEASE_STORE" >> "$GITHUB_ENV"
+            echo "FUDOOL_KEY_PASSWORD=$RELEASE_PASS" >> "$GITHUB_ENV"
+            echo "kind=release" >> "$GITHUB_OUTPUT"
+          else
+            echo 'Original release signing secret is required.' >&2
+            exit 1
+          fi
+          chmod 600 "$KEY"
+          echo "FUDOOL_KEYSTORE=$KEY" >> "$GITHUB_ENV"
+          echo "FUDOOL_CERT_SHA256=ee4e5f8887447d750263ce35798c3c0c0e5a7a01a03d678712ad49d48abdb729" >> "$GITHUB_ENV"
+      - name: Build a single standalone APK
+        run: |
+          set -euo pipefail
+          gradle -p android-app --no-daemon assembleRelease
+          mkdir -p build/play
+          cd build/play
+          cp ../play-gradle/outputs/apk/release/*-release.apk Kawkab-Fudool-Preview-96.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose --print-certs *.apk > apk-signature.txt
+          grep -F "$FUDOOL_CERT_SHA256" apk-signature.txt
+          "$tools/zipalign" -c -P 16 4 *.apk
+          "$tools/aapt" dump badging *.apk > apk-badging.txt
+          grep -F "name='kokab.fodool.preview' versionCode='96' versionName='8.0.0'" apk-badging.txt
+          grep -F "targetSdkVersion:'36'" apk-badging.txt
+          grep -F 'تجربة فضول' apk-badging.txt | head -c 200 || grep -q 'تجربة فضول' apk-badging.txt
+          sha256sum *.apk > SHA256SUMS
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fudool-signing.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fudool-Standalone-Preview-96
+          path: build/play/
+          if-no-files-found: error
+          retention-days: 2
+  verify-install:
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Fudool-Standalone-Preview-96
+          path: build/play
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          path: build/regular
+          github-token: ${{ github.token }}
+          run-id: 52245003912
+      - name: Check both builds before the Android tests
+        run: |
+          set -euo pipefail
+          (cd build/play && sha256sum -c SHA256SUMS)
+          (cd build/regular && sha256sum -c SHA256SUMS)
+          grep -F "name='kokab.fodool' versionCode='95'" build/regular/apk-badging.txt
+          mv build/play/Kawkab-Fudool-Preview-96.apk build/play/Kawkab-Fudool-8.0.0.apk
+          sed -i 's/^package=kokab\.fodool$/package=kokab.fodool.preview/' scripts/test-play-android.sh
+          cat > build/preview-test.sh <<'SH'
+          set -euo pipefail
+          export FUDOOL_PREVIOUS_PLAY_APK=build/regular/Kawkab-Fudool-8.0.0.apk
+          bash scripts/test-play-android.sh
+          adb shell dumpsys package kokab.fodool | grep -F 'versionCode=95'
+          adb shell dumpsys package kokab.fodool.preview | grep -F 'versionCode=96'
+          echo 'PASS side by side with original package 95 intact'
+          SH
+          sudo chmod a+rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -feature -Vulkan -memory 3072 -cores 2
+          script: bash build/preview-test.sh
