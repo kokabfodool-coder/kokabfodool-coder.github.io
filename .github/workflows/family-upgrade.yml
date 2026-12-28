@@ -1,4 +1,4 @@
-name: Verify in-place family upgrade
+name: Verify direct signed upgrade from production 93 to family 95
 on:
   push:
     branches: [development/family-v8]
@@ -17,15 +17,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Kawkab-Fudool-Google-Play-Signed
-          run-id: 52231757099
+          run-id: 51320082166
           path: build/old
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           name: Kawkab-Fudool-Google-Play-Signed
-          run-id: 52243724658
+          run-id: 52245003912
           path: build/new
           github-token: ${{ github.token }}
+      - name: Verify both existing packages before upgrading
+        run: |
+          grep -F "name='kokab.fodool' versionCode='93' versionName='7.0.0'" build/old/apk-badging.txt
+          grep -F "name='kokab.fodool' versionCode='95' versionName='8.0.0'" build/new/apk-badging.txt
+          (cd build/old && sha256sum -c SHA256SUMS)
+          (cd build/new && sha256sum -c SHA256SUMS)
+          sed -i 's/7[.]0[.]1 to 8[.]0[.]0/7.0.0 to 8.0.0/' scripts/family-qa/upgrade.sh
       - run: sudo chmod a+rw /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
