@@ -1,0 +1,36 @@
+name: Check signed offline game controls
+on:
+  push:
+    branches: [development/family-v8]
+    paths: ['.github/workflows/family-games.yml','scripts/test-play-android.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-game-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          run-id: 52242670857
+          path: build/play
+          github-token: ${{ github.token }}
+      - run: sudo chmod a+rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -feature -Vulkan -memory 3072 -cores 2
+          script: bash scripts/family-qa/games.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-game-testing
+          path: build/play-device/

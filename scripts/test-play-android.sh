@@ -70,7 +70,9 @@ for attempt in range(15):
                 captions = [normalize(node.get(key, '')) for key in ('text', 'content-desc', 'hint')]
                 visible.extend(text for text in captions if text)
                 exact = needle in captions
-                if label in ('الحكايات','الحلقات','الرئيسية') and not exact: continue
+                # A partial game title also matches its favourite button. Wait
+                # for the actual title to scroll into the viewport before tapping.
+                if label in ('الحكايات','الحلقات','الرئيسية','اكتب مع لُمعة','سيارة الحركات','مختبر روبو','ذاكرة فضول') and not exact: continue
                 if node_class:
                     if node.get('class') != node_class or node.get('enabled') != 'true':
                         continue
@@ -95,6 +97,7 @@ for attempt in range(15):
                 _, point = min(candidates)
                 if tap == 'yes':
                     subprocess.run(['adb','shell','input','tap',*point],check=True)
+                if tap == 'yes': print('Tap position:',point)
                 print('Android UI:', label, 'tapped' if tap == 'yes' else 'visible', flush=True)
                 sys.exit(0)
             # Some WebView versions omit the book subtree after returning from
