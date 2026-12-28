@@ -89,7 +89,6 @@ export function hub(games,stars,completed){
  const shortcuts=node('div',null,'settings-actions f8-shortcuts');
  shortcuts.append(link('#v5-worksheets',t('تصفح أوراق العمل','Browse worksheets')),link(pre+'/app/settings/',t('الصوت واسم اللاعب','Sound and player name')));
  hero.after(shortcuts,list,area);
- let count=0;
  function addStar(parent,k,title){
   if(parent.parentElement.classList.contains('f8-choice'))return;
   const wrap=node('div',null,'f8-choice');
@@ -97,9 +96,7 @@ export function hub(games,stars,completed){
   if(parent.dataset.gameId)new MutationObserver(()=>wrap.hidden=parent.hidden).observe(parent,{attributes:true,attributeFilter:['hidden']});
   const star=node('button',null,'f8-heart');
   star.type='button';star.dataset.like=k;
-  star.setAttribute('aria-label',t('تبديل المفضلة','Toggle favourite'));
-  const caption=parent.querySelector('strong');
-  if(caption){caption.id='f8-caption-'+(++count);star.setAttribute('aria-describedby',caption.id)}
+  star.setAttribute('aria-label',t('تبديل المفضلة · ','Toggle favourite · ')+title);
   function paint(){const on=!!get('likes')[k]?.on;star.textContent=on?'♥':'♡';star.setAttribute('aria-pressed',String(on))}
   star.onclick=e=>{
    e.preventDefault();e.stopPropagation();

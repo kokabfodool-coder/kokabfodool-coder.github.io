@@ -8,6 +8,8 @@ module.exports=async function testHub(browser,origin){
   const home=origin+(lang==='ar'?'':'/en');
   await page.goto(home+'/play-app/#v5-games');
   const heart=page.locator('[data-like="game:counting"]');
+  assert.equal(await heart.getAttribute('aria-describedby'),null);
+  assert.equal(await heart.locator('xpath=ancestor::a').count(),0);
   await heart.click();
   assert.equal(await heart.getAttribute('aria-pressed'),'true');
   assert(page.url().endsWith('#v5-games'));
