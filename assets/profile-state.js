@@ -60,8 +60,14 @@ export function addProfile(name, avatar, age) {
   const id = 'p-' + (crypto.randomUUID ? crypto.randomUUID() :
     Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
   const profile = {id, name, avatar, age};
+  const previous = localStorage.getItem(profilesKey);
   localStorage.setItem(profilesKey, JSON.stringify([...all, profile]));
-  switchProfile(id);
+  try { switchProfile(id); }
+  catch (error) {
+    if (previous === null) localStorage.removeItem(profilesKey);
+    else localStorage.setItem(profilesKey, previous);
+    throw error;
+  }
   return profile;
 }
 

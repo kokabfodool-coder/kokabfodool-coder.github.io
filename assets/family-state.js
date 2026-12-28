@@ -91,7 +91,7 @@ export function combine(left,right){
  for(const [id,b] of Object.entries(right.likes))likes[id]=newer(likes[id],b);
  return validate({version:2,levels:mergeLevels(left.levels,right.levels),games,stories,likes,profile:newer(left.profile,right.profile)});
 }
-export function apply(data,id,{identity=false,remember=true}={}){
+export function apply(data,id,{identity=false,remember=true,binding}={}){
  check(id===activeProfile().id);
  const old=snapshot(id),next=combine(old,data);
  const changes=[],stars=unpackLevels(next.levels);
@@ -110,6 +110,7 @@ export function apply(data,id,{identity=false,remember=true}={}){
   changes.push([key('identity',id),meta],[agePreferenceKey(id),meta.age]);
  }
  changes.push([storyKey(id),next.stories],[key('likes',id),next.likes]);
+ if(binding)changes.push([key('binding',id),binding]);
  atomic(changes);
  return restored;
 }

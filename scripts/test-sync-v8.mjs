@@ -45,6 +45,25 @@ const slots=await listSlots(config,uid,token);
 assert.equal(slots.filter(Boolean).length,2);
 assert(!slots[0].data.levels.includes('memory'));
 assert(!slots[1].data.levels.includes('counting'));
+// A failed restore must not switch the selected sibling or leave partial records.
+const interrupted=device();
+const sibling=addProfile('Existing','robot','6-7');
+put(prefix()+'memory',{scores:[3]});
+const original=interrupted.setItem;
+for(const suffix of ['fudool-active-profile-v1',':game:counting',':binding']){
+ const touched=new Set();
+ interrupted.setItem=(k,v)=>{
+  if(k.endsWith(suffix))throw Error('quota');
+  if(!interrupted.getItem(k))touched.add(k);
+  original(k,v);
+ };
+ assert.throws(()=>recover(slots[0],uid,1,'New'),/quota/);
+ assert.equal(activeProfile().id,sibling.id);
+ assert.equal(JSON.parse(interrupted.getItem('fudool-profiles-v1')).length,1);
+ for(const k of touched)assert.equal(interrupted.getItem(k),null);
+ assert(snapshot().levels.includes('memory:3'));
+}
+console.log('PASS failed recovery preserves active sibling and leaves no partial replica');
 const second=device();
 recover(slots[0],uid,1,'Private A2');
 const c=activeProfile().id;

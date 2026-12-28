@@ -1,6 +1,6 @@
 // New snapshots never overwrite a legacy slot. The opaque owner also protects
 // against two devices independently assigning their first player to slot one.
-import {activeProfile,profiles,read,addProfile,switchProfile,profilesKey,activeKey} from './profile-state.js?v=2';
+import {activeProfile,profiles,read,addProfile,profilesKey,activeKey} from './profile-state.js?v=2';
 import {snapshot,combine,apply,check,atomic,get,key} from './family-state.js';
 import {request} from './parent-backup.js?v=2';
 
@@ -28,14 +28,18 @@ export async function listSlots(config,uid,token){
 export function recover(remote,uid,n,name){
  check(remote&&name.trim()&&profiles().length<6);
  check(!profiles().some(p=>get('binding',p.id).owner===remote.owner));
- const old=activeProfile(),rows=read(profilesKey);
+ const old=localStorage.getItem(activeKey),rows=localStorage.getItem(profilesKey);
  const {avatar,age}=remote.data.profile;
  const created=addProfile(name,avatar,age);
  try{
-  apply(remote.data,created.id,{identity:true,remember:false});
-  atomic([[key('binding'),{uid,n,owner:remote.owner,last:Date.now()}]]);
+  apply(remote.data,created.id,{identity:true,remember:false,
+   binding:{uid,n,owner:remote.owner,last:Date.now()}});
  }catch(e){
-  atomic([[profilesKey,rows??undefined],[activeKey,old.id]]);throw e;
+  // The active key stores a raw ID, not a JSON-encoded string.
+  for(const [k,v] of [[profilesKey,rows],[activeKey,old]]){
+   if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
+  }
+  throw e;
  }
 }
 export async function enable(config,uid,token,id){
