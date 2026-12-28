@@ -1,4 +1,4 @@
-// Test only the official sign-in control on a local preview. No account, token or login.
+// Show the official account chooser without selecting an account or submitting credentials.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const origin='https://kokabfodool.com';
@@ -7,24 +7,11 @@ const origin='https://kokabfodool.com';
  try{
   const ctx=await browser.newContext({serviceWorkers:'block',locale:'en-US'});
   const page=await ctx.newPage();
-  const failures=[];
-  await page.addInitScript(()=>window.addEventListener('securitypolicyviolation',e=>console.log('VIOLATION',e.effectiveDirective,e.blockedURI.split('?')[0].slice(0,80))));
-  page.on('console',msg=>{
-   if(msg.text().startsWith('VIOLATION'))console.log(msg.text());
-   if(/origin is not allowed/i.test(msg.text()))failures.push('origin refused');
-   else if(/GSI_LOGGER/.test(msg.text())&&msg.type()==='error')failures.push('provider error');
-   else if(/violates.*(directive|policy)/i.test(msg.text()))failures.push('CSP warning');
-  });
-  page.on('response',async r=>{
+  await page.addInitScript(()=>window.addEventListener('securitypolicyviolation',e=>console.log('CSP',e.effectiveDirective,e.blockedURI.split('?')[0].slice(0,80))));
+  page.on('console',msg=>{if(msg.text().startsWith('CSP'))console.log(msg.text())});
+  ctx.on('response',r=>{
    const u=new URL(r.url());
-   if(u.hostname==='accounts.google.com'){
-    console.log('Identity Services',u.pathname.slice(0,45),r.status());
-    if(r.status()>=400){
-     failures.push('provider HTTP '+r.status());
-     const response=await r.text().catch(()=> '');
-     console.log('Response classification',response.match(/(?:the given origin is not allowed for the given client id|invalid_client|unregistered origin|access_denied|the given client id is not found|invalid origin|origin_mismatch)/ig)?.[0]||'unspecified');
-    }
-   }
+   if(u.origin!==origin&&(r.status()>=400||r.request().isNavigationRequest()||u.hostname==='identitytoolkit.googleapis.com'))console.log('Provider',u.hostname,u.pathname.slice(0,48),r.status());
   });
   await ctx.route('**/*',async route=>{
    const u=new URL(route.request().url());
@@ -33,16 +20,21 @@ const origin='https://kokabfodool.com';
     if(!local.startsWith(process.cwd()+'/')||!fs.existsSync(local))return route.abort();
     return route.fulfill({path:local});
    }
-   if(['https://accounts.google.com','https://www.gstatic.com','https://fonts.gstatic.com'].includes(u.origin))return route.continue();
+   if(u.protocol==='https:'&&['accounts.google.com','www.gstatic.com','fonts.gstatic.com','apis.google.com','kokab-fodool.firebaseapp.com','identitytoolkit.googleapis.com','ssl.gstatic.com','accounts.gstatic.com','fonts.googleapis.com','www.google.com'].includes(u.hostname))return route.continue();
    return route.abort();
   });
   await page.goto(origin+'/en/app/settings/');
   await page.getByRole('button',{name:'Sign in with Google'}).click({timeout:9000});
-  const button=page.frameLocator('iframe[src^="https://accounts.google.com/gsi/"]').getByRole('button').first();
-  const visible=await button.waitFor({state:'visible',timeout:12000}).then(()=>true,()=>false);
-  await page.waitForTimeout(2000);
-  console.log('GSI visible',visible,'diagnostic',failures);
-  assert(visible&&!failures.filter(f=>f!=='CSP warning').length);
-  console.log('PASS official Google control in isolated preview. No credentials entered.');
+  const btn=page.getByRole('button',{name:'Continue to Google'});
+  await btn.waitFor({timeout:15000});
+  const popupEvent=page.waitForEvent('popup',{timeout:15000});
+  await btn.click();
+  const popup=await popupEvent;
+  const input=popup.locator('input[type=email]').first();
+  const visible=await input.waitFor({state:'visible',timeout:20000}).then(()=>true,()=>false);
+  console.log('Google account entry visible:',visible);
+  assert(visible&&new URL(popup.url()).origin==='https://accounts.google.com');
+  await popup.close();
+  console.log('PASS Firebase sign-in popup reached Google. No credentials entered.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err.name);process.exitCode=1});

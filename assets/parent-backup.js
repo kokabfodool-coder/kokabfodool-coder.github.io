@@ -281,17 +281,41 @@ export async function mountParentBackup(root, playerLabel) {
       window.fudoolGoogleResult=accept;
       googleButton.onclick=()=>window.FudoolDevice.parentGoogleSignIn();
     }else{
-      googleButton.onclick=()=>{
-        googleButton.disabled=true;
-        const sdk=document.createElement('script');sdk.src='https://accounts.google.com/gsi/client';
-        sdk.onload=()=>{
-          const host=document.createElement('div');googleButton.replaceWith(host);
-          window.google.accounts.id.initialize({client_id:config.googleClientId,callback:result=>accept(result.credential),auto_select:false});
-          window.google.accounts.id.renderButton(host,{type:'standard',size:'large',width:220});
-        };
-        sdk.onerror=()=>{googleButton.disabled=false;status.textContent=tr('تحقق من اتصال الإنترنت.','Check your connection.')};
-        document.head.append(sdk);
-      };
+      // Load the official SDK only when a parent requests Google sign-in.
+      // A separate user gesture opens the popup even on slow mobile connections.
+      let webAuth;
+      googleButton.onclick=()=>run(async()=>{
+        if(!webAuth){
+          status.textContent=tr('جارٍ تجهيز الدخول…','Preparing sign-in…');
+          const [{initializeApp},sdk]=await Promise.all([
+            import('https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js')
+          ]);
+          const app=initializeApp({apiKey:config.apiKey,projectId:config.projectId,
+            authDomain:config.projectId+'.firebaseapp.com'},'parent-web');
+          const client=sdk.initializeAuth(app,{persistence:sdk.inMemoryPersistence,
+            popupRedirectResolver:sdk.browserPopupRedirectResolver});
+          client.languageCode=ar?'ar':'en';
+          webAuth={sdk,client};
+          googleButton.textContent=tr('متابعة إلى Google','Continue to Google');
+          status.textContent=tr('اضغط للمتابعة في نافذة Google.','Continue in the Google window.');
+          return;
+        }
+        const {sdk,client}=webAuth;
+        try{
+          const {user}=await sdk.signInWithPopup(client,new sdk.GoogleAuthProvider());
+          const token=await user.getIdTokenResult();
+          if(activeProfile().id!==initialId)return location.reload();
+          await acceptLogin({localId:user.uid,email:user.email,idToken:token.token,
+            refreshToken:user.refreshToken,expiresIn:Math.max(0,(Date.parse(token.expirationTime)-Date.now())/1000)});
+        }catch(err){
+          if(err.code==='auth/popup-closed-by-user'){status.textContent='';return}
+          if(err.code==='auth/popup-blocked'){
+            status.textContent=tr('اسمح بفتح نافذة Google ثم أعد المحاولة.','Allow the Google popup and retry.');return;
+          }
+          throw err;
+        }finally{await sdk.signOut(client)}
+      });
     }
   }
   authForm.addEventListener('submit', event => {

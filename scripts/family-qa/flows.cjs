@@ -25,7 +25,11 @@ const origin='https://kokabfodool.com';
     }
     const send=(json,status=200)=>route.fulfill({status,json,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'authorization,content-type','access-control-allow-methods':'GET,POST,OPTIONS'}});
     if(req.method()==='OPTIONS')return send({});
-    if(url.hostname==='accounts.google.com'&&p==='/gsi/client')return route.fulfill({contentType:'text/javascript',body:"window.google={accounts:{id:{initialize(o){this.o=o},renderButton(e){e.textContent='Test Google';e.onclick=()=>this.o.callback({credential:'mock-id'})}}}}"});
+    if(url.hostname==='www.gstatic.com')return route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':origin},body:p.endsWith('firebase-app.js')?'export const initializeApp=()=>({})':`
+     export const initializeAuth=()=>({}), signOut=async()=>{}, GoogleAuthProvider=class {};
+     export const signInWithPopup=async()=>({user:{uid:'mock',email:'demo@example.invalid',refreshToken:'mock-refresh',
+      getIdTokenResult:async()=>({token:'mock-token',expirationTime:new Date(Date.now()+3600000).toISOString()})}});
+    `});
     if(p.endsWith(':signInWithIdp')){
      assert.equal(new URLSearchParams(req.postDataJSON().postBody).get('id_token'),'mock-id');
      return send({localId:'mock',email:'demo@example.invalid',idToken:'mock-token',refreshToken:'mock-refresh',expiresIn:3600});
@@ -49,7 +53,7 @@ const origin='https://kokabfodool.com';
    await page.screenshot({path:'family-review/'+kind+'-more.png'});
    await page.goto(origin+'/en/app/settings/');
    await page.getByRole('button',{name:'Sign in with Google'}).click();
-   if(kind==='website')await page.getByText('Test Google').click();
+   if(kind==='website')await page.getByText('Continue to Google').click();
    await page.getByText('demo@example.invalid').filter({visible:true}).first().waitFor();
    if(kind==='website'){
     await page.evaluate(()=>localStorage.setItem('fudool-games-v1:counting',JSON.stringify({scores:[3,2],checkpoints:{2:{round:1,mistakes:0}},lastLevel:2,lastPlayed:1})));
