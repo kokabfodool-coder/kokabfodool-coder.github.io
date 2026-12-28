@@ -14,6 +14,26 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   for(const lang of ['ar','en']) for(const width of [320,390,768,1280]){
    const page=await browser.newPage({viewport:{width,height:844}});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const siteHome=origin+(lang==='ar'?'/':'/en/');
+   await page.goto(siteHome,{waitUntil:'load'});
+   const entry=page.locator('.home-page > #book-library:first-child .book-promo-link');
+   assert.equal(await page.locator('#book-library').count(),1);
+   assert.equal(await entry.getAttribute('href'),new URL(siteHome).pathname+'play-app/#v5-family');
+   assert(await entry.evaluate(async a=>{
+     await a.querySelector('img').decode();
+     const r=a.getBoundingClientRect();
+     return r.top>=0 && r.bottom<innerHeight && r.left>=0 && r.right<=innerWidth &&
+       r.bottom<=document.querySelector('.home-hero').getBoundingClientRect().top+1 &&
+       a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+   }),'Family entry above hero, fully visible and clickable');
+   const entryText=await entry.innerText();
+   await entry.click();
+   await page.locator('[data-v5-view="family"]').waitFor({state:'visible'});
+   assert.equal(await page.locator('.family-title + .family-grid a').count(),3);
+   await page.locator('[data-v5-view="family"] > .family-back').click();
+   await page.locator('[data-v5-view="home"]').waitFor({state:'visible'});
+   assert.equal((await page.locator('#book-library .book-promo-link').innerText()).trim(),entryText.trim());
+   console.log('PASS website family entry before hero and direct access to three tools',lang,width);
    await page.goto(origin+(lang==='ar'?'/play-app/':'/en/play-app/'),{waitUntil:'networkidle'});
    const visible=async v=>{await page.locator('[data-v5-view="'+v+'"]').waitFor({state:'visible',timeout:8000});};
    const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow '+lang+' '+width);

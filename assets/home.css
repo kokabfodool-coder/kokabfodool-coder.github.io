@@ -3,6 +3,12 @@
   --home-gold: #fff1be;
 }
 
+/* Share the app's family card, with room below the site navigation. */
+.home-page > .book-library-promo-app {
+  width: min(100% - 24px, 1008px);
+  margin: .8rem auto;
+}
+
 .home-page .home-hero {
   padding-block: clamp(1.25rem, 3.5vw, 3rem);
   background: radial-gradient(ellipse at 85% 90%, #fff0cf 0%, transparent 54%), var(--home-lavender);
