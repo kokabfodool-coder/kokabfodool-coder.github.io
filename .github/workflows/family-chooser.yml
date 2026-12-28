@@ -1,0 +1,64 @@
+name: Verify signed native Google sign-in launch
+on:
+  push:
+    branches: [development/family-v8]
+    paths: ['.github/workflows/family-chooser.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chooser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          run-id: 52245003912
+          path: build/play
+          github-token: ${{ github.token }}
+      - name: Prepare a clean account-free native login check
+        run: |
+          sudo chmod a+rw /dev/kvm
+          (cd build/play && sha256sum -c SHA256SUMS)
+          cat >build/check.sh <<'SH'
+          set -euo pipefail
+          test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          mkdir -p build/play-device
+          sed -n '/^find_label() {$/,/^}$/p' scripts/test-play-android.sh >build/find-label.sh
+          source build/find-label.sh
+          adb shell wm size 390x844
+          adb shell wm density 160
+          adb shell input keyevent 82
+          adb install build/play/*.apk
+          adb shell am start -W -n kokab.fodool/com.kokabfodool.shell.MainActivity
+          find_label 'المزيد' yes
+          find_label 'الحساب والحفظ' yes
+          find_label 'تسجيل الدخول باستخدام Google' yes android.widget.Button
+          # Stop on the provider's first visible screen. Never supply user credentials.
+          for attempt in $(seq 1 16); do
+            current=$(adb shell dumpsys window | grep -m1 'mCurrentFocus=' || true)
+            if echo "$current" | grep -Eqi 'com.google.android.gms|com.android.credentialmanager|com.android.intentresolver|com.google.android.credentialmanager'; then
+              echo "$current" | cut -c1-155
+              echo 'PASS signed Android 95 hands off to native account provider, no credentials submitted'
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "$current" | cut -c1-155
+          adb shell uiautomator dump /sdcard/chooser.xml >/dev/null
+          adb exec-out cat /sdcard/chooser.xml | python3 -c 'import sys,xml.etree.ElementTree as ET; ui=ET.fromstring(sys.stdin.read());print(sorted({n.get("package") for n in ui.iter("node")}));print([n.get("text")[:90] for n in ui.iter("node") if "تعذّر" in n.get("text","")])'
+          exit 1
+          SH
+          bash -n build/check.sh
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis_playstore
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -feature -Vulkan -memory 3072 -cores 2
+          script: bash build/check.sh
