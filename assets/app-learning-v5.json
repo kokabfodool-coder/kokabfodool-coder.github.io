@@ -1196,6 +1196,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/guess/video-343831754b5f524e435630/",
+            "image": "/assets/channel/481uK_RNCV0.jpg",
+            "title": "🔍 مَنْ يفتح الصدف بحجر؟ 🐚 | خمّن مع فضّول!",
+            "video": "https://www.youtube.com/shorts/481uK_RNCV0"
+          },
+          {
             "route": "/series/guess/video-5261566338346667497949/",
             "image": "/assets/channel/RaVc84fgIyI.jpg",
             "title": "أيّ بذرة ستطير مع الرياح؟ 🌱💨 | خمّن مع فضّول!",
@@ -1338,6 +1344,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/guess/video-343831754b5f524e435630/",
+            "image": "/assets/channel/481uK_RNCV0.jpg",
+            "title": "🔍 مَنْ يفتح الصدف بحجر؟ 🐚 | خمّن مع فضّول!",
+            "video": "https://www.youtube.com/shorts/481uK_RNCV0"
+          },
           {
             "route": "/en/series/guess/video-5261566338346667497949/",
             "image": "/assets/channel/RaVc84fgIyI.jpg",
@@ -1903,9 +1915,9 @@
     }
   ],
   "latest": [
+    "481uK_RNCV0",
     "RaVc84fgIyI",
     "YAdRe4bCGHc",
-    "fjEd-LKJ3KU",
-    "z2dbIcF94do"
+    "fjEd-LKJ3KU"
   ]
 }
