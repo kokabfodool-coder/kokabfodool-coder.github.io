@@ -8,16 +8,22 @@ const origin='https://kokabfodool.com';
   const ctx=await browser.newContext({serviceWorkers:'block',locale:'en-US'});
   const page=await ctx.newPage();
   const failures=[];
+  await page.addInitScript(()=>window.addEventListener('securitypolicyviolation',e=>console.log('VIOLATION',e.effectiveDirective,e.blockedURI.split('?')[0].slice(0,80))));
   page.on('console',msg=>{
+   if(msg.text().startsWith('VIOLATION'))console.log(msg.text());
    if(/origin is not allowed/i.test(msg.text()))failures.push('origin refused');
    else if(/GSI_LOGGER/.test(msg.text())&&msg.type()==='error')failures.push('provider error');
    else if(/violates.*(directive|policy)/i.test(msg.text()))failures.push('CSP warning');
   });
-  page.on('response',r=>{
+  page.on('response',async r=>{
    const u=new URL(r.url());
    if(u.hostname==='accounts.google.com'){
     console.log('Identity Services',u.pathname.slice(0,45),r.status());
-    if(r.status()>=400)failures.push('provider HTTP '+r.status());
+    if(r.status()>=400){
+     failures.push('provider HTTP '+r.status());
+     const response=await r.text().catch(()=> '');
+     console.log('Response classification',response.match(/(?:the given origin is not allowed for the given client id|invalid_client|unregistered origin|access_denied|the given client id is not found|invalid origin|origin_mismatch)/ig)?.[0]||'unspecified');
+    }
    }
   });
   await ctx.route('**/*',async route=>{
