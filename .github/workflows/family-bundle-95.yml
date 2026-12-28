@@ -1,0 +1,34 @@
+name: Verified Play bundle 95
+on:
+  push:
+    branches: [development/family-v8]
+    paths: ['.github/workflows/family-bundle-95.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify-bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          run-id: 52245003912
+          path: signed
+          github-token: ${{ github.token }}
+      - name: Check the exact app bundle tested with the matching APK
+        working-directory: signed
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS
+          echo '8e6d5e082d333f4c4941310f840a39ea61cb22bfd3b274e47e5e068102cdf9a7  Kawkab-Fudool-8.0.0.aab' | sha256sum -c -
+          grep -q 'android:versionCode="95"' aab-manifest.xml
+          grep -q 'package="kokab.fodool"' aab-manifest.xml
+          jarsigner -verify Kawkab-Fudool-8.0.0.aab | grep -F 'jar verified.'
+      - uses: actions/upload-artifact@v7
+        with:
+          path: signed/Kawkab-Fudool-8.0.0.aab
+          archive: false
+          retention-days: 1
+          if-no-files-found: error
