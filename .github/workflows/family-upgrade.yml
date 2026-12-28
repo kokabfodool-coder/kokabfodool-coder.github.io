@@ -1,0 +1,37 @@
+name: Verify in-place family upgrade
+on:
+  push:
+    branches: [development/family-v8]
+    paths: ['.github/workflows/family-upgrade.yml','scripts/family-qa/upgrade.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          run-id: 52231757099
+          path: build/old
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kawkab-Fudool-Google-Play-Signed
+          run-id: 52240525678
+          path: build/new
+          github-token: ${{ github.token }}
+      - run: sudo chmod a+rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -feature -Vulkan -memory 3072 -cores 2
+          script: bash scripts/family-qa/upgrade.sh
