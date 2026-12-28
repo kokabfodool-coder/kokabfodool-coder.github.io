@@ -1,6 +1,7 @@
 import {read} from './profile-state.js?v=2';
 const pinKey='fudool-device-guard-v8';
 const ar=document.documentElement.lang==='ar', t=(a,b)=>ar?a:b;
+let expiry=0;
 let unlocked='',inFlight;
 export const hasPin=()=>!!read(pinKey);
 export function lock(){unlocked=''}
@@ -28,7 +29,7 @@ function promptCode(title){
 }
 async function verify(){
  const saved=read(pinKey);
- if(!saved||saved.hash===unlocked)return true;
+ if(!saved||(saved.hash===unlocked&&Date.now()<expiry))return true;
  if(saved.until>Date.now()){alert(t('انتظر دقيقة ثم حاول مجددًا.','Wait a minute before trying again.'));return false}
  const code=await promptCode(t('رمز ولي الأمر','Parent PIN'));
  if(!code)return false;
@@ -39,7 +40,7 @@ async function verify(){
  }
  if(read(pinKey)?.hash!==saved.hash)return false;
  localStorage.setItem(pinKey,JSON.stringify({hash:saved.hash,salt:saved.salt}));
- unlocked=saved.hash;return true;
+ expiry=Date.now()+120000;unlocked=saved.hash;return true;
 }
 export function permit(){
  return inFlight??=verify().finally(()=>{inFlight=null});

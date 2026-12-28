@@ -82,7 +82,7 @@ export async function mountParentBackup(root, playerLabel) {
       });
       button(tr('إيقاف المزامنة على الجهاز','Disconnect on this device'),async()=>{
         if(confirm(tr('فصل هذا الملف؟ تبقى النسختان محفوظتين.','Disconnect this player and keep both copies?'))){
-          atomic([[key('binding'),undefined]]);signal();
+          (await import('./family-cloud.js')).disconnect(initialId);signal();
         }
       });
     }
@@ -227,7 +227,9 @@ export async function mountParentBackup(root, playerLabel) {
     try { await operation(); }
     catch (error) {
       if (!quiet) {
-        if (error.reason === 'EMAIL_EXISTS') {
+        if(error.message==='no free slot'){
+          status.textContent=tr('امتلأت ملفات العائلة الستة. استعد ملفًا موجودًا.','Six family profiles are already linked. Recover an existing player.');
+        }else if (error.reason === 'EMAIL_EXISTS') {
           status.textContent = tr('هذا البريد مسجّل. اختر تسجيل الدخول.', 'This email already has an account. Choose Sign in.');
           reset.hidden = false;
         } else if (['INVALID_LOGIN_CREDENTIALS', 'INVALID_PASSWORD', 'EMAIL_NOT_FOUND'].includes(error.reason)) {
@@ -363,7 +365,7 @@ export async function mountParentBackup(root, playerLabel) {
       : tr('التقدّم على الجهاز يطابق النسخة أو يتجاوزها.', 'Progress on this device already meets or exceeds this backup.');
   }));
   function signOut() {
-    for(const player of profiles())if(get('binding',player.id).uid===session?.uid&&session?.uid)atomic([[key('binding',player.id),undefined]]);
+    for(const player of profiles())if(get('binding',player.id).uid===session?.uid&&session?.uid)atomic([[key('disconnected',player.id),get('binding',player.id)],[key('binding',player.id),undefined]]);
     session = undefined;
     saveSession();
     authForm.reset();
@@ -386,13 +388,12 @@ export async function mountParentBackup(root, playerLabel) {
     }
     if (!window.confirm(tr('حذف حساب ولي الأمر وجميع نسخه المحفوظة؟', 'Delete the parent account and all its online backups?'))) return;
     const idToken = await accessToken();
-    const writes=[...slot.options].map(option=>({delete:documentName(option.value)}));
-    if(config.familySync)writes.push(...[...slot.options].map(option=>({delete:documentName(option.value).replace('/familyBackups/','/familySync/')})));
-    await commit(writes);
-    try{
-      await auth('delete', {idToken});
-    }catch{
-      status.textContent=tr('حُذفت النسخ السحابية وقد يبقى الحساب مفتوحًا. تحقق من تسجيل الدخول وأعد محاولة حذف الحساب. لم تُحذف بيانات الجهاز.','Cloud copies deleted. Account deletion unconfirmed. Check sign-in and retry. Local progress is intact.');
+    const {closeFamily}=await import('./family-delete.js');
+    try{await closeFamily({config,uid:session.uid,token:idToken,auth,request})}
+    catch(e){
+      status.textContent=e.message==='restored'?
+        tr('لم يتم الحذف. أُعيدت النسخ السحابية.','Deletion failed. Online backups restored.'):
+        tr('لم يتأكد اكتمال الحذف. راجع الحساب والنسخ قبل المحاولة مجددًا. بيانات الجهاز لم تتغيّر.','Deletion not confirmed. Check the account and backups before retrying. Local progress is unchanged.');
       return;
     }
     signOut();

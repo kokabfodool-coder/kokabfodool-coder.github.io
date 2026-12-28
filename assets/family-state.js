@@ -33,25 +33,27 @@ export function save(type,value,id=activeProfile().id){
  try{atomic([[key(type,id),value]])}catch(e){signal(false);throw e}
  signal();
 }
+const only=(x,fields)=>Object.keys(x).every(k=>fields.includes(k));
 function validate(snapshot){
+ check(only(snapshot,['version','levels','games','stories','likes','profile']));
  const {version,levels,games,stories,likes,profile}=snapshot;
  check(version===2&&record(games)&&record(stories)&&record(likes)&&record(profile));
  check(new TextEncoder().encode(JSON.stringify(snapshot)).length<=limit);
  for(const [id,stars] of unpackLevels(levels)) check(stars.length<=gameCounts.get(id));
- check(avatars.includes(profile.avatar)&&['all',...ageGroups].includes(profile.age)&&nat(profile.at));
+ check(only(profile,['age','avatar','at'])&&avatars.includes(profile.avatar)&&['all',...ageGroups].includes(profile.age)&&nat(profile.at));
  for(const [id,g] of Object.entries(games)){
   const count=gameCounts.get(id);
-  check(count&&record(g)&&nat(g.lastPlayed)&&nat(g.lastLevel,count-1)&&record(g.checkpoints)&&record(g.orders));
-  for(const [i,c] of Object.entries(g.checkpoints))check(String(+i)===i&&nat(+i,count-1)&&record(c)&&nat(c.round,999)&&nat(c.mistakes));
+  check(count&&record(g)&&only(g,['lastPlayed','lastLevel','checkpoints','orders','agePath'])&&(!g.agePath||ageGroups.includes(g.agePath))&&nat(g.lastPlayed)&&nat(g.lastLevel,count-1)&&record(g.checkpoints)&&record(g.orders));
+  for(const [i,c] of Object.entries(g.checkpoints))check(String(+i)===i&&nat(+i,count-1)&&record(c)&&only(c,['round','mistakes'])&&nat(c.round,999)&&nat(c.mistakes));
   for(const [i,o] of Object.entries(g.orders))check(String(+i)===i&&nat(+i,count-1)&&Array.isArray(o)&&o.length<=256&&new Set(o).size===o.length&&o.every(n=>nat(n,o.length-1)));
  }
  for(const [id,s] of Object.entries(stories)){
-  check(slug(id)&&record(s)&&nat(s.at??0)&&nat(s.page??0,10000));
+  check(slug(id)&&record(s)&&only(s,['at','favorite','page','completed','quizPassed'])&&nat(s.at??0)&&nat(s.page??0,10000));
   for(const k of ['completed','quizPassed','favorite'])check(s[k]===undefined||typeof s[k]==='boolean');
  }
  for(const [id,v] of Object.entries(likes)){
   const [kind,value,...rest]=id.split(':');
-  check(!rest.length&&((kind==='game'&&gameCounts.has(value))||(kind==='video'&&/^[A-Za-z0-9_-]{11}$/.test(value)))&&record(v)&&nat(v.at)&&typeof v.on==='boolean');
+  check(!rest.length&&((kind==='game'&&gameCounts.has(value))||(kind==='video'&&/^[A-Za-z0-9_-]{11}$/.test(value)))&&record(v)&&only(v,['at','on'])&&nat(v.at)&&typeof v.on==='boolean');
  }
  return snapshot;
 }
@@ -64,6 +66,7 @@ export function snapshot(id=activeProfile().id){
   if(!g)continue;
   const {lastPlayed=0,lastLevel=0,checkpoints={},orders={}}=g;
   games[game]={lastPlayed,lastLevel,checkpoints,orders};
+  if(ageGroups.includes(g.agePath))games[game].agePath=g.agePath;
  }
  const profile={avatar:p.avatar,age:read(agePreferenceKey(id))||p.age,at:get('identity',id).at??0};
  return validate({version:2,levels:snapshotLevels(id),games,stories:read(storyKey(id))??{},likes:get('likes',id),profile});

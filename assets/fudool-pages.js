@@ -306,6 +306,7 @@ async function downloadControls(story, controls, notice) {
                         '/stories/', catalogURL, '/assets/fudool-pages-cover.webp', '/assets/fudool-pages.js',
                         '/assets/fudool-pages.css', '/assets/profile-state.js',
                         '/assets/audio-settings.js', '/assets/story-page-turn.wav',
+                        '/assets/family-runtime.js', '/assets/family-guard.js', '/assets/family-state.js', '/assets/family-v8.css', '/assets/progress-transfer.js', '/assets/game-age-paths.js',
                         ...story.pages.map(page => base + page.image)]);
                     notice.textContent = 'القصة جاهزة للقراءة دون إنترنت.';
                 } catch (error) {

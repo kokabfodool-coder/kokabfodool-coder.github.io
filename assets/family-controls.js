@@ -86,3 +86,5 @@ function protect(){
 protect();window.addEventListener('pagehide',protect);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)protect()});
 window.dispatchEvent(new Event('offline-refresh-family'));
+window.addEventListener('pageshow',()=>{if(activeProfile().id!==p.id)location.reload()});
+window.addEventListener('storage',()=>{if(activeProfile().id!==p.id)location.reload()});

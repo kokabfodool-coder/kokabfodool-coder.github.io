@@ -15,7 +15,7 @@ async function call(url, {data, token} = {}) {
       method: data ? 'POST' : 'GET', headers, body: data && JSON.stringify(data),
       credentials: 'omit', cache: 'no-store', redirect: 'error', signal: controller.signal,
     });
-    if (!response.ok) throw Error('request failed');
+    if (!response.ok) throw Object.assign(Error('request failed'),{status:response.status});
     return await response.json();
   } finally {
     clearTimeout(timeout);
@@ -37,13 +37,8 @@ async function deleteAccount() {
   const user = (await auth('lookup', {idToken})).users?.[0];
   if (user?.localId !== localId) throw Error('identity');
   if (user.emailVerified) {
-    const database = 'projects/' + config.projectId + '/databases/(default)';
-    const writes = Array.from({length: 6}, (_, index) => ({
-      delete: database + '/documents/familyBackups/' + localId + '/slots/' + (index + 1),
-    }));
-    if(config.familySync)writes.push(...writes.map(w=>({delete:w.delete.replace('/familyBackups/','/familySync/')})));
-    await call('https://firestore.googleapis.com/v1/' + database + '/documents:commit',
-      {token: idToken, data: {writes}});
+    const {closeFamily}=await import('./family-delete.js');
+    return closeFamily({config,uid:localId,token:idToken,auth,request:call});
   }
   await auth('delete', {idToken});
 }

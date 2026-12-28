@@ -1,6 +1,6 @@
 {
-  "version": "family8-502363c378d4c1a0",
-  "bytes": 45495320,
+  "version": "family8-f1951179f07e894e",
+  "bytes": 45501672,
   "files": [
     "/",
     "/app/",
@@ -258,6 +258,7 @@
     "/assets/family-books.js",
     "/assets/family-cloud.js",
     "/assets/family-controls.js",
+    "/assets/family-delete.js",
     "/assets/family-guard.js",
     "/assets/family-hub.js",
     "/assets/family-runtime.js",

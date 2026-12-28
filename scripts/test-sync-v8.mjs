@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {addProfile,activeProfile,prefix,read,switchProfile} from '../assets/profile-state.js?v=2';
 import {snapshot,key,storyKey,get} from '../assets/family-state.js';
 globalThis.document={documentElement:{lang:'ar'}};
-const {enable,listSlots,sync,recover,backgroundSync}=await import('../assets/family-cloud.js');
+const {enable,listSlots,sync,recover,backgroundSync,disconnect}=await import('../assets/family-cloud.js');
 const config={projectId:'test-fudool',familySync:true};
 const db=new Map();
 let revisions=0,network=true,conflict=false;
@@ -62,6 +62,25 @@ await assert.rejects(sync(config,uid,token,c,true),/wrong profile/);
 put(key('binding'),bound);assert(!snapshot().levels.includes('memory'));
 globalThis.localStorage=first;switchProfile(a.id);
 await backgroundSync(a.id,true);assert(snapshot().levels.includes('counting:33'));
+disconnect(a.id);await enable(config,uid,token,a.id);
+assert.equal(db.size,2);assert.equal(get('binding').n,1);
 const after=revisions;assert.equal(await backgroundSync(a.id,true),false);assert.equal(revisions,after);
 switchProfile(b.id);assert(!snapshot().levels.includes('counting'));
 console.log('PASS isolated family slots, two devices, duplicates, wrong owner, conflict retry, offline, convergence');
+const {closeFamily}=await import('../assets/family-delete.js');
+let phase=0;
+const fake=async(url,options)=>{
+ if(!url.endsWith(':commit')){
+  if(url.endsWith('/slots/1'))return {fields:{v:'sample'},updateTime:'version1'};
+  throw Object.assign(Error(),{status:404});
+ }
+ const writes=options.data.writes;
+ if(!phase++)assert.equal(writes.length,12);
+ else{assert.equal(writes.length,2);assert(writes.every(w=>w.currentDocument.exists===false&&w.update.fields.v==='sample'))}
+};
+await assert.rejects(closeFamily({config,uid,token,request:fake,auth:async action=>{
+ if(action==='delete')throw Error('interrupted');
+ return {users:[{localId:uid}]};
+}}),/restored/);
+assert.equal(phase,2);
+console.log('PASS interrupted account deletion restores data only after identity confirmation');

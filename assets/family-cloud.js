@@ -9,6 +9,10 @@ const path=(config,uid,n)=>{
  check(/^[\w-]{1,128}$/.test(uid)&&/^[1-6]$/.test(n));
  return 'projects/'+config.projectId+'/databases/(default)/documents/familySync/'+uid+'/slots/'+n;
 };
+export function disconnect(id){
+ const binding=get('binding',id);
+ if(binding.uid)atomic([[key('disconnected',id),binding],[key('binding',id),undefined]]);
+}
 const headers=(token)=>({token});
 async function fetchRemote(name,token){
  try{
@@ -37,9 +41,11 @@ export function recover(remote,uid,n,name){
 export async function enable(config,uid,token,id){
  const slots=await listSlots(config,uid,token);
  check(activeProfile().id===id&&!get('binding',id).uid);
- const n=slots.findIndex(x=>!x)+1;
+ const previous=get('disconnected',id);
+ const existing=previous.uid===uid&&previous.owner&&slots[previous.n-1]?.owner===previous.owner;
+ const n=existing?previous.n:slots.findIndex(x=>!x)+1;
  if(!n)throw Error('no free slot');
- const binding={uid,n,owner:crypto.randomUUID()};
+ const binding={uid,n,owner:existing?previous.owner:crypto.randomUUID()};
  // Reserve locally first so that interrupted requests can be reconciled.
  atomic([[key('binding',id),binding]]);
  try{await sync(config,uid,token,id,true)}
@@ -71,10 +77,12 @@ export async function sync(config,uid,token,id,pull=false){
   check(valid());
   // Never replace a running game's board or a reader's pending page.
   const changed=JSON.stringify(local)!==payload;
+  if(pull&&changed&&JSON.stringify(snapshot(id))!==JSON.stringify(local))continue;
   if(pull&&changed)apply(combined,id,{identity:true});
   atomic([[key('binding',id),{...binding,last:Date.now()}]]);
   return changed;
  }
+ throw Error('concurrent local change');
 }
 export async function backgroundSync(id,pull){
  const binding=get('binding',id);

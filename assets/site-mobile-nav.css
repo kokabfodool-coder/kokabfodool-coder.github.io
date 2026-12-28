@@ -171,7 +171,7 @@ html.playing-round,html.playing-round body{
   overflow:clip!important;overscroll-behavior:none;scroll-behavior:auto!important;
 }
 html.playing-round body>#main{position:fixed;inset:0;max-width:none!important;width:100%!important;height:100dvh!important;padding:0!important;margin:0!important;overflow:clip!important}
-html.playing-round body>:not(#main,.download-app-bubble,.play-flight,script,style,link){display:none!important}
+html.playing-round body>:not(#main,.download-app-bubble,.play-flight,.family-status,.family-dialog,script,style,link){display:none!important}
 html.playing-round #main>:not(.game-shell){display:none!important}
 html.playing-round #main .game-shell{
   position:absolute;inset:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);

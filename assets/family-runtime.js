@@ -36,7 +36,7 @@ function describe(){
  report(b.last?tr('آخر مزامنة ','Last sync ')+new Date(b.last).toLocaleString(ar?'ar':'en'):tr('المزامنة معلّقة','Sync pending'));
 }
 async function flush(){
- if(!home||!get('binding',id).uid||document.hidden||failed||!navigator.onLine||activeProfile().id!==id)return describe();
+ if(!(home||game||document.querySelector('[data-reader]'))||!get('binding',id).uid||document.hidden||failed||!navigator.onLine||activeProfile().id!==id)return describe();
  if(busy){again=true;return}
  busy=true;
  try{
@@ -109,7 +109,7 @@ if(game){
  }
  reminder=pref().rest?Math.floor((get('activity',id)[day()]?.seconds||0)/(pref().rest*60)):0;
  for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>lastInteraction=Date.now());
- setInterval(tick,2000);tick();
+ setInterval(()=>tick(),2000);tick();
  document.addEventListener('visibilitychange',()=>tick(true));window.addEventListener('pagehide',()=>tick(true));
 }
 if(home&&/FudoolAndroidUnified/.test(navigator.userAgent)&&!location.hash){
