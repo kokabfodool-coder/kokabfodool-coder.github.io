@@ -86,7 +86,9 @@ export function hub(games,stars,completed){
   };
   list.append(button);
  }
- hero.after(list,area);
+ const shortcuts=node('div',null,'settings-actions f8-shortcuts');
+ shortcuts.append(link('#v5-worksheets',t('تصفح أوراق العمل','Browse worksheets')),link(pre+'/app/settings/',t('الصوت واسم اللاعب','Sound and player name')));
+ hero.after(shortcuts,list,area);
  function addStar(parent,k,title){
   if(parent.querySelector('.f8-heart'))return;
   const star=node('button',null,'f8-heart');

@@ -29,3 +29,6 @@ button.f8-heart[aria-pressed=true]{color:#d92463}
 .family-dark :is(.app-note,.settings-note,.v5-section>h2,.app-experience>h1,.app-experience>h2){color:#dcd4ff!important}
 .family-dark .v5-nav a:not([aria-current=page]){color:#e9dfff!important}
 .family-dark .f8-panel a,.family-dark .family-dialog :is(a,button),.family-dark .f8-panel button{background:#493976;color:white}
+
+.f8-shortcuts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-block:12px}
+.f8-shortcuts a{background:#eee8ff;color:#503480;padding:10px 14px;border-radius:16px;font-weight:800;text-decoration:none}
