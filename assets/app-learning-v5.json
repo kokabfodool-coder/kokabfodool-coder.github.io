@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-6352584f453448665a4d63/",
+            "image": "/assets/channel/cRXOE4HfZMc.jpg",
+            "title": "حرف الزاي بالضمة – زُ… زُجَاجَةٌ ⭐ | الحروف المرحة",
+            "video": "https://www.youtube.com/shorts/cRXOE4HfZMc"
+          },
+          {
             "route": "/series/arabic-letters/video-5941645265346243474863/",
             "image": "/assets/channel/YAdRe4bCGHc.jpg",
             "title": "حرف الراء بالضمة رُ 🍒 رُمَّانٌ | الحروف العربية المرحة مع لُمعة ⭐",
@@ -243,6 +249,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-6352584f453448665a4d63/",
+            "image": "/assets/channel/cRXOE4HfZMc.jpg",
+            "title": "حرف الزاي بالضمة – زُ… زُجَاجَةٌ ⭐ | الحروف المرحة",
+            "video": "https://www.youtube.com/shorts/cRXOE4HfZMc"
+          },
           {
             "route": "/en/series/arabic-letters/video-5941645265346243474863/",
             "image": "/assets/channel/YAdRe4bCGHc.jpg",
@@ -858,6 +870,18 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-386a357346547a64745341/",
+            "image": "/assets/channel/8j5sFTzdtSA.jpg",
+            "title": "بدر والوعد الصغير 🌻 | الوعد أمانة |",
+            "video": "https://www.youtube.com/shorts/8j5sFTzdtSA"
+          },
+          {
+            "route": "/series/mishal/video-446c517279646868527755/",
+            "image": "/assets/channel/DlQrydhhRwU.jpg",
+            "title": "الأسد والفأر الصغير 🦁🐭 | الصديق يُقاس بقلبه |",
+            "video": "https://www.youtube.com/shorts/DlQrydhhRwU"
+          },
+          {
             "route": "/series/mishal/video-4f596f6d67745457577967/",
             "image": "/assets/channel/OYomgtTWWyg.jpg",
             "title": "آدم والمباراة التي خسرها ⚽ | الفوز الحقيقي |",
@@ -922,6 +946,18 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/mishal/video-386a357346547a64745341/",
+            "image": "/assets/channel/8j5sFTzdtSA.jpg",
+            "title": "بدر والوعد الصغير 🌻 | الوعد أمانة |",
+            "video": "https://www.youtube.com/shorts/8j5sFTzdtSA"
+          },
+          {
+            "route": "/en/series/mishal/video-446c517279646868527755/",
+            "image": "/assets/channel/DlQrydhhRwU.jpg",
+            "title": "الأسد والفأر الصغير 🦁🐭 | الصديق يُقاس بقلبه |",
+            "video": "https://www.youtube.com/shorts/DlQrydhhRwU"
+          },
           {
             "route": "/en/series/mishal/video-4f596f6d67745457577967/",
             "image": "/assets/channel/OYomgtTWWyg.jpg",
@@ -990,6 +1026,12 @@
       "id": "robo",
       "ar": {
         "episodes": [
+          {
+            "route": "/series/robo/video-693236534b4d664a644249/",
+            "image": "/assets/channel/i26SKMfJdBI.jpg",
+            "title": "كيف يصعد الماء وحده؟ 💧🤖 | واو! مع روبو",
+            "video": "https://www.youtube.com/shorts/i26SKMfJdBI"
+          },
           {
             "route": "/series/robo/video-6864753056733638756b73/",
             "image": "/assets/channel/hdu0Vs68uks.jpg",
@@ -1097,6 +1139,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/robo/video-693236534b4d664a644249/",
+            "image": "/assets/channel/i26SKMfJdBI.jpg",
+            "title": "كيف يصعد الماء وحده؟ 💧🤖 | واو! مع روبو",
+            "video": "https://www.youtube.com/shorts/i26SKMfJdBI"
+          },
           {
             "route": "/en/series/robo/video-6864753056733638756b73/",
             "image": "/assets/channel/hdu0Vs68uks.jpg",
@@ -1702,6 +1750,18 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/short-stories/video-512d6c367767495a5f716f/",
+            "image": "/assets/channel/Q-l6wgIZ_qo.jpg",
+            "title": "بدر والوعد الصغير 🌻 | قصة للأطفال عن الوفاء بالوعد | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=Q-l6wgIZ_qo"
+          },
+          {
+            "route": "/series/short-stories/video-765351766b766a5f727177/",
+            "image": "/assets/channel/vSQvkvj_rqw.jpg",
+            "title": "الأسد والفأر الصغير 🦁🐭 | قصة للأطفال عن الصداقة | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=vSQvkvj_rqw"
+          },
+          {
             "route": "/series/short-stories/video-4944465441496a4b487249/",
             "image": "/assets/channel/IDFTAIjKHrI.jpg",
             "title": "آدم والمباراة التي خسرها ⚽ | قصة للأطفال عن الغضب والفوز الحقيقي | حكايات كوكب فضول",
@@ -1796,6 +1856,18 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/short-stories/video-512d6c367767495a5f716f/",
+            "image": "/assets/channel/Q-l6wgIZ_qo.jpg",
+            "title": "بدر والوعد الصغير 🌻 | قصة للأطفال عن الوفاء بالوعد | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=Q-l6wgIZ_qo"
+          },
+          {
+            "route": "/en/series/short-stories/video-765351766b766a5f727177/",
+            "image": "/assets/channel/vSQvkvj_rqw.jpg",
+            "title": "الأسد والفأر الصغير 🦁🐭 | قصة للأطفال عن الصداقة | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=vSQvkvj_rqw"
+          },
           {
             "route": "/en/series/short-stories/video-4944465441496a4b487249/",
             "image": "/assets/channel/IDFTAIjKHrI.jpg",
@@ -1951,9 +2023,9 @@
     }
   ],
   "latest": [
-    "OYomgtTWWyg",
-    "IDFTAIjKHrI",
-    "XGQuJloUrGY",
-    "481uK_RNCV0"
+    "8j5sFTzdtSA",
+    "Q-l6wgIZ_qo",
+    "DlQrydhhRwU",
+    "vSQvkvj_rqw"
   ]
 }
