@@ -219,15 +219,42 @@ if (root) {
   greeting.textContent = tr('أهلًا، ' + name(profile) + '!', 'Hello, ' + name(profile) + '!');
   root.querySelector('[data-app-avatar]').replaceChildren(image(profile.avatar));
   stats(root.querySelector('[data-app-stats]'));
-  const recent = [...entries].filter(entry =>
-    entry.lastPlayed || entry.scores.some(Boolean) || Object.keys(entry.checkpoints).length
-  ).sort((a,b) => b.lastPlayed - a.lastPlayed)[0] ?? entries.find(entry => entry.g[0] === 'sound-quiz');
+  // Read only this explorer's progress. The game still decides which round is unlocked.
+  const previous = entries.filter(entry =>
+    entry.lastPlayed || entry.scores.some(Boolean) || Object.values(entry.checkpoints).some(c => Number.isInteger(c?.round))
+  ).sort((a,b) => b.lastPlayed - a.lastPlayed)[0];
+  const recent = previous ?? entries.find(entry => entry.g[0] === 'vowel-drive');
   const resume = root.querySelector('[data-app-resume]');
   resume.href = pre + '/games/' + recent.g[0] + '/?continue=1';
   resume.querySelector('strong').textContent = tr(recent.g[2], recent.g[3]);
-  resume.querySelector('[data-resume-caption]').textContent = recent.lastPlayed || recent.scores.some(Boolean)
-    ? tr('تابع مغامرتك', 'Continue adventure') : tr('ابدأ مغامرتك', 'Start your adventure');
+  const hero = root.querySelector('[data-v5-view="home"] .app-hero');
+  const caption = resume.querySelector('[data-resume-caption]');
+  caption.textContent = previous ? tr('تابع مغامرتك', 'Continue adventure') : tr('ابدأ مغامرتك', 'Start your adventure');
   resume.querySelector('[data-resume-art]').append(worldCover(recent.g[0]));
+  if (hero) {
+    const dock = el('div', '', 'f8-continue');
+    dock.append(resume);
+    if (previous) {
+      const done = previous.scores.filter(Boolean).length;
+      const last = previous.lastLevel;
+      const inRound = Number.isInteger(last) && last >= 0 && last < previous.g[1] &&
+        Number.isInteger(previous.checkpoints[last]?.round) && previous.checkpoints[last].round >= 0;
+      if (inRound) caption.textContent = tr('تابع المستوى ' + (last + 1), 'Resume level ' + (last + 1));
+      const label = done === previous.g[1] ? tr('اكتملت كل المستويات', 'All levels complete')
+        : done ? tr('أنجزت ' + done + ' من ' + previous.g[1], done + ' of ' + previous.g[1] + ' complete')
+        : tr('أكمل أول مستوى واكسب النجوم', 'Finish a level to earn stars');
+      const status = el('small', label, 'f8-game-status');
+      resume.querySelector('strong').after(status);
+      const awards = link('', '#v5-achievements', 'f8-awards');
+      awards.append(el('span', '★ ' + stars + ' · ' + tr('إنجازاتي', 'Achievements')),
+        el('span', tr('المستويات المكتملة ', 'Levels completed ') + completed));
+      dock.append(awards);
+      hero.before(dock);
+    } else {
+      // Preserve the full catalog and the age filters on first use.
+      hero.after(dock);
+    }
+  }
   mountGameFilters(root.querySelector('[data-app-games]'), root.querySelector('[data-app-tabs]'));
   profileList(root.querySelector('[data-profile-list]'));
   const journey=root.querySelector('[data-smart-journey]');

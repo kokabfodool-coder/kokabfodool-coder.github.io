@@ -1,8 +1,16 @@
 (()=>{
  const ar=document.documentElement.lang==='ar';
  const target='https://play.google.com/store/apps/details?id=kokab.fodool';
+ // Only forward known campaign labels, never arbitrary query parameters or player data.
+ const incoming=new URLSearchParams(location.search);
+ const source=incoming.get('utm_source')||incoming.get('src');
+ const network=['youtube','instagram','facebook','tiktok'].includes(source)?source:'website';
+ const topic=incoming.get('utm_campaign');
+ const campaign=network==='website'?'app_'+(ar?'ar':'en'):
+   (['harakat','abc','robo','numbers','stories','parents','weekly'].includes(topic)?topic:'app');
+ const tag='utm_source='+network+'&utm_campaign='+campaign;
  for(const a of document.querySelectorAll('[data-release-mode]')){
-   a.href=target+'&referrer='+encodeURIComponent('utm_source=website&utm_campaign=app_'+(ar?'ar':'en'));
+   a.href=target+(network==='website'?'':'&'+tag)+'&referrer='+encodeURIComponent(tag);
    a.removeAttribute('download');
  }
  for(const figure of document.querySelectorAll('.app-device-grid figure')){

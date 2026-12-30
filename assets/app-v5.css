@@ -157,3 +157,15 @@
   width: min(100%, 180px);
   aspect-ratio: 1;
 }
+
+/* Reuse the existing resume link and the achievements view. */
+.f8-continue{margin:16px 0 20px;display:grid;gap:7px;min-width:0}
+.f8-continue .app-resume{margin:0;min-width:0;min-height:84px;padding:10px 12px;gap:10px}
+.f8-continue .app-resume-art{height:64px;width:64px}
+.f8-continue .app-resume>div:nth-child(2){min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.f8-continue .app-resume small{display:block;font-size:.84rem}
+.f8-continue .app-resume-go{flex:none;width:38px;height:38px}
+.f8-continue .f8-awards{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;min-height:44px;border-radius:16px;background:#f3edff;color:#4c3284;font-weight:800;text-decoration:none;font-size:.88rem;padding:8px 14px}
+.family-dark .f8-continue .f8-awards{background:#372c60;color:#fff0b7}
+.f8-continue a:focus-visible{outline:3px solid #6a42d5;outline-offset:3px}
+@media(max-width:359px){.f8-continue .app-resume-art{width:48px;height:48px}.f8-continue .app-resume{gap:6px;padding:9px}.f8-continue .app-resume-go{width:30px;height:30px}.f8-continue .f8-awards{font-size:.8rem;padding-inline:10px}}

@@ -129,7 +129,9 @@ if (resume) {
     const url = new URL(active.card.href);
     url.searchParams.set('continue', '1');
     link.href = url.href;
-    title.textContent = active.card.querySelector('h3').textContent;
+    const gameName = active.card.querySelector('h3').textContent;
+    title.textContent = active.stars ? gameName + ' · ' +
+      tr('نجومك في اللعبة ', 'Stars in this game ') + active.stars : gameName;
     link.setAttribute('aria-label', `${link.textContent.trim()} ${title.textContent}`);
   }
 
