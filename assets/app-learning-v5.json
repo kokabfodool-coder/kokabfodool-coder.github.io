@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-32784d6b666b477a776473/",
+            "image": "/assets/channel/2xMkfkGzwds.jpg",
+            "title": "كوكب فضول للأهل | كيف يتعلّم طفلك الحروف وتصنيف الأشياء باللعب؟",
+            "video": "https://www.youtube.com/shorts/2xMkfkGzwds"
+          },
+          {
             "route": "/series/arabic-letters/video-6352584f453448665a4d63/",
             "image": "/assets/channel/cRXOE4HfZMc.jpg",
             "title": "حرف الزاي بالضمة – زُ… زُجَاجَةٌ ⭐ | الحروف المرحة",
@@ -249,6 +255,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-32784d6b666b477a776473/",
+            "image": "/assets/channel/2xMkfkGzwds.jpg",
+            "title": "كوكب فضول للأهل | كيف يتعلّم طفلك الحروف وتصنيف الأشياء باللعب؟",
+            "video": "https://www.youtube.com/shorts/2xMkfkGzwds"
+          },
           {
             "route": "/en/series/arabic-letters/video-6352584f453448665a4d63/",
             "image": "/assets/channel/cRXOE4HfZMc.jpg",
@@ -1256,6 +1268,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/guess/video-7639584968593347663630/",
+            "image": "/assets/channel/v9XIhY3Gf60.jpg",
+            "title": "من يستخدم ذيله كيد إضافية؟ 🐒 | خمّن مع فضّول!",
+            "video": "https://www.youtube.com/shorts/v9XIhY3Gf60"
+          },
+          {
             "route": "/series/guess/video-343831754b5f524e435630/",
             "image": "/assets/channel/481uK_RNCV0.jpg",
             "title": "🔍 مَنْ يفتح الصدف بحجر؟ 🐚 | خمّن مع فضّول!",
@@ -1404,6 +1422,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/guess/video-7639584968593347663630/",
+            "image": "/assets/channel/v9XIhY3Gf60.jpg",
+            "title": "من يستخدم ذيله كيد إضافية؟ 🐒 | خمّن مع فضّول!",
+            "video": "https://www.youtube.com/shorts/v9XIhY3Gf60"
+          },
           {
             "route": "/en/series/guess/video-343831754b5f524e435630/",
             "image": "/assets/channel/481uK_RNCV0.jpg",
@@ -2023,9 +2047,9 @@
     }
   ],
   "latest": [
+    "2xMkfkGzwds",
+    "v9XIhY3Gf60",
     "8j5sFTzdtSA",
-    "Q-l6wgIZ_qo",
-    "DlQrydhhRwU",
-    "vSQvkvj_rqw"
+    "Q-l6wgIZ_qo"
   ]
 }
