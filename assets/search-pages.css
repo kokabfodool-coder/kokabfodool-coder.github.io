@@ -1,0 +1,30 @@
+/* Static learning pages, independent of the game view and the app shell. */
+.kf-next{color:#332957;background:#f5f3ff;border:1px solid #e2dcfa;border-radius:20px;padding:clamp(16px,3vw,26px);width:min(100% - 2rem,1080px);margin:1.25rem auto 2rem;box-sizing:border-box;line-height:1.65}
+.kf-next h2{color:#362069;font:inherit;font-weight:800;font-size:clamp(1.1rem,3vw,1.4rem);margin:0 0 .7rem}
+.kf-next div{display:flex;gap:.6rem;flex-wrap:wrap}
+.kf-next a,.kf-practice{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#4a2799;padding:.65rem 1rem;border:1px solid #ded4f9;border-radius:14px;font-size:1rem;font-weight:700;line-height:1.55;overflow-wrap:anywhere;min-height:44px;box-sizing:border-box}
+.kf-next a:hover,.kf-practice:hover{background:#ede6ff;border-color:#8362dc}
+.kf-next a:focus-visible,.kf-practice:focus-visible,.kf-watch iframe:focus-visible{outline:3px solid #007d78;outline-offset:3px}
+.kf-watch{margin-inline:auto}
+.kf-watch .video-stage{background:#19142f}
+.kf-watch iframe{width:100%;height:100%;border:0;display:block}
+.kf-watch .video-actions{align-items:stretch;justify-content:center;gap:.55rem;flex-wrap:wrap}
+.kf-watch .video-actions .button{font-size:1rem;min-height:46px;white-space:normal;max-width:100%}
+.kf-watch .video-note{font-size:.9rem;text-align:center;line-height:1.6}
+.kf-watch .lesson-header{margin:0 0 .9rem}
+.kf-watch h1{line-height:1.35;font-size:clamp(1.48rem,3.5vw,2.55rem);margin-block:.22em;overflow-wrap:anywhere}
+.kf-watch .video-column{width:100%;max-width:780px;margin-inline:auto}
+.kf-watch .video-stage.short-stage{aspect-ratio:4/4.6;max-height:min(60svh,575px);min-height:240px}
+.kf-watch .lesson-content{min-width:0}
+.kf-watch .kf-practice{margin-top:.65rem;display:flex;justify-content:center}
+.kf-watch .lesson-header p:not(.age-label){margin-block:.32rem}
+@media(min-width:780px){.kf-watch .lesson-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.2rem)}.kf-watch .video-stage.short-stage{aspect-ratio:1.15/1}}
+@media(max-width:779px){.kf-watch .lesson-grid{grid-template-columns:minmax(0,1fr)}.kf-watch .lesson-header p:not(.age-label){font-size:.96rem}.kf-watch .video-actions .button{flex:auto;padding-inline:.65rem;font-size:.91rem}.kf-next a{flex:auto;justify-content:center}}
+/* The initial iframe contains this first-party cover only. */
+html.kf-preview,html.kf-preview body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse,#534784,#181431 80%)}
+.kf-preview a{display:grid;position:relative;width:100%;height:100%;place-items:center;color:white;overflow:hidden}
+.kf-preview img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.kf-preview span{position:absolute;display:grid;inset-inline-start:5%;bottom:6%;place-items:center;width:clamp(48px,14vw,64px);aspect-ratio:1;border-radius:50%;border:3px solid white;color:white;background:#382569ed;box-shadow:0 4px 18px #10073655}
+.kf-preview span::after{content:"";width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid currentColor;transform:translateX(2px)}
+.kf-preview a:hover span{background:#6440c6}
+.kf-preview a:focus-visible{outline:4px solid #ffcd4e;outline-offset:-5px}

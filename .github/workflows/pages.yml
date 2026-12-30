@@ -19,9 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate bilingual book pages from the central catalog
+      - name: Generate book pages and prepare public search and video pages
         run: |
           python3 scripts/build-books.py
+          python3 scripts/search-pages.py
           python3 scripts/verify-books.py
           python3 scripts/verify-v5.py
           python3 scripts/verify-seo.py
@@ -30,6 +31,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
+          node scripts/test-search-pages.cjs
           node scripts/test-v5-browser.cjs
           node scripts/test-v6-worlds.cjs
           node scripts/test-v6-challenges.cjs

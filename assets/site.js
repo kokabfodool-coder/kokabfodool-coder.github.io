@@ -50,7 +50,29 @@ if (filter) {
 const loader = bySelector('[data-load-video]');
 if (loader) {
   loader.hidden = false;
+  // srcdoc is our local cover. A deliberate action loads the registered player.
+  const preview = bySelector('iframe[data-watch-player]');
+  if (preview) {
+    const connectCover = () => {
+      const cover = preview.contentDocument?.querySelector('a[data-open-player]');
+      if (cover && !cover.dataset.bound) {
+        cover.dataset.bound = 'true';
+        cover.addEventListener('click', event => {
+          event.preventDefault();
+          loader.click();
+        });
+      }
+    };
+    preview.addEventListener('load', connectCover, { once:true });
+    connectCover();
+  }
   loader.addEventListener('click', () => {
+    if (preview) {
+      preview.removeAttribute('srcdoc');
+      loader.hidden = true;
+      preview.focus();
+      return;
+    }
     const frame = document.createElement('iframe');
     frame.src = 'https://www.youtube-nocookie.com/embed/' + loader.dataset.loadVideo + '?autoplay=1&playsinline=1';
     frame.title = loader.dataset.videoTitle;
