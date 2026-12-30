@@ -9,7 +9,7 @@
  const campaign=network==='website'?'app_'+(ar?'ar':'en'):
    (['harakat','abc','robo','numbers','stories','parents','weekly'].includes(topic)?topic:'app');
  const tag='utm_source='+network+'&utm_campaign='+campaign;
- for(const a of document.querySelectorAll('[data-release-mode]')){
+ for(const a of document.querySelectorAll('[data-release-mode], a.download-app-bubble')){
    a.href=target+(network==='website'?'':'&'+tag)+'&referrer='+encodeURIComponent(tag);
    a.removeAttribute('download');
  }

@@ -5,11 +5,14 @@ const source = fs.readFileSync(__dirname+'/../assets/app-release-info.js','utf8'
 for(const lang of ['ar','en']){
   for(const platform of ['youtube','instagram','facebook','tiktok','website','invalid']){
     for(const campaign of ['harakat','abc','robo','numbers','parents','stories','weekly','bad-input']){
-      const link = {removeAttribute(){}};
+      const link = {removeAttribute(){}}, sticky = {removeAttribute(){}};
       const search='?utm_source='+platform+'&utm_campaign='+campaign+'&player=private';
       vm.runInNewContext(source,{URLSearchParams,location:{search},document:{
-        documentElement:{lang},querySelectorAll:s=>s==='[data-release-mode]'?[link]:[]
+        documentElement:{lang},querySelectorAll:s=>[...(s.includes('[data-release-mode]')?[link]:[]),
+          ...(s.includes('a.download-app-bubble')?[sticky]:[])]
       }});
+      assert.ok(link.href);
+      assert.equal(sticky.href,link.href);
       const target = new URL(link.href), params=target.searchParams;
       assert.equal(target.origin+target.pathname,'https://play.google.com/store/apps/details');
       assert.equal(params.get('id'),'kokab.fodool');
