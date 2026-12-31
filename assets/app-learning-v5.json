@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-44365f617a33526d725863/",
+            "image": "/assets/channel/D6_az3RmrXc.jpg",
+            "title": "حرف السين المضموم سُ 🐢 سُلَحْفَاةٌ | الحروف المرحة مع لُمعة",
+            "video": "https://www.youtube.com/shorts/D6_az3RmrXc"
+          },
+          {
             "route": "/series/arabic-letters/video-32784d6b666b477a776473/",
             "image": "/assets/channel/2xMkfkGzwds.jpg",
             "title": "كوكب فضول للأهل | كيف يتعلّم طفلك الحروف وتصنيف الأشياء باللعب؟",
@@ -255,6 +261,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-44365f617a33526d725863/",
+            "image": "/assets/channel/D6_az3RmrXc.jpg",
+            "title": "حرف السين المضموم سُ 🐢 سُلَحْفَاةٌ | الحروف المرحة مع لُمعة",
+            "video": "https://www.youtube.com/shorts/D6_az3RmrXc"
+          },
           {
             "route": "/en/series/arabic-letters/video-32784d6b666b477a776473/",
             "image": "/assets/channel/2xMkfkGzwds.jpg",
@@ -882,6 +894,18 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-386a5972475f67775a7841/",
+            "image": "/assets/channel/8jYrG_gwZxA.jpg",
+            "title": "جنى والكرسي الفارغ 🤝 | هل ألعب معك؟ |",
+            "video": "https://www.youtube.com/shorts/8jYrG_gwZxA"
+          },
+          {
+            "route": "/series/mishal/video-596b5f57506c4a56744f55/",
+            "image": "/assets/channel/Yk_WPlJVtOU.jpg",
+            "title": "مفاجأة فضّول ولُمعة لاستقبال عام 2027 🎁 | كل عام وأنتم بخير",
+            "video": "https://www.youtube.com/shorts/Yk_WPlJVtOU"
+          },
+          {
             "route": "/series/mishal/video-386a357346547a64745341/",
             "image": "/assets/channel/8j5sFTzdtSA.jpg",
             "title": "بدر والوعد الصغير 🌻 | الوعد أمانة |",
@@ -958,6 +982,18 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/mishal/video-386a5972475f67775a7841/",
+            "image": "/assets/channel/8jYrG_gwZxA.jpg",
+            "title": "جنى والكرسي الفارغ 🤝 | هل ألعب معك؟ |",
+            "video": "https://www.youtube.com/shorts/8jYrG_gwZxA"
+          },
+          {
+            "route": "/en/series/mishal/video-596b5f57506c4a56744f55/",
+            "image": "/assets/channel/Yk_WPlJVtOU.jpg",
+            "title": "مفاجأة فضّول ولُمعة لاستقبال عام 2027 🎁 | كل عام وأنتم بخير",
+            "video": "https://www.youtube.com/shorts/Yk_WPlJVtOU"
+          },
           {
             "route": "/en/series/mishal/video-386a357346547a64745341/",
             "image": "/assets/channel/8j5sFTzdtSA.jpg",
@@ -1774,6 +1810,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/short-stories/video-4c304e5372796158726641/",
+            "image": "/assets/channel/L0NSryaXrfA.jpg",
+            "title": "جنى والكرسي الفارغ 🤝 | قصة للأطفال عن الصداقة والطفل الجديد | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=L0NSryaXrfA"
+          },
+          {
             "route": "/series/short-stories/video-512d6c367767495a5f716f/",
             "image": "/assets/channel/Q-l6wgIZ_qo.jpg",
             "title": "بدر والوعد الصغير 🌻 | قصة للأطفال عن الوفاء بالوعد | حكايات كوكب فضول",
@@ -1880,6 +1922,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/short-stories/video-4c304e5372796158726641/",
+            "image": "/assets/channel/L0NSryaXrfA.jpg",
+            "title": "جنى والكرسي الفارغ 🤝 | قصة للأطفال عن الصداقة والطفل الجديد | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=L0NSryaXrfA"
+          },
           {
             "route": "/en/series/short-stories/video-512d6c367767495a5f716f/",
             "image": "/assets/channel/Q-l6wgIZ_qo.jpg",
@@ -2047,9 +2095,9 @@
     }
   ],
   "latest": [
-    "2xMkfkGzwds",
-    "v9XIhY3Gf60",
-    "8j5sFTzdtSA",
-    "Q-l6wgIZ_qo"
+    "8jYrG_gwZxA",
+    "L0NSryaXrfA",
+    "Yk_WPlJVtOU",
+    "D6_az3RmrXc"
   ]
 }
