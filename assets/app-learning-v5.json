@@ -906,6 +906,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/mishal/video-4a5641546530506b516534/",
+            "image": "/assets/channel/JVATe0PkQe4.jpg",
+            "title": "كريم وقلعة الرمل 🏰 | ماذا تفعل إذا أخطأت؟ |",
+            "video": "https://www.youtube.com/shorts/JVATe0PkQe4"
+          },
+          {
             "route": "/series/mishal/video-386a5972475f67775a7841/",
             "image": "/assets/channel/8jYrG_gwZxA.jpg",
             "title": "جنى والكرسي الفارغ 🤝 | هل ألعب معك؟ |",
@@ -994,6 +1000,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/mishal/video-4a5641546530506b516534/",
+            "image": "/assets/channel/JVATe0PkQe4.jpg",
+            "title": "كريم وقلعة الرمل 🏰 | ماذا تفعل إذا أخطأت؟ |",
+            "video": "https://www.youtube.com/shorts/JVATe0PkQe4"
+          },
           {
             "route": "/en/series/mishal/video-386a5972475f67775a7841/",
             "image": "/assets/channel/8jYrG_gwZxA.jpg",
@@ -1822,6 +1834,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/short-stories/video-5645444531513034787167/",
+            "image": "/assets/channel/VEDE1Q04xqg.jpg",
+            "title": "كريم وقلعة الرمل 🏰 | قصة للأطفال عن الاعتذار وقول آسف | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=VEDE1Q04xqg"
+          },
+          {
             "route": "/series/short-stories/video-4c304e5372796158726641/",
             "image": "/assets/channel/L0NSryaXrfA.jpg",
             "title": "جنى والكرسي الفارغ 🤝 | قصة للأطفال عن الصداقة والطفل الجديد | حكايات كوكب فضول",
@@ -1934,6 +1952,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/short-stories/video-5645444531513034787167/",
+            "image": "/assets/channel/VEDE1Q04xqg.jpg",
+            "title": "كريم وقلعة الرمل 🏰 | قصة للأطفال عن الاعتذار وقول آسف | حكايات كوكب فضول",
+            "video": "https://www.youtube.com/watch?v=VEDE1Q04xqg"
+          },
           {
             "route": "/en/series/short-stories/video-4c304e5372796158726641/",
             "image": "/assets/channel/L0NSryaXrfA.jpg",
@@ -2107,9 +2131,9 @@
     }
   ],
   "latest": [
+    "JVATe0PkQe4",
+    "VEDE1Q04xqg",
     "-BIOGvjKFoQ",
-    "8jYrG_gwZxA",
-    "L0NSryaXrfA",
-    "Yk_WPlJVtOU"
+    "8jYrG_gwZxA"
   ]
 }
