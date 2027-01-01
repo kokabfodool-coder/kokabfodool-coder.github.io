@@ -5,6 +5,12 @@
       "ar": {
         "episodes": [
           {
+            "route": "/series/arabic-letters/video-2d42494f47766a4b466f51/",
+            "image": "/assets/channel/-BIOGvjKFoQ.jpg",
+            "title": "حرف الشين المضموم شُ 🪟 شُبَّاكٌ | الحروف المرحة مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/-BIOGvjKFoQ"
+          },
+          {
             "route": "/series/arabic-letters/video-44365f617a33526d725863/",
             "image": "/assets/channel/D6_az3RmrXc.jpg",
             "title": "حرف السين المضموم سُ 🐢 سُلَحْفَاةٌ | الحروف المرحة مع لُمعة",
@@ -261,6 +267,12 @@
       },
       "en": {
         "episodes": [
+          {
+            "route": "/en/series/arabic-letters/video-2d42494f47766a4b466f51/",
+            "image": "/assets/channel/-BIOGvjKFoQ.jpg",
+            "title": "حرف الشين المضموم شُ 🪟 شُبَّاكٌ | الحروف المرحة مع لُمعة ⭐",
+            "video": "https://www.youtube.com/shorts/-BIOGvjKFoQ"
+          },
           {
             "route": "/en/series/arabic-letters/video-44365f617a33526d725863/",
             "image": "/assets/channel/D6_az3RmrXc.jpg",
@@ -2095,9 +2107,9 @@
     }
   ],
   "latest": [
+    "-BIOGvjKFoQ",
     "8jYrG_gwZxA",
     "L0NSryaXrfA",
-    "Yk_WPlJVtOU",
-    "D6_az3RmrXc"
+    "Yk_WPlJVtOU"
   ]
 }
