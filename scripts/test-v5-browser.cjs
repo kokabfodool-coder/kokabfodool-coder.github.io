@@ -69,8 +69,17 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   assert.deepEqual(await tools.evaluateAll(items=>items.map(a=>a.hash)),['#v5-books','#v5-worksheets','#v5-pro']);
   await tools.first().click();await visible('books');
   await page.locator('.family-volume').first().click();
-  await page.locator('.family-sample').waitFor();
-  assert.match(await page.locator('.family-sample').first().getAttribute('href'),/^\/books\/[^/]+\/sample[.]pdf$/);
+  const sample=page.locator('a.family-sample[href$="/sample.pdf"]');
+  await sample.waitFor();
+  const samplePath=await sample.getAttribute('href');
+  assert.match(samplePath,/^\/books\/[^/]+\/sample[.]pdf$/);
+  const volume=JSON.parse(fs.readFileSync('books/catalog.json','utf8')).books.find(b=>b.ar+'sample.pdf'===samplePath);
+  assert(volume,'Sample must belong to a catalog book');
+  if(volume.amazonUrl){
+    const purchase=page.locator('a.family-sample[href^="https://www.amazon.com/dp/"]');
+    await purchase.waitFor();
+    assert.equal(await purchase.getAttribute('href'),volume.attribution?.site||volume.amazonUrl);
+  }
   await fit();await page.locator('[data-v5-view="books"] > .family-back').click();
   await tools.nth(1).click();await visible('worksheets');
   await page.locator('.v5-worksheet-card').first().waitFor();
