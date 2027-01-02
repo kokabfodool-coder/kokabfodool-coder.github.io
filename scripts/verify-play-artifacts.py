@@ -12,7 +12,7 @@ pack = json.loads(Path('offline-pack.json').read_text())
 paths = [unquote(url.lstrip('/')) + ('index.html' if url.endswith('/') else '')
          for url in pack['files']]
 paths.extend(str(path) for path in sorted(Path('print').glob('*/*.pdf')))
-lessons=episode_content.library()
+lessons=json.loads(json.dumps(episode_content.library()))  # JSON represents tuples as arrays.
 for artifact, prefix in [('apk', ''), ('aab', 'base/')]:
     matches = sorted(out.glob('Kawkab-Fudool-*.' + artifact))
     assert len(matches) == 1, matches
