@@ -183,9 +183,27 @@ if (!document.body.classList.contains('v5-body')) {
   navStyles.href = '/assets/site-mobile-nav.css?v=8';
   document.head.append(navStyles);
 
+  // Forward only allowlisted source/campaign values on the public home entry.
+  const homePlayTarget = 'https://play.google.com/store/apps/details?id=kokab.fodool';
+  const params=new URLSearchParams(location.search);
+ const aliases={ig:'instagram',fb:'facebook',yt:'youtube',tt:'tiktok'};
+ const raw=(params.get('utm_source')||params.get('src')||'').trim().toLowerCase();
+ const source=Object.prototype.hasOwnProperty.call(aliases,raw)?aliases[raw]:raw;
+ const network=['youtube','instagram','facebook','tiktok'].includes(source)?source:'website';
+ const socialCampaigns=['app','profile','story','pinned_post','harakat','abc','robo','numbers','stories','parents','weekly'];
+ const topic=params.get('utm_campaign');
+  const isPublicHome=location.pathname==='/'||location.pathname==='/en/';
+  const social= isPublicHome && network!=='website';
+  const campaign=socialCampaigns.includes(topic)?topic:'app';
+  const tags='utm_source='+network+'&utm_campaign='+campaign;
+  const homeDownload=social?homePlayTarget+'&'+tags+'&referrer='+encodeURIComponent(tags):homePlayTarget+'&referrer=utm_source%3Dwebsite%26utm_campaign%3Dshortcut';
+  if(social){
+    const appPath=english?'/en/app/':'/app/';
+    document.querySelectorAll('a[href="'+appPath+'"]').forEach(a=>{a.href=appPath+'?'+tags+'&utm_medium=social';});
+  }
   // Correct legacy download buttons embedded in other static pages.
   document.querySelectorAll('a.download-app-bubble, a[href="/downloads/apps/kawkab-fudool.apk"]').forEach((link) => {
-    link.href = 'https://play.google.com/store/apps/details?id=kokab.fodool&referrer=utm_source%3Dwebsite%26utm_campaign%3Dshortcut';
+    link.href = homeDownload;
     link.removeAttribute('download');
     link.setAttribute('aria-label', english ? 'Get Kokab Fodool on Google Play' : 'تحميل كوكب فضول من Google Play');
     if (link.classList.contains('download-app-bubble')) {
@@ -196,7 +214,7 @@ if (!document.body.classList.contains('v5-body')) {
   if (!document.querySelector('.download-app-bubble')) {
     const download = document.createElement('a');
     download.className = 'download-app-bubble';
-    download.href = 'https://play.google.com/store/apps/details?id=kokab.fodool&referrer=utm_source%3Dwebsite%26utm_campaign%3Dshortcut';
+    download.href = homeDownload;
     // External Google Play links must not have an HTML download attribute.
     download.setAttribute('aria-label', english ? 'Get Kokab Fodool on Google Play' : 'تحميل كوكب فضول من Google Play');
     download.innerHTML = `<img class="download-app-bubble__icon" src="/assets/app-icon-192.png" alt="" width="34" height="34" decoding="async"><span class="download-app-bubble__copy"><strong>${english ? 'Download app' : 'حمّل التطبيق'}</strong><small>Google Play</small></span>`;
@@ -225,7 +243,9 @@ if (/Android/i.test(navigator.userAgent) && !/FudoolAndroid/.test(navigator.user
   panel.querySelector('p').textContent=en?'20 games in Arabic and English. Videos need internet.':'20 لعبة بالعربية والإنجليزية. تحتاج الفيديوهات إلى الإنترنت.';
   const cta=panel.querySelector('a');
   cta.textContent=en?'Get the free app':'حمّل التطبيق مجانًا';
-  cta.href='https://play.google.com/store/apps/details?id=kokab.fodool&referrer='+encodeURIComponent('utm_source=website&utm_campaign='+source);
+  const homeSocialSource=(location.pathname==='/'||location.pathname==='/en/')&&storeShortcut?new URL(storeShortcut.href).searchParams.get('utm_source'):null;
+  cta.href=['youtube','instagram','facebook','tiktok'].includes(homeSocialSource)?storeShortcut.href:
+    'https://play.google.com/store/apps/details?id=kokab.fodool&referrer='+encodeURIComponent('utm_source=website&utm_campaign='+source);
   const close=panel.querySelector('button');
   close.setAttribute('aria-label',en?'Dismiss':'إغلاق');
   close.onclick=()=>{panel.remove();try{localStorage.setItem(key,'1')}catch{}};

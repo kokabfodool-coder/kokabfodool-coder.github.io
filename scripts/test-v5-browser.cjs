@@ -198,6 +198,49 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    assert.equal(await page.locator('.apk-card').count(),1);
    assert.equal(await page.locator('[data-release-mode="unified"]').count(),1);
    assert.equal(await page.locator('[data-release-mode="offline"], [data-release-mode="online"]').count(),0);
+   // Marketing links: no navigation to external stores; check computed destinations only.
+   const appPath=origin+prefix+'/app/';
+   const mediaSources=[['ig','instagram'],['fb','facebook'],['yt','youtube'],['tt','tiktok'],['instagram','instagram'],['facebook','facebook'],['youtube','youtube'],['tiktok','tiktok'],['unexpected','website']];
+   const getPlayTag=async(selector)=>{
+    const href=await page.locator(selector).getAttribute('href');const url=new URL(href);
+    assert.equal(url.origin,'https://play.google.com');assert.equal(url.searchParams.get('id'),'kokab.fodool');
+    return url.searchParams.get('referrer');
+   };
+   assert.equal(await getPlayTag('[data-social-play]'),'utm_source=website&utm_campaign=app_'+lang);
+   for(const [incoming,source] of mediaSources){
+    await page.goto(appPath+'?utm_source='+incoming+'&utm_campaign=profile&unknown=ignored',{waitUntil:'load'});
+    const tag='utm_source='+source+'&utm_campaign='+(source==='website'?'app_'+lang:'profile');
+    assert.equal(await getPlayTag('[data-social-play]'),tag);
+    assert.equal(await getPlayTag('[data-release-mode="unified"]'),tag);
+    assert.equal(await getPlayTag('a.download-app-bubble'),tag);
+   }
+   await page.goto(appPath+'?utm_source=instagram&utm_campaign=arbitrary',{waitUntil:'load'});
+   assert.equal(await getPlayTag('[data-social-play]'),'utm_source=instagram&utm_campaign=app');
+   for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:844});
+    assert(await page.locator('[data-social-play]').evaluate(a=>{const r=a.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&r.height>=44&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),'App CTA must be visible and usable on '+lang+' '+width);
+   }
+   await page.setViewportSize({width:390,height:844});
+   await page.goto(origin+prefix+'/?utm_source=ig&utm_campaign=profile',{waitUntil:'load'});
+   const sourceLink=page.locator('.home-actions a[href*="/app/?utm_source=instagram"]');
+   assert.equal(await sourceLink.count(),1);
+   assert.equal(await getPlayTag('a.download-app-bubble'),'utm_source=instagram&utm_campaign=profile');
+   assert.equal(await page.locator('footer a[href="https://www.facebook.com/kokabfodool"]').count(),1);
+   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+   assert.equal(schema["@graph"].find(n=>n["@type"]==="Organization").sameAs.length,4);
+   await page.goto(origin+prefix+'/',{waitUntil:'load'});
+   assert.equal(await getPlayTag('a.download-app-bubble'),'utm_source=website&utm_campaign=shortcut');
+   const android=await browser.newPage({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36'});
+   await android.goto(origin+prefix+'/?utm_source=ig&utm_campaign=profile',{waitUntil:'load'});
+   const androidCta=android.locator('.family-install a');
+   await androidCta.waitFor();
+   assert.equal(new URL(await androidCta.getAttribute('href')).searchParams.get('referrer'),'utm_source=instagram&utm_campaign=profile');
+   await android.close();
+   const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+   await noJs.goto(appPath,{waitUntil:'load'});
+   assert.equal(await noJs.locator('[data-social-play]').getAttribute('href'),'https://play.google.com/store/apps/details?id=kokab.fodool');
+   await noJs.close();
+
    await page.goto(origin+prefix+'/episodes/',{waitUntil:'networkidle'});
    const coverCheck=async selector=>page.locator(selector).evaluateAll(imgs=>Promise.all(imgs.map(async image=>{
     image.loading='eager';
