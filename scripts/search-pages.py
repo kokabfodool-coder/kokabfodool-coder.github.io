@@ -283,7 +283,7 @@ def main():
     verified=read('scripts/youtube-public.json')
     active=verified.get('childDirectedDesignationVerified') is True
     edited=read('scripts/search-episodes.json')
-    lessons=lp.Lessons(catalog,verified,edited)
+    lessons=lp.Lessons(catalog,verified,edited,read('scripts/lesson-notes.json'))
     media,labels,by_id={},{},{}
     for series in catalog['series']:
         for lang in ('ar','en'):

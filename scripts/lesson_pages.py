@@ -14,8 +14,8 @@ VOWELS = {'َ':('الفتحة','fatha','a'),'ُ':('الضمة','damma','u'),'ِ'
 # Examples are for practice. Never assume that an unknown word was spoken in the clip.
 EXAMPLES = {
  'َ':'أَسَد بَطَّة تَاج ثَعْلَب جَمَل حَمَامَة خَرُوف دَجَاجَة ذَهَب رَغِيف زَرَافَة سَمَكَة شَمْس صَارُوخ ضَوْء طَاوُوس ظَبْي عَسَل غَيْمَة فَرَاشَة قَمَر كَعْكَة لَيْمُون مَطَر نَمِر هَدِيَّة وَرْدَة يَد'.split(),
- 'ُ':'أُرْجُوحَة بُرْتُقَالَة تُفَّاحَة ثُعْبَان جُبْن حُوت خُبْز دُبّ ذُرَة رُمَّان زُجَاجَة سُلَحْفَاة شُبَّاك صُنْدُوق ضُفْدَع طُيُور ظُفْر عُصْفُور غُرَاب فُرْشَاة قُفْل كُرَة لُعْبَة مُوز نُجُوم هُدْهُد وُرُود يُوسُف'.split(),
- 'ِ':'إِبْرَة بِطِّيخ تِمْسَاح ثِيَاب جِسْر حِصَان خِيَار دِيك ذِئْب رِيشَة زِرّ سِتَار شِرَاع صِفْر ضِرْس طِفْل ظِلّ عِنَب غِزَال فِيل قِطَّة كِتَاب لِسَان مِفْتَاح نِمْر هِلَال وِسَادَة يِ'.split(),
+ 'ُ':'أُرْجُوحَة بُرْتُقَالَة تُفَّاحَة ثُعْبَان جُبْن حُوت خُبْز دُبّ ذُرَة رُمَّان زُجَاجَة سُلَحْفَاة شُبَّاك صُنْدُوق ضُحَى طُيُور ظُفْر عُصْفُور غُرَاب فُرْشَاة قُفْل كُرَة لُعْبَة مُوز نُجُوم هُدْهُد وُرُود يُوسُف'.split(),
+ 'ِ':'إِبْرَة بِطِّيخ تِمْسَاح ثِيَاب جِسْر حِصَان خِيَار دِيك ذِئْب رِيشَة زِرّ سِتَار شِرَاع صِفْر ضِرْس طِفْل ظِلّ عِنَب غِزَال فِيل قِطَّة كِتَاب لِسَان مِفْتَاح نِظَام هِلَال وِسَادَة يِ'.split(),
 }
 # Yaa with kasra is uncommon at the start of familiar words. Use the sound alone.
 
@@ -84,7 +84,9 @@ THEMES={
  'english-fun':('الإنجليزية','English for Kids','استمع إلى اللفظ ثم صِل الصوت بالصورة.','Listen, repeat the word and match what you hear to a picture.'),
  'arabic-numbers':('تعليم الأرقام','Counting in Arabic','عدّ عناصر الصورة ومثّل العدد بالرسم.','Count one object at a time and draw a matching set of dots.')
 }
-TOPICS={'الجاذبية':'Gravity','الجليد':'Ice','القمر':'the Moon','الشمس':'the Sun','الارض':'Earth','الفضاء':'Space','النجوم':'Stars','الضوء':'Light','الظل':'Shadows','الصوت':'Sound','البرق':'Lightning','المطر':'Rain','الرياح':'Wind','الغيوم':'Clouds','الماء':'Water','البحر':'the Sea','المحيط':'the Ocean','الشجر':'Trees','النبات':'Plants','البذور':'Seeds','المغناطيس':'Magnets','الالوان':'Colours','الديناصور':'Dinosaurs','النحل':'Bees','الفيل':'Elephants','الطائر':'Birds','الحيوان':'Animals','السمك':'Fish','الاسد':'Lions','الارنب':'Rabbits','الصداقة':'Friendship','الاعتذار':'Saying Sorry','التعاون':'Teamwork','الوقت':'Time','الحروف':'Letters','الارقام':'Numbers'}
+TOPICS={'المراة':'Mirrors','انعكاس':'Reflections','الجاذبية':'Gravity','الجليد':'Ice','القمر':'the Moon','الشمس':'the Sun','الارض':'Earth','الفضاء':'Space','النجوم':'Stars','الضوء':'Light','الظل':'Shadows','الصوت':'Sound','البرق':'Lightning','المطر':'Rain','الرياح':'Wind','الغيوم':'Clouds','الماء':'Water','البحر':'the Sea','المحيط':'the Ocean','الشجر':'Trees','النبات':'Plants','البذور':'Seeds','المغناطيس':'Magnets','الالوان':'Colours','الديناصور':'Dinosaurs','النحل':'Bees','الفيل':'Elephants','الطائر':'Birds','الحيوان':'Animals','السمك':'Fish','الاسد':'Lions','الارنب':'Rabbits','الصداقة':'Friendship','الاعتذار':'Saying Sorry','التعاون':'Teamwork','الوقت':'Time','الحروف':'Letters','الارقام':'Numbers'}
+TOPICS.update({'الشجر':'Trees','الاشجار':'Trees','الحديقة':'Gardens','التربة':'Soil','الجبال':'Mountains','البركان':'Volcanoes','البراكين':'Volcanoes','السماء':'the Sky','الطائرة':'Planes','الحوت':'Whales','الطيور':'Birds','الفراشة':'Butterflies','الاسماك':'Fish','السلاحف':'Turtles','الثعلب':'Foxes','الدلفين':'Dolphins','الاخطبوط':'Octopuses','الهواء':'Air','البالون':'Balloons','الثلج':'Snow','الحرارة':'Heat','الحديد':'Iron','الصابون':'Soap','الملح':'Salt','الكهرباء':'Electricity','الانسان':'People','الاسنان':'Teeth','القلب':'the Heart','الحواس':'the Senses','الحركة':'Motion','الصبر':'Patience','الاعتذار':'Apologies','الخوف':'Fear','النظافة':'Cleanliness','المدرسة':'School','الكتاب':'Books','القراءة':'Reading','الصف':'the Classroom','الساعة':'Clocks','الامارات':'the UAE'})
+
 def channel_copy(group,title,number,used):
     ar,en,ar_task,en_task=THEMES[group]
     clean=re.sub(r'\s+',' ',re.sub(r'https?://\S+|[#@]\S+','',title)).strip(' |–-')
@@ -108,8 +110,10 @@ def channel_copy(group,title,number,used):
             b=b or f'English Letter {k.upper()} | Match {k.upper()} and {k}'
         else:
             b=f'Count to {k} in '+('Arabic' if cat=='arabic-numbers' else 'English') if k!='0' else 'The Number Zero for Kids'
+    if group=='what-if' and 'انعكاس' in plain(a) and 'المراة' in plain(a):
+        b='What If Mirrors Stopped Showing Reflections?'
     if len(b)<2 or not re.search(r'[A-Za-z]{2}',b):
-        topics=list(dict.fromkeys(v for k,v in TOPICS.items() if k in plain(subject)))[:2]
+        topics=list(dict.fromkeys(v for k,v in TOPICS.items() if k in plain(clean)))[:2]
         b=en+' | '+(' and '.join(topics) if topics else 'Activity '+str(number))
     def unique(s):
         s=s[:84].strip()
@@ -246,13 +250,26 @@ def task(group,vid,key,en):
     return q,hint,practice
 
 class Lessons:
-    def __init__(self,catalog,verified,edited):
+    def __init__(self,catalog,verified,edited,notes):
+        self.notes={}
+        for vid,note in notes.items():
+            assert re.fullmatch('[A-Za-z0-9_-]{11}',vid) and vid in verified['items'] and 'lessonCopy' in verified['items'][vid],vid
+            assert re.fullmatch(r'20[0-9]{2}-[01][0-9]-[0-3][0-9]',note['updated'])
+            for lang in ('ar','en'):
+                row=note[lang]
+                assert len(row)==5 and all(isinstance(s,str) and 1<len(s)<=480 and not re.search(r'[<>]|https?://',s) for s in row),vid
+                assert len(row[0])<=90 and 50<=len(row[1])<=160,vid
+                assert re.search('[A-Za-z]{2}' if lang=='en' else '[ء-ي]',row[0]),vid
+            assert note['en'][0]!=note['ar'][0]
+            edited[vid]=note['ar'][:2]+note['en'][:2]
+            self.notes[vid]=note
         self.cards={}
         self.dates={}
         self.groups=defaultdict(list)
         self.versions={}
         self.by_video={}
         self.original={}
+        self.automatic=set()
         for series in catalog['series']:
             for ep in series['ar']['episodes']:
                 vid=ep['video'][-11:]
@@ -260,13 +277,15 @@ class Lessons:
                 g='welcome' if vid==GUIDE else series['id']
                 if info.get('lessonCopy') and vid not in edited:
                     edited[vid]=info['lessonCopy']
+                    self.automatic.add(vid)
                     source=info.get('youtubeTitle','').split('#')[0].strip(' |')
                     if re.search('[ء-ي]',source):self.original[vid]=source
                 ar=edited[vid][0] if vid in edited else ep['title']
-                key=skill(g,ar)
+                key=skill(g,ar) or skill(g,info.get('youtubeTitle',''))
                 self.cards[vid]=(g,key)
                 self.by_video[vid]=ep['route']
                 date=max(RELEASE,info.get('lessonImportedOn',info['publishedAt'][:10]))
+                if vid in self.notes:date=max(date,self.notes[vid]['updated'])
                 self.versions[vid]=date
                 for pre in ('','/en'):
                     path=pre+ep['route']
@@ -304,6 +323,8 @@ class Lessons:
                             self.touch(path,self.versions[v])
         for pre in ('','/en'):
             en=bool(pre)
+            if '0UAA6tuxiDM' in self.by_video:
+                cross[pre+self.by_video['0UAA6tuxiDM']][pre+'/learn/shadow/']=('كيف يتكوّن الظل؟','How does a shadow form?')[en]
             for vid,other in [('8jYrG_gwZxA','L0NSryaXrfA'),('JVATe0PkQe4','VEDE1Q04xqg'),('Knzl4SZtc30','XGQuJloUrGY')]:
                 if vid in self.by_video and other in self.by_video:
                     a,b=pre+self.by_video[vid],pre+self.by_video[other]
@@ -311,6 +332,7 @@ class Lessons:
                     cross[b][a]=labels[a]
             for vid,parents in [
                 (GUIDE,['grown-ups','app','series/welcome']),
+                ('0UAA6tuxiDM',['learn/shadow','learn/simple-science']),
                 ('3eBHHhFL1iU',['learn/first-sounds','learn/letter-dots']),
                 ('jnLBh1i9VrA',['series/what-if','games/robo-lab'])]:
                 if vid in self.by_video:
@@ -325,8 +347,18 @@ class Lessons:
         def tr(a,b):return b if en else a
         group,key=self.cards[vid]
         q,hint,activity=task(group,vid,key,en)
+        if vid in self.automatic and not key:
+            subject=title.split('|')[0].strip()
+            if not en and subject.endswith('؟') and group in ('robo','guess','what-if','mishal'):
+                q=subject+' '+('ما الدليل الذي اخترته؟' if group=='guess' else 'ما توقّعك قبل المشاهدة؟')
+            elif en and ' | ' in title and 'Activity ' not in title:
+                topic=title.split(' | ',1)[1]
+                q=topic+' · '+q
+        if vid in self.notes:q,hint,activity=self.notes[vid]['en' if en else 'ar'][2:]
         goal=''
-        if group=='welcome':
+        if vid=='0UAA6tuxiDM':
+            goal=tr('يتتبّع الطفل مسار الضوء من الوجه إلى المرآة ثم إلى العين.','Trace the path of light from a face to a mirror and back to the eye.')
+        elif group=='welcome':
             goal=tr('يختار الأهل مهارة واحدة ويلاحظون كيف يطبّقها الطفل أثناء اللعب.','Choose one skill and notice how your child uses it while playing.')
         elif key:
             cat,k,mark=key
@@ -356,6 +388,7 @@ class Lessons:
         text,n=re.subn(r'<p class="video-note">.*?</p>',lambda m:m[0]+button,text,count=1,flags=re.S)
         assert n==1,path
         game=GAMES['arabic-numbers' if key and key[0].endswith('numbers') else group]
+        if vid=='0UAA6tuxiDM':game=GAMES['robo']
         options=[game]
         if group=='welcome':options.extend((GAMES['english-fun'],GAMES['robo']))
         if key and key[0]=='arabic-letters':options.append(('letter-hunt','اكتشف الحرف','Arabic letter hunt'))
