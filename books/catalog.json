@@ -110,7 +110,14 @@
         "en": "Start with the maze on page one. Invite your child to trace the path with a finger, write the letters in order and read the animal’s name aloud. The answers to all six missions are on page eight of the sample."
       },
       "trackingKey": "jungle",
-      "attribution": {}
+      "attribution": {
+        "site": "https://www.amazon.com/dp/B0HXY96W6Q?maas=maas_adg_EA496BAAF401711BAAEBBFF57B555599_afap_abs&ref_=aa_maas&tag=maas",
+        "app": "https://www.amazon.com/dp/B0HXY96W6Q?maas=maas_adg_64F87EEFB7F02B3A6DF970DCA89887DB_afap_abs&ref_=aa_maas&tag=maas",
+        "facebook": "https://www.amazon.com/dp/B0HXY96W6Q?maas=maas_adg_A1077C61E92DAF893E20719B87BD5BBA_afap_abs&ref_=aa_maas&tag=maas",
+        "tiktok": "https://www.amazon.com/dp/B0HXY96W6Q?maas=maas_adg_CD61A6C770E8E8D6AFEF1EE6AD7124D1_afap_abs&ref_=aa_maas&tag=maas",
+        "instagram": "https://www.amazon.com/dp/B0HXY96W6Q?maas=maas_adg_160EE494ACD851E2293C96FCE8622DBC_afap_abs&ref_=aa_maas&tag=maas",
+        "youtube": "https://www.amazon.com/dp/B0HXY96W6Q?maas=maas_adg_502859A6C2503AD304B3E8911A598FCB_afap_abs&ref_=aa_maas&tag=maas"
+      }
     },
     {
       "id": "72-dinosaur-puzzle-missions",
@@ -302,7 +309,14 @@
       "ar": "/books/72-ocean-puzzle-missions/",
       "en": "/en/books/72-ocean-puzzle-missions/",
       "trackingKey": "ocean",
-      "attribution": {}
+      "attribution": {
+        "tiktok": "https://www.amazon.com/dp/B0HXY2C7GZ?maas=maas_adg_050878DD6174E21FFB14DAD3FA9727F3_afap_abs&ref_=aa_maas&tag=maas",
+        "instagram": "https://www.amazon.com/dp/B0HXY2C7GZ?maas=maas_adg_204ABD24266AE615B68AC30A787576F0_afap_abs&ref_=aa_maas&tag=maas",
+        "facebook": "https://www.amazon.com/dp/B0HXY2C7GZ?maas=maas_adg_4635E071D8246700CF3BD4F7C7CFD347_afap_abs&ref_=aa_maas&tag=maas",
+        "app": "https://www.amazon.com/dp/B0HXY2C7GZ?maas=maas_adg_E749E1F1A725F24799F5B05C7DC77C66_afap_abs&ref_=aa_maas&tag=maas",
+        "youtube": "https://www.amazon.com/dp/B0HXY2C7GZ?maas=maas_adg_37D9AA11DF6FE0F2344EB95EF2DCD6B1_afap_abs&ref_=aa_maas&tag=maas",
+        "site": "https://www.amazon.com/dp/B0HXY2C7GZ?maas=maas_adg_E67AEA2624835244811CCAE158C24FA2_afap_abs&ref_=aa_maas&tag=maas"
+      }
     },
     {
       "id": "72-space-maze-missions",
