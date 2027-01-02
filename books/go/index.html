@@ -9,7 +9,7 @@ function countBook(book,source){
 
 (async()=>{
  const params=new URLSearchParams(location.search);
- const ref=/^([a-z0-9-]{1,90})-(facebook|instagram|youtube|site|app)$/.exec(params.get('ref')||location.hash.slice(1));
+ const ref=/^([a-z0-9-]{1,90})-(facebook|instagram|youtube|tiktok|site|app)$/.exec(params.get('ref')||location.hash.slice(1));
  const asin=params.get('asin');
  if(!ref&&!/^[A-Z0-9]{10}$/.test(asin||''))return;
  const source=ref?ref[2]:'app';
