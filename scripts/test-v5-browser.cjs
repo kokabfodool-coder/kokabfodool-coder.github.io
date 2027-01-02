@@ -230,6 +230,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    assert.equal(schema["@graph"].find(n=>n["@type"]==="Organization").sameAs.length,4);
    await page.goto(origin+prefix+'/',{waitUntil:'load'});
    assert.equal(await getPlayTag('a.download-app-bubble'),'utm_source=website&utm_campaign=shortcut');
+   const android=await browser.newPage({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36'});
+   await android.goto(origin+prefix+'/?utm_source=ig&utm_campaign=profile',{waitUntil:'load'});
+   const androidCta=android.locator('.family-install a');
+   await androidCta.waitFor();
+   assert.equal(new URL(await androidCta.getAttribute('href')).searchParams.get('referrer'),'utm_source=instagram&utm_campaign=profile');
+   await android.close();
+   const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+   await noJs.goto(appPath,{waitUntil:'load'});
+   assert.equal(await noJs.locator('[data-social-play]').getAttribute('href'),'https://play.google.com/store/apps/details?id=kokab.fodool');
+   await noJs.close();
 
    await page.goto(origin+prefix+'/episodes/',{waitUntil:'networkidle'});
    const coverCheck=async selector=>page.locator(selector).evaluateAll(imgs=>Promise.all(imgs.map(async image=>{
