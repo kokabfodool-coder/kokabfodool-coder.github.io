@@ -9,7 +9,11 @@ window.createEpisodeRoom=function({catalog,openExternal,channelEnabled,ar,tr,nod
  function validate(data){
   if(data.schema!==1||data.lang!==lang||!data.items||!Object.keys(data.items).length)throw Error('schema');
   const valid=s=>typeof s==='string'&&s.length<=600&&s.trim()&&!/[<>]/.test(s);
+  const clean=s=>typeof s==='string'?s.replaceAll('<','‹').replaceAll('>','›'):s;
   for(const [id,row] of Object.entries(data.items)){
+   // A comparison symbol in a new title must not invalidate the entire offline library.
+   for(const key of ['title','goal','question','hint','activity','sheet','play'])row[key]=clean(row[key]);
+   if(Array.isArray(row.quiz))row.quiz=row.quiz.map(clean);
    if(!idPattern.test(id)||!games.has(row.game)||!pdfPattern.test(row.pdf)||
       !Array.isArray(row.quiz)||row.quiz.length!==3||row.quiz[1]===row.quiz[2]||
       typeof row.embed!=='boolean'||![row.title,row.goal,row.question,row.hint,row.activity,row.sheet,row.play,...row.quiz].every(valid))throw Error('lesson');

@@ -18,7 +18,7 @@ const data=filename=>JSON.parse(fs.readFileSync('assets/'+filename+'.json'));
    for(const ep of original)assert(lessons.items[ep.video.slice(-11)]);
    for(const locale of ['ar','en'])feed.series[0][locale].episodes.unshift({video:'https://www.youtube.com/shorts/'+fresh,title:'New '+locale});
    feed.latest.unshift(fresh);
-   const extra={...row,title:'Test '+lang,quiz:['New prompt?','Yes','No']};
+   const extra={...row,title:'Test <b> '+lang,quiz:['New prompt?','Yes','No']};
    const downloaded={...lessons,items:{...lessons.items,[fresh]:extra}};
    let mode='offline';
    await p.route('**/*',async r=>{
@@ -91,6 +91,7 @@ const data=filename=>JSON.parse(fs.readFileSync('assets/'+filename+'.json'));
    await p.evaluate(()=>window.dispatchEvent(new Event('online')));
    const newest=p.locator('#v5-latest [data-video-key="'+fresh+'"]');
    await newest.click();await q('.lr-quiz h2').filter({hasText:'New prompt?'}).waitFor();
+   await hasText('.lr-title','Test ‹b› '+lang);assert.equal(await q('.lr-title b').count(),0);
    mode='offline';
    await p.reload();await hasText('.lr-quiz h2',extra.quiz[0]);
    await p.evaluate(()=>window.dispatchEvent(new Event('online')));

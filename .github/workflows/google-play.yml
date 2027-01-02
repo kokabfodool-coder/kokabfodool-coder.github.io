@@ -121,6 +121,23 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/build-books.py && python3 scripts/verify-books.py && python3 scripts/verify-v5.py && python3 scripts/verify-seo.py && python3 scripts/verify-learning-presence.py
+      - name: Verify both deployed lesson feeds against the public catalogue
+        if: startsWith(github.ref, 'refs/heads/release/')
+        run: |
+          python3 - <<'PYTHON'
+          import json,urllib.request
+          def get(filename):
+              url='https://kokabfodool.com/assets/'+filename+'.json'
+              with urllib.request.urlopen(url,timeout=25) as response:
+                  assert response.status==200
+                  return json.load(response)
+          catalog=get('app-learning-v5')
+          for lang in ('ar','en'):
+              data=get('episode-lessons-'+lang)
+              ids={ep['video'][-11:] for g in catalog['series'] for ep in g[lang]['episodes']}
+              assert data['schema']==1 and data['lang']==lang and ids and ids==set(data['items'])
+              print('Published episode lessons',lang,len(ids))
+          PYTHON
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |

@@ -81,7 +81,8 @@ final class EpisodeSheet {
     static void write(File file,boolean ar,String[] values) throws IOException{
         float size=17;
         while(size>9 && new EpisodeSheet(null,ar).contents(values,size)>662) size--;
-        try(PdfDocument doc=new PdfDocument();FileOutputStream out=new FileOutputStream(file)){
+        PdfDocument doc=new PdfDocument();
+        try(FileOutputStream out=new FileOutputStream(file)){
             PdfDocument.Page page=doc.startPage(new PdfDocument.PageInfo.Builder(595,842,1).create());
             try{
                 Canvas canvas=page.getCanvas();
@@ -95,7 +96,7 @@ final class EpisodeSheet {
                 sheet.text("kokabfodool.com",40,515,11,PURPLE,true);
             }finally{doc.finishPage(page);}
             doc.writeTo(out);
-        }
+        }finally{doc.close();}
     }
     static void print(Activity activity,File file){
         PrintManager manager=(PrintManager)activity.getSystemService(Activity.PRINT_SERVICE);
