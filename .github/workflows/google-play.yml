@@ -124,6 +124,8 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |
+          python3 scripts/episode_content.py
+          node scripts/test-episode-room.cjs
           node scripts/test-v5-browser.cjs
           node scripts/test-v6-worlds.cjs
           node scripts/test-v6-challenges.cjs

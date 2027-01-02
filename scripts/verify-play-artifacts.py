@@ -1,6 +1,7 @@
 """Compare the AAB and APK content against the published offline pack inputs."""
 from pathlib import Path
 import json
+import episode_content
 import sys
 import re
 from urllib.parse import unquote
@@ -11,6 +12,7 @@ pack = json.loads(Path('offline-pack.json').read_text())
 paths = [unquote(url.lstrip('/')) + ('index.html' if url.endswith('/') else '')
          for url in pack['files']]
 paths.extend(str(path) for path in sorted(Path('print').glob('*/*.pdf')))
+lessons=episode_content.library()
 for artifact, prefix in [('apk', ''), ('aab', 'base/')]:
     matches = sorted(out.glob('Kawkab-Fudool-*.' + artifact))
     assert len(matches) == 1, matches
@@ -18,6 +20,12 @@ for artifact, prefix in [('apk', ''), ('aab', 'base/')]:
         names = archive.namelist()
         assert not any(name.endswith('.so') for name in names), 'Unexpected native library'
         assert ('base/dex/classes.dex' if prefix else 'classes.dex') in names
+        for locale,expected in lessons.items():
+            data=json.loads(archive.read(prefix+'assets/site/assets/episode-lessons-'+locale+'.json'))
+            assert data==expected and data['items']
+            for pdf in {lesson['pdf'] for lesson in data['items'].values()}:
+                assert archive.read(prefix+'assets/site'+pdf).startswith(b'%PDF'), pdf
+            print(locale, len(data['items']), 'offline episodes and linked PDFs verified')
         for path in paths:
             assert archive.read(prefix + 'assets/site/' + path) == Path(path).read_bytes(), path
         for lang in ('', 'en/'):

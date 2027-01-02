@@ -145,6 +145,18 @@ if [[ ${1:-} == --channel ]]; then
   find_label 'الحلقات' yes
   find_label 'فيديو في المكتبة' no
   adb exec-out screencap -p > build/play-device/videos.png
+  find_label 'حرف الضاد' yes
+  find_label 'فكّر وأجب' no
+  adb exec-out screencap -p > build/play-device/episode.png
+  find_label 'ورقة العمل' yes
+  find_label 'ورقة الحلقة للطباعة' yes
+  find_label 'صفحة 1 / 1' no
+  adb exec-out screencap -p > build/play-device/lesson-pdf.png
+  find_label 'رجوع إلى التطبيق' yes
+  find_label 'عرض الورقة' yes
+  find_label 'صفحة 1' no
+  find_label 'رجوع إلى التطبيق' yes
+  echo "PASS Offline lesson, generated episode PDF and additional letter PDF"
   find_label 'الحكايات' yes
   find_label 'فضّول وسرّ الحديقة' no
   find_label 'الرئيسية' yes

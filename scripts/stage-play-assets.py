@@ -1,5 +1,6 @@
 """Stage the shared offline pack, worksheet library and launcher icon for Android."""
 import json
+import episode_content
 from pathlib import Path
 import shutil
 import sys
@@ -33,3 +34,5 @@ for source in ['books/catalog.json'] + [
     target = site/'assets'/'embedded'/item
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(item,target)
+
+episode_content.export(site / "assets")

@@ -16,6 +16,8 @@ let token=0;
 // The packaged index always opens immediately. Add only validated public videos.
 const savedChannel='fudool-public-catalog-1';
 const channelEnabled=location.hostname==='appassets.androidplatform.net';
+const room=window.createEpisodeRoom({catalog,openExternal,channelEnabled,ar,tr,node,link,button,image});
+const watchEpisode=ep=>room.open(ep.video.slice(-11));
 let checked=0, checking=false;
 function mergeChannel(base,remote){
  if(!Array.isArray(remote.series)||remote.series.length!==base.series.length||!Array.isArray(remote.latest))throw Error('catalog');
@@ -41,10 +43,11 @@ function mergeChannel(base,remote){
  const latestItems=remote.latest.slice(0,4).map(id=>all.find(e=>e.video.endsWith(id)));
  if(!added.size||latestItems.length!==4||latestItems.some(e=>!e))return false;
  promise=Promise.resolve(merged);
+ room.changed();
  const label=document.querySelector('[data-v5-view="learn"] .v5-hero-label');
  if(label)label.textContent=label.textContent.replace(/\d+ (?=فيديو|videos)/,all.length+' ');
  latest.querySelector('.v5-episode-grid').replaceChildren(...latestItems.map(e=>{
-  const item=button('','v5-episode',()=>openExternal(e.video));item.dataset.videoKey=(e.video||'').slice(-11);
+  const item=button('','v5-episode',()=>watchEpisode(e));item.dataset.videoKey=(e.video||'').slice(-11);
   const art=node('span','v5-episode-art');
   art.append(image(e.image),node('span','v5-play-circle','▶'));
   item.append(art,node('strong','',e.title));return item;
@@ -74,7 +77,7 @@ if(channelEnabled){
   if(img instanceof HTMLImageElement&&img.getAttribute('src')?.startsWith('/channel-live/'))img.src='/assets/brand.webp';
  },true);
  const watch=()=>{if(!document.hidden&&location.hash.startsWith('#v5-'))refreshChannel()};
- window.addEventListener('online',watch);document.addEventListener('visibilitychange',watch);
+ window.addEventListener('online',()=>{checked=0;refreshChannel()});document.addEventListener('visibilitychange',watch);
  window.addEventListener('hashchange',watch);setInterval(watch,3600000);refreshChannel();
 }
 
@@ -85,12 +88,12 @@ function showSeries(id,slug){
  const holder=node('div','v5-detail-content');holder.append(node('p','app-note',tr('جاري تحميل الحلقات…','Loading episodes…')));detail.append(holder);
  catalog().then(data=>{if(current!==token)return;const group=data.series.find(x=>x.id===(id==='english-numbers'?'english-fun':id));if(!group)throw Error('series');const source=group[ar?'ar':'en'],local=id==='english-numbers'?{...source,episodes:source.episodes.filter(e=>e.category==='numbers')}:source;holder.replaceChildren();
  const actions=node('div','v5-detail-actions');actions.append(link(tr('العب وتدرّب','Play & practise'),'v5-series-open',pre+'/games/'+c[3]+'/'));if(c[4])actions.append(button(tr('أوراق العمل','Worksheets'),'v5-series-open',()=>openExternal(pre+(id==='english-numbers'?'/grown-ups/practice/english-numbers/':'/grown-ups/'))));if(id==='english-fun')actions.append(link(tr('الأرقام الإنجليزية','English numbers'),'v5-series-open','#v5-series-english-numbers'));if(local.playlist)actions.append(button(tr('قائمة يوتيوب','YouTube playlist'),'v5-series-open v5-yt-button',()=>openExternal(local.playlist)));holder.append(actions);
- if(slug){const ep=local.episodes.find(e=>e.route.endsWith('/'+slug+'/'));if(ep){const featured=node('article','v5-episode-focus'),body=node('div');body.append(node('h2','',ep.title),node('p','',tr('شاهد الحلقة مباشرة على يوتيوب.','Watch directly on YouTube.')),button(tr('شاهد الحلقة','Watch episode'),'v5-series-open v5-yt-button',()=>openExternal(ep.video||ep.route)));featured.append(image(ep.image),body);holder.append(featured)}}
- holder.append(node('h2','',tr('كل الحلقات','All episodes')+' · '+local.episodes.length));const grid=node('div','v5-detail-grid');local.episodes.forEach(ep=>{const item=button('','v5-episode',()=>openExternal(ep.video||ep.route));item.dataset.videoKey=(ep.video||ep.route||'').slice(-11);const art=node('span','v5-episode-art');const cover=image(ep.image);cover.alt=ep.title;art.append(cover,node('span','v5-play-circle','▶'));item.append(art,node('strong','',ep.title));grid.append(item)});holder.append(grid);
+ if(slug){const ep=local.episodes.find(e=>e.route.endsWith('/'+slug+'/'));if(ep){const featured=node('article','v5-episode-focus'),body=node('div');body.append(node('h2','',ep.title),node('p','',tr('شاهد، ثم جرّب أسئلة الحلقة ونشاطها.','Watch, answer and try the activity.')),button(tr('شاهد الحلقة','Watch episode'),'v5-series-open v5-yt-button',()=>watchEpisode(ep)));featured.append(image(ep.image),body);holder.append(featured)}}
+ holder.append(node('h2','',tr('كل الحلقات','All episodes')+' · '+local.episodes.length));const grid=node('div','v5-detail-grid');local.episodes.forEach(ep=>{const item=button('','v5-episode',()=>watchEpisode(ep));item.dataset.videoKey=(ep.video||ep.route||'').slice(-11);const art=node('span','v5-episode-art');const cover=image(ep.image);cover.alt=ep.title;art.append(cover,node('span','v5-play-circle','▶'));item.append(art,node('strong','',ep.title));grid.append(item)});holder.append(grid);
  }).catch(()=>{if(current===token)holder.replaceChildren(node('p','app-note',tr('تعذر تحميل المكتبة.','Could not load the library.')),button(tr('إعادة المحاولة','Retry'),'v5-series-open',()=>showSeries(id,slug)))})
 }
-function route(){const hash=location.hash||'#top';let view='home',match=hash.match(/^#v5-series-([a-z-]+)(?:\/([a-z0-9-]+))?$/);if(hash==='#v5-family')view='family';else if(hash==='#v5-books'||hash.startsWith('#v5-books/'))view='books';else if(hash==='#v5-watch'||match&&config[match[1]])view='learn';else if(hash==='#v5-games')view='games';else if(hash==='#v5-achievements')view='achievements';else if(hash==='#v5-more')view='more';else if(hash==='#v5-worksheets')view='worksheets';else if(hash==='#v5-pages')view='stories';else if(hash==='#v5-pro')view='pro';
- views.forEach(v=>v.hidden=v.dataset.v5View!==view);const target={home:'#top',family:'#top',books:'#top',learn:'#v5-watch',games:'#v5-games',achievements:'#v5-achievements',more:'#v5-more',worksheets:'#v5-more',stories:'#v5-pages',pro:'#v5-pro'}[view];nav.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='learn'&&match&&config[match[1]])showSeries(match[1],match[2]);else{token++;detail.hidden=true;series.hidden=false;latest.hidden=false;if(popular)popular.hidden=false}window.scrollTo(0,0)}
+function route(){const hash=location.hash||'#top';let view='home',match=hash.match(/^#v5-series-([a-z-]+)(?:\/([a-z0-9-]+))?$/);const lesson=hash.match(/^#v5-lesson-([A-Za-z0-9_-]{11})$/);if(lesson)view='episode';else if(hash==='#v5-family')view='family';else if(hash==='#v5-books'||hash.startsWith('#v5-books/'))view='books';else if(hash==='#v5-watch'||match&&config[match[1]])view='learn';else if(hash==='#v5-games')view='games';else if(hash==='#v5-achievements')view='achievements';else if(hash==='#v5-more')view='more';else if(hash==='#v5-worksheets')view='worksheets';else if(hash==='#v5-pages')view='stories';else if(hash==='#v5-pro')view='pro';
+ views.forEach(v=>v.hidden=v.dataset.v5View!==view);if(lesson)room.show(lesson[1]);else room.close();document.body.classList.toggle('lr-open',!!lesson);const target={episode:'#v5-watch',home:'#top',family:'#top',books:'#top',learn:'#v5-watch',games:'#v5-games',achievements:'#v5-achievements',more:'#v5-more',worksheets:'#v5-more',stories:'#v5-pages',pro:'#v5-pro'}[view];nav.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='learn'&&match&&config[match[1]])showSeries(match[1],match[2]);else{token++;detail.hidden=true;series.hidden=false;latest.hidden=false;if(popular)popular.hidden=false}window.scrollTo(0,0)}
 // Native WebView can restore a deep scroll position after returning from a game.
 if(nativeApp && 'scrollRestoration' in history) history.scrollRestoration='manual';
 function resetGamesScroll(){
@@ -134,7 +137,7 @@ if(worksheetRoot){
 }
 document.querySelectorAll('[data-v5-episode]').forEach(b=>b.addEventListener('click',()=>{
  const [group,slug]=b.dataset.v5Episode.split('/');
- catalog().then(data=>{const item=data.series.find(g=>g.id===group)?.[ar?'ar':'en'].episodes.find(e=>e.route.endsWith('/'+slug+'/'));if(item)openExternal(item.video||item.route);}).catch(()=>{location.hash='v5-series-'+b.dataset.v5Episode});
+ catalog().then(data=>{const item=data.series.find(g=>g.id===group)?.[ar?'ar':'en'].episodes.find(e=>e.route.endsWith('/'+slug+'/'));if(item)watchEpisode(item);}).catch(()=>{location.hash='v5-series-'+b.dataset.v5Episode});
 }));
 document.querySelectorAll('[data-v5-open-library]').forEach(b=>b.addEventListener('click',()=>series.scrollIntoView({block:'start'})));
 // Open only configured HTTPS destinations. Android handles external browsing; offline assets stay local.
@@ -147,6 +150,5 @@ function openExternal(value){
 }
 document.querySelectorAll('[data-v5-external]').forEach(b=>b.addEventListener('click',()=>openExternal(b.dataset.v5External)));
 const badges=document.querySelector('[data-v5-badges]');if(badges){const stats=document.querySelector('[data-app-stats]');function renderBadges(){const nums=[...stats.querySelectorAll('strong')].map(e=>Number(e.textContent)||0);if(nums.length<3)return;badges.replaceChildren();[['star',nums[0]>=1,tr('أول نجمة','First star')],['medal',nums[0]>=10,tr('مستكشف النجوم','Star explorer')],['crown',nums[1]>=10,tr('بطل التعلّم','Learning hero')],['globe',nums[2]>=5,tr('مغامر فضول','Fudool adventurer')]].forEach(([id,won,title])=>{const card=node('article','v5-badge'+(won?'':' locked'));const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');svg.setAttribute('viewBox','0 0 120 120');use.setAttribute('href','/assets/learning-art.svg#'+id);svg.append(use);card.append(svg,node('strong','',title),node('small','',won?tr('تم الإنجاز','Earned'):tr('واصل اللعب','Keep playing')));badges.append(card)})}new MutationObserver(renderBadges).observe(stats,{childList:true,subtree:true});renderBadges()}
+window.addEventListener('family-video',e=>{if(/^[a-zA-Z0-9_-]{11}$/.test(e.detail))room.open(e.detail)});
 })();
-
-window.addEventListener('family-video',e=>{if(/^[a-zA-Z0-9_-]{11}$/.test(e.detail))openExternal('https://www.youtube.com/watch?v='+e.detail)});

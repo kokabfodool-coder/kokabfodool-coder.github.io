@@ -9,7 +9,7 @@ import android.graphics.Color;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.os.Build;
 import android.widget.Toast;
 import org.json.JSONObject;
@@ -18,6 +18,7 @@ import java.util.*;
 public class MainActivity extends Activity {
     private WebView web;
     private FudoolDevice device;
+    private EpisodeVideo episodeVideo;
     private String host;
     private String home;
     private String backupProject;
@@ -32,6 +33,11 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.rgb(73,48,143));
         getWindow().setNavigationBarColor(Color.WHITE);
         web=new WebView(this);
+        LinearLayout viewport = new LinearLayout(this);
+        viewport.setOrientation(LinearLayout.VERTICAL);
+        viewport.setBackgroundColor(Color.rgb(248,246,255));
+        viewport.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+        episodeVideo=new EpisodeVideo(this,viewport,web);
         web.setFocusableInTouchMode(true);
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         web.setBackgroundColor(Color.rgb(248,246,255));
@@ -53,6 +59,14 @@ public class MainActivity extends Activity {
                 Uri u=req.getUrl();String p=u.getPath();
                 if(req.isForMainFrame() && "https".equals(u.getScheme()) && host.equals(u.getHost()) && "/play-app/external/".equals(p)){openExternalLink(u.getQueryParameter("url"));return true;}
                 if ("https".equals(u.getScheme()) && host.equals(u.getHost())) {
+                    if (req.isForMainFrame() && "/play-app/lesson-pdf/".equals(p)) {
+                        if(req.hasGesture()) EpisodeSheet.open(MainActivity.this,view.getUrl(),u);
+                        return true;
+                    }
+                    if (req.isForMainFrame() && "/play-app/watch/".equals(p)) {
+                        if(req.hasGesture()) episodeVideo.open(u.getQueryParameter("v"));
+                        return true;
+                    }
                     if (req.isForMainFrame() && WorksheetActivity.validPath(p)) {
                         startActivity(new Intent(MainActivity.this, WorksheetActivity.class).putExtra("worksheet", p).putExtra("arabic", view.getUrl() == null || !view.getUrl().startsWith("https://" + host + "/en/")));
                         return true;
@@ -69,6 +83,12 @@ public class MainActivity extends Activity {
                 if (!req.isForMainFrame() && "GET".equals(req.getMethod()) && u.getPath()!=null && u.getPath().startsWith("/channel-live/")) return channel(u.getPath());
                 if (!req.isForMainFrame() && "GET".equals(req.getMethod()) && u.getPath()!=null && u.getPath().startsWith("/books/")) return bookData(u.getPath());
                 return local(u,req.getRequestHeaders());
+            }
+            @Override public void doUpdateVisitedHistory(WebView view,String url,boolean reload) {
+                episodeVideo.locationChanged(url);
+            }
+            @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap bitmap) {
+                episodeVideo.close();
             }
             @Override public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
@@ -88,9 +108,6 @@ public class MainActivity extends Activity {
         });
         if (Build.VERSION.SDK_INT >= 35) {
             getWindow().setDecorFitsSystemWindows(false);
-            FrameLayout viewport = new FrameLayout(this);
-            viewport.setBackgroundColor(Color.rgb(248,246,255));
-            viewport.addView(web, new FrameLayout.LayoutParams(-1, -1));
             padForSystemBars(viewport);
             setContentView(viewport);
             viewport.requestApplyInsets();
@@ -101,7 +118,7 @@ public class MainActivity extends Activity {
                 bars.setSystemBarsAppearance(lightBars, lightBars);
             }
         } else {
-            setContentView(web);
+            setContentView(viewport);
         }
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -218,6 +235,10 @@ public class MainActivity extends Activity {
         return readPublicFile(path, json, json ? "application/json" : "image/webp");
     }
     private WebResourceResponse channel(String path) {
+        if (path.matches("/channel-live/lessons-(ar|en)")) {
+            String lang=path.substring(path.length()-2);
+            return readPublicFile("/assets/episode-lessons-"+lang+".json",true,"application/json");
+        }
         boolean json="/channel-live/catalog".equals(path);
         if (!json && !path.matches("/channel-live/[A-Za-z0-9_-]{11}[.]jpg")) return error(404,"Not Found");
         String suffix=json ? "app-learning-v5.json" : "channel/"+path.substring(path.lastIndexOf('/')+1);
@@ -279,12 +300,17 @@ public class MainActivity extends Activity {
         if(p.endsWith(".mp3"))return "audio/mpeg";if(p.endsWith(".wav"))return "audio/wav";if(p.endsWith(".ogg"))return "audio/ogg";if(p.endsWith(".woff2"))return "font/woff2";if(p.endsWith(".json")||p.endsWith(".webmanifest"))return "application/json";return "application/octet-stream";
     }
     private void navigateBack() {
+        if (episodeVideo.close()) return;
         String current = web.getUrl();
         if (current != null) {
             Uri uri = Uri.parse(current);
             String path = uri.getPath();
             if (host.equals(uri.getHost()) && path != null && path.matches("^/(en/)?games/[^/]+/.*$")) {
                 String from = uri.getQueryParameter("from");
+                if ("lesson".equals(from) && web.canGoBack()) {
+                    web.goBack();
+                    return;
+                }
                 String destination = "journey".equals(from) ? "/play-app/#journey"
                         : "family".equals(from) ? "/app/family/#skills" : "/play-app/#v5-games";
                 // Reload the library to avoid restoring a stale WebView accessibility tree and scroll offset.
@@ -301,11 +327,11 @@ public class MainActivity extends Activity {
         navigateBack();
     }
     @Override protected void onSaveInstanceState(Bundle out){web.saveState(out);super.onSaveInstanceState(out);}
-    @Override protected void onPause(){super.onPause();device.stopVoice();web.onPause();}
+    @Override protected void onPause(){super.onPause();episodeVideo.close();device.stopVoice();web.onPause();}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         device.onActivityResult(request,result,data);
     }
     @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
-    @Override protected void onDestroy(){if(device!=null)device.close();if(web!=null){web.stopLoading();web.destroy();}super.onDestroy();}
+    @Override protected void onDestroy(){if(episodeVideo!=null)episodeVideo.close();if(device!=null)device.close();if(web!=null){web.stopLoading();web.destroy();}super.onDestroy();}
 }

@@ -28,9 +28,12 @@ public final class WorksheetActivity extends Activity {
     private int index;
     private boolean arabic;
     private File temporary;
+    private String[] lesson;
+    private Button print;
 
     static boolean validPath(String path) {
         return path != null && (path.matches("/print/(ar|en)/(activity-[3579]-0[1-8]|arabic-letter-sounds|arabic-letters|arabic-numbers|count-the-stars|english-abc-sheet|english-letters|english-numbers)\\.pdf")
+                || path.matches("/print/(ar|en)/(arabic-letters/[a-z]{2,8}|english-letters/[a-z]|(arabic|english)-numbers/([0-9]|10))[.]pdf")
                 || path.matches("/books/[a-z0-9-]{1,90}/sample[.]pdf")
                 || path.matches("/print/worksheets/(5-6|7-8|9-10)/worksheet-\\d{2}\\.pdf"));
     }
@@ -38,11 +41,12 @@ public final class WorksheetActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         String path = getIntent().getStringExtra("worksheet");
-        if (!validPath(path)) {
+        lesson=getIntent().getStringArrayExtra("episodeSheet");
+        if (!validPath(path) && (lesson==null || lesson.length!=6)) {
             finish();
             return;
         }
-        arabic = getIntent().getBooleanExtra("arabic",path.startsWith("/print/ar/"));
+        arabic = getIntent().getBooleanExtra("arabic",path!=null && path.startsWith("/print/ar/"));
         index = state == null ? 0 : state.getInt("page");
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -62,8 +66,16 @@ public final class WorksheetActivity extends Activity {
         next.setOnClickListener(view -> showPage(index + 1));
         status = new TextView(this);
         status.setPadding(12, 8, 12, 8);
-        controls.addView(previous);
-        controls.addView(next);
+        if(lesson==null){
+            controls.addView(previous);
+            controls.addView(next);
+        }else{
+            print=new Button(this);
+            print.setEnabled(false);
+            print.setText(arabic?"طباعة أو حفظ PDF":"Print or save PDF");
+            print.setOnClickListener(v->EpisodeSheet.print(this,temporary));
+            controls.addView(print);
+        }
         content.addView(controls);
         content.addView(status);
         ScrollView scroll = new ScrollView(this);
@@ -81,9 +93,27 @@ public final class WorksheetActivity extends Activity {
     }
     private void prepareFile(String path) {
         File copy = null;
-        java.net.HttpURLConnection remote = null;
         try {
             copy = File.createTempFile("worksheet-", ".pdf", getCacheDir());
+            if(lesson!=null) {
+                EpisodeSheet.write(copy,arabic,lesson);
+            }else{
+                copyInto(path,copy);
+            }
+            final File ready=copy;
+            runOnUiThread(() -> {
+                if(isFinishing()||isDestroyed()){ready.delete();return;}
+                temporary=ready;
+                openFile();
+            });
+        } catch(IOException | RuntimeException failure) {
+            if(copy!=null)copy.delete();
+            runOnUiThread(() -> {if(!isDestroyed())status.setText(arabic ? "تعذر فتح الملف." : "Could not open this document.");});
+        }
+    }
+    private void copyInto(String path,File copy) throws IOException {
+        java.net.HttpURLConnection remote = null;
+        try {
             boolean sample = path.startsWith("/books/");
             InputStream stream;
             try {
@@ -106,15 +136,6 @@ public final class WorksheetActivity extends Activity {
                     output.write(buffer,0,count);
                 }
             }
-            final File ready=copy;
-            runOnUiThread(() -> {
-                if(isFinishing()||isDestroyed()){ready.delete();return;}
-                temporary=ready;
-                openFile();
-            });
-        } catch(IOException | RuntimeException failure) {
-            if(copy!=null)copy.delete();
-            runOnUiThread(() -> {if(!isDestroyed())status.setText(arabic ? "تعذر فتح الملف. تحقق من الاتصال." : "Could not open the file. Check your connection.");});
         } finally {
             if(remote!=null)remote.disconnect();
         }
@@ -148,6 +169,7 @@ public final class WorksheetActivity extends Activity {
             if (bitmap != null) bitmap.recycle();
             bitmap = rendered;
         }
+        if(print!=null)print.setEnabled(true);
         index = requested;
         status.setText((arabic ? "صفحة " : "Page ") + (index + 1) + " / " + renderer.getPageCount());
         previous.setEnabled(index > 0);
