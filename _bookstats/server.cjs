@@ -31,7 +31,7 @@ http.createServer(async(req,res)=>{
  const q=await db.query("select day::text as d,book,source,n::integer as n, (now() at time zone 'Asia/Dubai')::date-day as age from book_clicks where source <> 'test' order by day desc");
  res.setHeader("Content-Type","application/json");return end(200,JSON.stringify(q.rows));
  }
- const match=req.url.match(/^\/click\/([a-z0-9-]{1,90})\/(facebook|instagram|youtube|site|app|test)$/);
+ const match=req.url.match(/^\/click\/([a-z0-9-]{1,90})\/(facebook|instagram|youtube|tiktok|site|app|test)$/);
  if(!match||!await validBook(match[1]))return end(404);
  if(/bot|crawler|spider|facebookexternalhit|preview|headless/i.test(req.headers['user-agent']||""))return end(204);
  await db.query("insert into book_clicks(book,source) values($1,$2) on conflict(day,book,source) do update set n=book_clicks.n+1",match.slice(1));return end(204);
