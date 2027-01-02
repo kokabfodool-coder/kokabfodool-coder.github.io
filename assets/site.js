@@ -243,7 +243,9 @@ if (/Android/i.test(navigator.userAgent) && !/FudoolAndroid/.test(navigator.user
   panel.querySelector('p').textContent=en?'20 games in Arabic and English. Videos need internet.':'20 لعبة بالعربية والإنجليزية. تحتاج الفيديوهات إلى الإنترنت.';
   const cta=panel.querySelector('a');
   cta.textContent=en?'Get the free app':'حمّل التطبيق مجانًا';
-  cta.href='https://play.google.com/store/apps/details?id=kokab.fodool&referrer='+encodeURIComponent('utm_source=website&utm_campaign='+source);
+  const homeSocialSource=(location.pathname==='/'||location.pathname==='/en/')&&storeShortcut?new URL(storeShortcut.href).searchParams.get('utm_source'):null;
+  cta.href=['youtube','instagram','facebook','tiktok'].includes(homeSocialSource)?storeShortcut.href:
+    'https://play.google.com/store/apps/details?id=kokab.fodool&referrer='+encodeURIComponent('utm_source=website&utm_campaign='+source);
   const close=panel.querySelector('button');
   close.setAttribute('aria-label',en?'Dismiss':'إغلاق');
   close.onclick=()=>{panel.remove();try{localStorage.setItem(key,'1')}catch{}};
