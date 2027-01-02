@@ -11,6 +11,17 @@ for i,title in enumerate(titles):
     kind='shorts/' if i%2 else 'watch?v='
     sample+=f'<entry><videoId>{vid}</videoId><channelId>{sync.CHANNEL}</channelId><published>2026-12-15T22:00:{i:02}Z</published><title>{title}</title><link href="https://www.youtube.com/{kind}{vid}"/></entry>'
 sample+='</feed>'
+assert sync.category('كوكب فضول للأهل | الحروف والتصنيف')=='welcome'
+assert sync.category('تَعَلَّمْ حَرْفَ الشِّينِ بالكسرة')=='arabic-letters'
+assert sync.category('خمّن مع فضّول | من يتسلّق؟')=='guess'
+assert sync.category('ماذا لو غاب القمر؟')=='what-if'
+with patch.object(sync.time,'sleep'),patch.object(sync,'download',side_effect=[OSError('503'),sample]) as get:
+    assert sync.public_feed()==sample
+    assert [call.args[0] for call in get.call_args_list]==[sync.FEED,sync.PLAYLIST]
+with patch.object(sync.time,'sleep'),patch.object(sync,'download',side_effect=OSError('503')):
+    try:sync.public_feed()
+    except OSError:pass
+    else:raise AssertionError('unavailable source accepted')
 with tempfile.TemporaryDirectory() as d:
     # Execute only on a disposable copy.
     for f in ['assets','scripts','series','episodes','play-app','shorts','en','games','learn','grown-ups','app']:
@@ -29,6 +40,11 @@ with tempfile.TemporaryDirectory() as d:
     with patch.object(sync,'download',return_value=fixture):
         sync.update(sample)
         first=sync.APP.read_bytes()
+        meta=json.loads(sync.META.read_text())
+        for i in range(len(titles)):
+            ar,desc,en,english=meta['items'][f'demoVideo{i:02}']['lessonCopy']
+            assert ar!=en and re.search('[A-Za-z]{2}',en)
+            assert all(50<=len(d)<=160 for d in (desc,english))
         sync.update(sample)
         assert first==sync.APP.read_bytes()
         for lang in ('ar','en'):

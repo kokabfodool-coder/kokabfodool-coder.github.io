@@ -28,3 +28,59 @@ html.kf-preview,html.kf-preview body{margin:0;width:100%;height:100%;overflow:hi
 .kf-preview span::after{content:"";width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid currentColor;transform:translateX(2px)}
 .kf-preview a:hover span{background:#6440c6}
 .kf-preview a:focus-visible{outline:4px solid #ffcd4e;outline-offset:-5px}
+/* Keep the video and questions usable without a script or an account. */
+.kf-practice[hidden]{display:none!important}
+.kf-watch .kf-practice{width:100%;cursor:pointer;font-family:inherit}
+.kf-task,.kf-sample,.kf-family{box-sizing:border-box;color:#282044;line-height:1.75;overflow-wrap:anywhere;text-align:start}
+.kf-task,.kf-sample{background:#f1faf9;border:1px solid #bce6e2;border-radius:20px;padding:clamp(14px,2vw,22px);margin-block:1rem}
+.kf-task h2,.kf-task h3,.kf-sample h2{font-family:inherit;color:#21395d;font-weight:800;font-size:clamp(1.12rem,2vw,1.36rem);line-height:1.58;margin:0 0 .6rem}
+.kf-task h3{font-size:1.04rem;margin:.85rem 0 .25rem}
+.kf-task p{color:#293452;margin:.3rem 0;font-size:1rem}
+.kf-task details,.kf-sample details{background:white;color:#372674;border-radius:14px;padding:.1rem .85rem}
+.kf-task summary,.kf-sample summary{color:#452387;cursor:pointer;padding:.55rem .15rem;font-weight:800;line-height:1.65}
+.kf-task summary:focus-visible,.kf-sample summary:focus-visible,.kf-family a:focus-visible{outline:3px solid #007d78;outline-offset:3px}
+.kf-family,.kf-sample{width:min(100% - 2rem,1080px);margin:1.2rem auto;text-align:center}
+.kf-family a{display:inline-flex;align-items:center;justify-content:center;color:#49278e;background:#f3eeff;border:1px solid #dacaf8;border-radius:16px;padding:.75rem 1rem;min-height:46px;text-decoration:none;font-weight:700}
+.kf-family a:hover{background:#e7ddff}
+.kf-sample>div,.kf-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.kf-strip{background:#fff;border:2px solid #c9e4e7;padding:.4rem;border-radius:14px;margin:0;gap:.25rem}
+.kf-sprite{display:inline-block;width:clamp(40px,11vw,64px);aspect-ratio:1;background-size:400% 400%;background-image:url(/assets/worlds/icons-nature.webp)}
+.kf-apple{background-position:100% 0}.kf-star{background-position:33.3333% 66.6667%}.kf-rocket{background-position:33.3333% 100%}
+.kf-butterfly{background-image:url(/assets/worlds/icons-animals.webp);background-position:0 100%}
+.kf-watch .lesson-content .learning-crosslinks{gap:.5rem}
+.kf-watch .learning-crosslinks .button{white-space:normal;font-size:.94rem;line-height:1.6;min-height:44px;padding:.5rem .85rem}
+.kf-watch>.age-label{margin:.3rem 0}
+.kf-watch>h1{margin:.35rem 0 .9rem}
+.kf-watch .lesson-content{overflow-wrap:anywhere}
+.kf-watch.kf-pilot{max-width:860px;padding-top:.4rem}
+.kf-pilot .crumbs,.kf-pilot .lesson-header,.kf-pilot .lesson-header .age-label{margin-block:.2rem}
+.kf-pilot .lesson-grid{grid-template-columns:minmax(0,1fr)}
+.kf-pilot .lesson-header h1{font-size:clamp(1.3rem,3vw,2rem);margin:.25rem auto .55rem}
+.kf-pilot .lesson-content{width:min(100%,780px);margin-inline:auto}
+@media(max-width:779px){
+ .kf-watch{padding-block-start:.5rem}
+ .kf-watch h1{font-size:1.37rem}
+ .kf-watch .video-actions{margin-top:.65rem}
+ .kf-watch .learning-crosslinks a{flex:auto;justify-content:center}
+ .kf-watch .video-note{margin-block:.35rem}
+ .kf-watch .video-column,.kf-watch .lesson-content{min-width:0}
+}
+@media print{
+ .kf-next,.kf-family,.kf-sample,.kf-practice{display:none!important}
+ body:has(.kf-watch) > :not(main),main:has(.kf-watch)>:not(.kf-watch),
+ .kf-watch>*:not(.lesson-grid,.lesson-header,h1,.age-label),
+ .kf-watch .lesson-header>p:not(.age-label),.kf-watch .video-column,.kf-watch .lesson-content>*:not(.kf-task,.episode-objectives),
+ .kf-watch .learning-crosslinks,.kf-task details{display:none!important}
+ .kf-watch,.kf-watch .lesson-grid,.kf-watch .lesson-content,.kf-watch .lesson-header,.kf-watch .kf-task{display:block!important;width:100%!important;max-width:none!important;color:#111!important;box-shadow:none!important;background:white!important;border:0;margin:0!important;padding:0!important}
+ .kf-watch h1{font-size:18pt!important}
+ .kf-task .kf-draw{margin-top:1cm;height:10cm;border:1.5pt dashed #65748c;border-radius:8pt}
+ .kf-task .kf-draw:after{content:'kokabfodool.com';display:block;text-align:end;color:#52607c;font-size:10pt;padding:.25cm}
+}
+
+.kf-watch .kf-original{font-size:.94rem;line-height:1.7;color:#4c426d}
+@media(max-width:779px){
+ body:has(.kf-watch) .download-app-bubble{display:none!important}
+ .kf-watch .lesson-content .learning-crosslinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kf-watch .lesson-content .learning-crosslinks a:last-child:nth-child(odd){grid-column:1/-1}
+ .kf-watch .lesson-content .learning-crosslinks a{padding:.45rem;overflow-wrap:anywhere}
+}

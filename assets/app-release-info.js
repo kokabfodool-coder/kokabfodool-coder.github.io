@@ -9,7 +9,9 @@
  const network=['youtube','instagram','facebook','tiktok'].includes(source)?source:'website';
  const socialCampaigns=['app','profile','story','pinned_post','harakat','abc','robo','numbers','stories','parents','weekly'];
  const topic=params.get('utm_campaign');
- const campaign=network==='website'?'app_'+(ar?'ar':'en'):(socialCampaigns.includes(topic)?topic:'app');
+ const origin=params.get('from');
+ const part=['lesson','game','worksheet'].includes(origin)?origin:'app';
+ const campaign=network==='website'?part+'_'+(ar?'ar':'en'):(socialCampaigns.includes(topic)?topic:'app');
  const tag='utm_source='+network+'&utm_campaign='+campaign;
  for(const a of document.querySelectorAll('[data-release-mode], [data-social-play], a.download-app-bubble')){
    a.href=target+(network==='website'?'':'&'+tag)+'&referrer='+encodeURIComponent(tag);

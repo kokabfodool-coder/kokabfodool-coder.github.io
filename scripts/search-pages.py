@@ -4,6 +4,7 @@ Run on a clean checkout. Android assets, progress, consent and game logic are in
 """
 from collections import defaultdict
 from copy import deepcopy
+import lesson_pages as lp
 import html
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://kokabfodool.com"
 PLAYER = "https://www.youtube-nocookie.com/embed/"
-CSS = '/assets/search-pages.css?v=1'
+CSS = '/assets/search-pages.css?v=2'
 XML = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 VID = 'http://www.google.com/schemas/sitemap-video/1.1'
 ALT = 'http://www.w3.org/1999/xhtml'
@@ -60,7 +61,13 @@ FOCUS = {
  'sheen-sun':('الشين','شَ','شَمْس','sheen','شاهد حرف الشين مع لُمعة، وانطق شَ مثل شَمْس. اختبر طفلك بسؤال مصوّر ثم اطبع ورقة حرف الشين للتدرّب على كتابته.'),
  'ghayn-cloud':('الغين','غَ','غَيْمَة','ghayn','تعلّم نطق حرف الغين بالفتحة في كلمة غَيْمَة. شاهد الفيديو، ثم جرّب السؤال المصوّر واطبع ورقة حرف الغين لطفلك.'),
 }
-WORKSHEET = {'3eBHHhFL1iU':'thaa'}
+REFRESH = {
+ '/games/spot-differences/':('لعبة إيجاد الفروق بين صورتين للأطفال | 36 مستوى','قارن صورتين وابحث عن الخانات المختلفة في 36 مستوى متدرّجًا. جرّب مثال النجمة والصاروخ ثم العب مجانًا على الهاتف أو الكمبيوتر.'),
+ '/games/english-abc/':('لعبة الحروف الإنجليزية للأطفال | طابق الحرف بالصورة','ابدأ بحرف A وكلمة Apple مع صورة التفاحة، ثم طابق الحروف الإنجليزية الكبيرة والصغيرة وكوّن كلمات من ثلاثة أحرف في لعبة مجانية.'),
+ '/grown-ups/practice/arabic-letters/sheen/':('ورقة عمل حرف الشين PDF | تتبّع وكتابة ش للطباعة','نزّل ورقة الشين المجانية بمقاس A4 لتتبّع ش وكتابته. شاهد شَ مثل شَمْس وشُ مثل شُبّاك، ثم جرّب لعبة اكتشف الحرف مع طفلك.'),
+ '/stories/layan-magic-clock/':('ليان وساعة الزمن العجيبة | قصة مصوّرة للأطفال','تجد ليان في ورشة جدّها ساعة توقف الزمن. اقرأ القصة المصوّرة مع طفلك ثم اختارا وقتًا للّعب وآخر للواجبات وجرّبا لعبة الساعة.'),
+}
+INFO.update(REFRESH)
 for slug,(letter,sound,word,sheet,desc) in FOCUS.items():
     INFO['/series/arabic-letters/'+slug+'/']=(f'حرف {letter} للأطفال | {sound} مثل {word} مع فيديو وورقة عمل',desc)
 
@@ -106,6 +113,11 @@ def rich(t, path, cards, copy, vid, player, name, desc):
                 obj.update(mainEntity=video,video=video,about={'@id':SITE+path+'#resource'})
             elif typ=='LearningResource':
                 obj.update(video=video)
+                goal=re.search(r'<section class="episode-objectives"><h2>.*?</h2><p>([^<]+)</p>',t)
+                if goal:obj['teaches']=[html.unescape(goal[1])]
+                if vid==lp.GUIDE:obj['audience']={'@type':'EducationalAudience','educationalRole':'parent'}
+                ages=re.search(r'<p class="age-label">[^<]*?(\d+)(?: إلى |–)(\d+)',t)
+                if ages:obj['typicalAgeRange']=ages[1]+'-'+ages[2]
             elif typ=='VideoObject':
                 assert obj['embedUrl']==player, path
                 obj.update(name=name,description=desc,mainEntityOfPage={'@id':SITE+path+'#page'})
@@ -148,13 +160,6 @@ def watch(t,path,ep,english,vid,title,desc,edited):
         t,n=re.subn(r'(<!-- /learning-episode-objectives -->)\s*<p dir="auto">.*?</p>\s*<p>[^<]*</p>',
                     lambda m:m[1]+'<p>'+ESC(desc)+'</p>',t,count=1,flags=re.S)
         assert n==1,path
-    slug=path.split('/')[-2]
-    sheet=WORKSHEET.get(vid) or (FOCUS[slug][3] if slug in FOCUS else None)
-    if sheet:
-        prefix='/en' if english else ''
-        href=prefix+'/grown-ups/practice/arabic-letters/'+sheet+'/'
-        label=tr(english,'اطبع ورقة الحرف','Print the letter worksheet')
-        t=re.sub(r'(<p class="video-note">.*?</p>)',lambda m:m[1]+f'<a class="kf-practice" href="{href}">{label}</a>',t,count=1)
     return t
 
 def links(catalog,by_video,paths):
@@ -210,6 +215,39 @@ def links(catalog,by_video,paths):
     add('/stories/sunken-city-secrets/','/series/guess/three-hearts/','اكتشف كائنات المحيط')
     add('/learn/simple-science/','/stories/robo-little-seed/','قصة روبو والبذرة الصغيرة')
     add('/learn/daily-routine/','/stories/layan-magic-clock/','قصة ليان والساعة السحرية')
+    stories={
+      'layan-magic-clock':('ليان وساعة الزمن العجيبة','learn/read-clock','games/lumaa-clock'),
+      'clean-energy-city':('رحلة إلى مدينة الطاقة النظيفة','learn/simple-science','games/planet-engineer'),
+      'fox-friendship-lantern':('الثعلب وفانوس الصداقة','series/short-stories','learn/sequence-story'),
+      'fudool-garden-mystery':('فضّول وسرّ الحديقة','series/guess','games/spot-differences'),
+      'fudool-sealed-letter':('فضّول والرسالة المغلقة','learn/build-words','games/word-factory'),
+      'lumaa-colorful-breakfast':('لمعة ووجبة الألوان','games/healthy-hero','learn/daily-routine'),
+      'mishaal-mysterious-news':('مشعال والخبر الغامض','series/mishal','learn/sequence-story'),
+      'mishal-blue-balloon':('مشعال والبالون الأزرق','series/mishal','games/world-mishaal'),
+      'robo-block-tower':('روبو وبرج المكعبات','learn/robot-steps','games/code-robo'),
+      'robo-little-seed':('روبو والبذرة الصغيرة','series/robo','learn/simple-science'),
+      'sunken-city-secrets':('أسرار المدينة الغارقة','series/guess/three-hearts','books/72-ocean-puzzle-missions'),
+      'batboota-rain-drop':('بطبوطة وقطرة المطر','learn/simple-science','series/short-stories'),
+    }
+    for key,(title,first,second) in stories.items():
+        route='/stories/'+key+'/'
+        for target in (first,second):
+            add('/'+target+'/',route,'قصة '+title)
+            label=html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>',dest('/'+target+'/').read_text(),re.S)[1])
+            add(route,'/'+target+'/',re.sub('<[^>]+>','',label).strip())
+    for prefix in ('','/en'):
+        en=bool(prefix)
+        for book in catalog['books']:
+            target=book['en' if en else 'ar']
+            similar={'72-space-maze-missions':'space-journey','72-ocean-puzzle-missions':'spot-differences',
+                      '72-dinosaur-puzzle-missions':'puzzle','72-jungle-puzzle-missions':'memory'}.get(book['id'])
+            if similar:
+                game=prefix+'/games/'+similar+'/'
+                add(game,target,tr(en,'عيّنة للطباعة من ','Printable sample from ')+book['title']['en' if en else 'ar'])
+                add(target,game,tr(en,'جرّب لعبة مرتبطة بالكتاب','Try a related game'))
+        for game,sheet in [('english-abc','english-letters/a'),('letter-hunt','arabic-letters/sheen'),('counting','arabic-numbers/5')]:
+            add(prefix+'/games/'+game+'/',prefix+'/grown-ups/practice/'+sheet+'/',
+                tr(en,'جرّب ورقة عمل للطباعة','Try a printable worksheet'))
     return out
 
 def page_links(t,path,targets):
@@ -224,6 +262,8 @@ def page_links(t,path,targets):
     return t
 
 def update_card(m, labels):
+    if m[1] in labels and 'shorts-preview-card' in m[0]:
+        return re.sub(r'(<span dir="auto">).*?(</span>)',lambda h:h[1]+ESC(labels[m[1]])+h[2],m[0],count=1,flags=re.S)
     return re.sub(r'(<h3\b[^>]*>).*?(</h3>)', lambda h:h[1]+ESC(labels[m[1]])+h[2],
                   m[0],count=1,flags=re.S) if m[1] in labels else m[0]
 
@@ -243,6 +283,7 @@ def main():
     verified=read('scripts/youtube-public.json')
     active=verified.get('childDirectedDesignationVerified') is True
     edited=read('scripts/search-episodes.json')
+    lessons=lp.Lessons(catalog,verified,edited)
     media,labels,by_id={},{},{}
     for series in catalog['series']:
         for lang in ('ar','en'):
@@ -258,6 +299,12 @@ def main():
                     labels[k]=title
                     INFO[k]=(title+tr(lang=='en',' | كوكب فضول',' | Kokab Fodool'),desc)
     cross=links(read('books/catalog.json'),by_id,refs)
+    lessons.link(cross,refs,labels)
+    # Localize the public short-video cards, too. Never rewrite the app sync manifest in a Pages build.
+    shorts=read('assets/shorts-catalog.json')
+    for item in shorts['items']:
+        if item['id'] in edited:item['title'],item['en']=edited[item['id']][::2]
+    (ROOT/'assets/shorts-catalog.json').write_text(json.dumps(shorts,ensure_ascii=False,indent=2)+'\n')
     videos={}
     if active:
         vmap=ET.parse(ROOT/'video-sitemap.xml').getroot()
@@ -275,7 +322,10 @@ def main():
             prefix='/en' if english else ''
             t=t.replace('href="'+prefix+'/grown-ups/#printable-practice"','href="'+prefix+'/grown-ups/worksheets/"',1)
             assert 'href="'+prefix+'/grown-ups/worksheets/"' in t
+        if path=='/en/':
+            t=t.replace('A little world.<br/><span>Big discoveries!</span>','Play Arabic and English games <br><span>for kids ages 3–10</span>',1)
         if path in ('/app/','/en/app/'):
+            t=t.replace('/assets/app-release-info.js?v=7','/assets/app-release-info.js?v=8')
             heading=tr(english,'تحميل كوكب فضول لأندرويد','Download Kokab Fodool for Android')
             lead=tr(english,'20 لعبة تعليمية مجانية بالعربية والإنجليزية للأطفال من 3 إلى 10 سنوات. جرّب الحروف والعدّ والعلوم حتى دون اتصال بالإنترنت.',
                 '20 free Arabic and English learning games for ages 3–10. Practise letters, numbers and science offline.')
@@ -290,6 +340,7 @@ def main():
                 desc=html.unescape(re.search(r'<meta name="description" content="([^"]+)"',t)[1])
             if path in INFO and path not in labels: name=copy[0].split(' مع فيديو')[0]
             t=watch(t,path,ep,english,vid,name,desc,vid in edited)
+            t=lessons.render(t,path,vid,name,vid in edited)
             if path in original or (english and path[3:] in original):
                 src=original[path[3:] if english else path]
                 node=deepcopy(src)
@@ -300,6 +351,13 @@ def main():
                 video.find(VS+'description').text=desc
                 videos[path]=node
         if copy: t=metadata(t,*copy)
+        if vid or re.fullmatch(r'/(?:en/)?games/[^/]+/',path) or re.fullmatch(r'/(?:en/)?grown-ups/practice/[^/]+/[^/]+/',path):
+            t=lp.family_action(t,path,vid)
+        if path in cross and '/grown-ups/practice/' in path:
+            for target,caption in cross[path].items():
+                t=re.sub(r'(<a [^>]*href="'+re.escape(target)+r'"[^>]*>)(?:الحلقة المرتبطة|Related episode)(?=<span|</a>)',
+                         lambda m:m[1]+ESC(caption),t)
+        t=lp.example(t,path)
         if path in cross: t=page_links(t,path,cross[path])
         if '/series/' in t and ('episode-caption' in t or 'video-' in t):
             t=re.sub(r'<a\b[^>]*?href="(/(?:en/)?series/[^/"]+/[^/"]+/)"[^>]*>.*?</a>',
@@ -307,15 +365,23 @@ def main():
         if t!=old or (ep and active) or (path.startswith(('/series/','/en/series/')) and not ep):
             t=rich(t,path,labels,copy,vid,player,name,desc)
         if t==old: continue
-        if 'kf-watch' in t or 'kf-next' in t:
+        if any(mark in t for mark in ('kf-watch','kf-next','kf-family','kf-sample')):
             t=t.replace('</head>',f'<link rel="stylesheet" href="{CSS}">\n</head>',1)
         t=t.replace('</head>',STAMP+'\n</head>',1)
         assert STAMP in t
         f.write_text(t, encoding='utf8')
         changed.add(path)
-        if (path in INFO or path in cross or path in ('/','/en/')) and ref.find('{'+XML+'}lastmod') is None:
-            mod=ET.Element('{'+XML+'}lastmod');mod.text=EDITORIAL_DATE
-            ref.insert(1,mod)
+        # Derived dates change only for a new lesson or an actual revision of a page.
+        date=lessons.dates.get(path)
+        if not date and (path in cross or path in REFRESH or 'kf-family' in t or path in ('/en/','/')):
+            date=lp.RELEASE
+        if not date and path in INFO:date=EDITORIAL_DATE
+        if date:
+            mod=ref.find('{'+XML+'}lastmod')
+            if mod is None:
+                mod=ET.Element('{'+XML+'}lastmod')
+                ref.insert(1,mod)
+            mod.text=max(date,mod.text or '')
     if active:
         assert all(x in videos for x in original)
         assert len(videos)==len(media), (len(videos),len(media))
@@ -328,5 +394,12 @@ def main():
     for path,title in labels.items():
         listing=path.rsplit('/',2)[0]+'/'
         assert ESC(title) in dest(listing).read_text(),(path,title)
+    if active:
+        for path,episode in media.items():
+            text=dest(path).read_text()
+            assert text.count('class="kf-task"')==1 and 'data-watch-player' in text,path
+            assert ('data-lesson-sheet' in text) != ('data-print hidden' in text),path
+            if path.startswith('/en/'):
+                assert re.search('[A-Za-z]{2}',videos[path].findtext(VS+'video/'+VS+'title')),path
     print('Search build:',len(changed),'pages,',len(labels),'localized episode titles,',len(videos),'video entries')
 if __name__=='__main__': main()

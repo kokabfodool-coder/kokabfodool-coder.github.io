@@ -2,7 +2,9 @@
 from pathlib import Path
 from datetime import datetime, timezone
 from html import escape, unescape
-import argparse, json, re, urllib.request, xml.etree.ElementTree as ET, runpy
+import argparse, json, re, time, urllib.request, xml.etree.ElementTree as ET, runpy
+
+from lesson_pages import classify, channel_copy
 
 B=runpy.run_path('scripts/build-learning-presence.py')
 CHANNEL='UCeq2UrVt3XakxjVu-Oh9Tyw'
@@ -12,6 +14,28 @@ SHORT=Path('assets/shorts-catalog.json')
 META=Path('scripts/youtube-public.json')
 PACK=Path('offline-pack.json')
 FEED='https://www.youtube.com/feeds/videos.xml?channel_id='+CHANNEL
+UPLOADS='UU'+CHANNEL[2:]
+PLAYLIST='https://www.youtube.com/feeds/videos.xml?playlist_id='+UPLOADS
+
+def public_feed():
+    # Fail closed. Only official XML from the configured channel may add lessons.
+    for attempt,url in enumerate((FEED,PLAYLIST,FEED,PLAYLIST,FEED)):
+        try:
+            data=download(url,3000000)
+            root=ET.fromstring(data)
+            if not root.findall('{*}entry'):raise ValueError('Empty public feed')
+            if url==PLAYLIST:
+                pid=root.findtext('{*}playlistId')
+                if pid:assert pid==UPLOADS,'Unexpected playlist'
+            list(rows(data))  # validate author, every video and publication date before use
+            print('Verified public feed:', 'channel' if url==FEED else 'uploads playlist')
+            return data
+        except (OSError,ET.ParseError,ValueError) as failure:
+            if attempt==4:raise
+            print('YouTube feed unavailable:',type(failure).__name__,getattr(failure,'code',''))
+            time.sleep((2,8,20,45)[attempt])
+    raise RuntimeError('No verified public channel feed')
+
 def save(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
 def download(url,limit):
@@ -20,16 +44,12 @@ def download(url,limit):
         if len(data)>limit: raise ValueError('oversized response')
         return data
 def category(title):
-    for kind,pattern in [
-        ('welcome','طفلك يحب الألعاب|جولة في كوكب فضول|اكتشفوا كوكب فضول'),('what-if','ماذا لو|what if'),('english-fun','learn (?:the )?(?:letter|number)|[a-z] is for|english|بالإنجليز'),
-        ('arabic-letters','حرف|حروف|بالضمة|بالفتحة|بالكسرة'),('arabic-numbers','الرقم|الأرقام|العدد'),
-        ('short-stories','قص[ةص]|حكاية|حكايات|story'),('guess','خمّ?ن|خمن|لغز|ألغاز|guess|من الحيوان|من يحمل|من يبني'),
-        ('robo','روبو|تجرب|experiment|مختبر'),('welcome','منصة|تطبيق|جولة في كوكب|hassn')]:
-        if re.search(pattern,title,re.I):return kind
-    return 'mishal'
+    return classify(title)
 def rows(xml):
     root=ET.fromstring(xml)
-    assert root.findtext('{*}author/{*}uri')=='https://www.youtube.com/channel/'+CHANNEL
+    author=root.findtext('{*}author/{*}uri')
+    if author:assert author=='https://www.youtube.com/channel/'+CHANNEL
+    else:assert root.findtext('{*}playlistId')==UPLOADS and root.findtext('{*}channelId')==CHANNEL
     entries=root.findall('{*}entry')
     assert entries,'Empty feed, refusing to publish'
     for item in entries:
@@ -81,9 +101,8 @@ def lesson(lang,g,e,info,summary):
     en=lang=='en'
     vid=e['video'][-11:]
     title=e['title']
-    goal=('Which detail helped you understand the idea? Try the related game.' if en else 'ما التفصيل الذي ساعدك على فهم الفكرة؟ جرّب اللعبة المرتبطة بالحلقة.')
-    short_goal='Watch together and discuss what you learned.' if en else 'شاهدوا الحلقة معًا وناقشوا الفكرة التي تعلّمتموها.'
-    desc=title+' · '+(goal if len(title)+3+len(goal)<=160 else short_goal)
+    desc=info['lessonCopy'][3 if en else 1]
+    goal=escape(desc)
     assert 50<=len(desc)<=160
     slug=e['route'].strip('/').split('/')[-1]
     section='series/'+g+'/'+slug
@@ -123,12 +142,14 @@ def update(xml):
     assert meta['channel']==CHANNEL and meta['childDirectedDesignationVerified']
     seen=set(meta['items'])
     timestamps={r[0]:r[2] for r in rows(xml)}
-    fresh=sorted([x for x in rows(xml) if x[0] not in seen],key=lambda x:x[2])
+    fresh=sorted({x[0]:x for x in rows(xml) if x[0] not in seen}.values(),key=lambda x:x[2])
     print(len(fresh),'new videos')
     if not fresh:return
     assert len(fresh)==len({r[0] for r in fresh})
     maps=ET.parse('video-sitemap.xml').getroot()
     urls=[(x.text,'en' if x.text.startswith(SITE+'/en/') else 'ar') for x in ET.parse('sitemap.xml').findall('{*}url/{*}loc')]
+    used={e['title'] for z in groups.values() for l in ('ar','en') for e in z[l]['episodes']}
+    used.update(t for row in json.loads(Path('scripts/search-episodes.json').read_text()).values() for t in row[::2])
     images=[]
     for vid,title,date,short,summary in fresh:
         g=category(title)
@@ -138,16 +159,17 @@ def update(xml):
         Path(img[1:]).write_bytes(data);images.append(img)
         info=meta['items'][vid]=dict(publishedAt=date,uploadDate=date,youtubeTitle=title,embeddable=True)
         video='https://www.youtube.com/'+('shorts/' if short else 'watch?v=')+vid
-        text=title.split('#')[0].strip()[:95] or title[:95]
-        if any(x['title']==text for z in groups.values() for l in ('ar','en') for x in z[l]['episodes']):text=text[:73]+' · '+date[:10]+' '+vid
-        if short:shorts['items'].insert(0,dict(id=vid,title=title,url=video,image=img,en=text))
+        copy=channel_copy(g,title,len(groups[g]['ar']['episodes'])+1,used)
+        info.update(lessonCopy=copy,lessonImportedOn=datetime.now(timezone.utc).date().isoformat())
+        if short:shorts['items'].insert(0,dict(id=vid,title=copy[0],url=video,image=img,en=copy[2]))
         for lang in ['ar','en']:
+            text=copy[2 if lang=='en' else 0]
             route=B['to_route'](lang,'series/'+g+'/video-'+vid.encode().hex())
             e=dict(route=route,image=img,title=text,video=video)
-            if g=='english-fun':e['category']='numbers' if re.search('number|count|رقم',title,re.I) else 'letters'
+            if g=='english-fun':e['category']='numbers' if re.search('number|count|رقم|عدد',title,re.I) else 'letters'
             groups[g][lang]['episodes'].insert(0,e)
             urls.append((SITE+route,lang))
-            v=lesson(lang,g,e,info,summary)
+            v=lesson(lang,g,e,info,summary if lang=='ar' else '')
             if lang=='ar':
                 def put(node,tag,value):
                     ET.SubElement(node,'{'+B['VIDEO_NS']+'}'+tag).text=value
@@ -194,4 +216,4 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--feed',type=Path)
     args=parser.parse_args()
-    update(args.feed.read_bytes() if args.feed else download(FEED,3000000))
+    update(args.feed.read_bytes() if args.feed else public_feed())
