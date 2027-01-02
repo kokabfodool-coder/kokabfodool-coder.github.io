@@ -153,6 +153,7 @@ if [[ ${1:-} == --channel ]]; then
   find_label 'صفحة 1 / 1' no
   adb exec-out screencap -p > build/play-device/lesson-pdf.png
   find_label 'رجوع إلى التطبيق' yes
+  adb exec-out screencap -p > build/play-device/lesson-drawing.png
   find_label 'عرض الورقة' yes
   find_label 'صفحة 1' no
   find_label 'رجوع إلى التطبيق' yes
@@ -194,6 +195,24 @@ if [[ ${1:-} == --channel ]]; then
   find_label 'الحروف العربية' yes
   find_label 'صفحة 1' no
   echo "PASS Family centre opens native worksheet reader"
+  # A fresh emulator with no account. Preview the player without starting playback.
+  if [[ ${GITHUB_REF:-} == refs/heads/release/episode-lessons-8-1 ]]; then
+    adb shell am force-stop "$package"
+    adb shell cmd connectivity airplane-mode disable
+    adb shell svc wifi enable
+    adb shell svc data enable
+    sleep 5
+    adb shell am start -W -n "$activity"
+    find_label 'الحلقات' yes
+    find_label 'حرف الضاد' yes
+    find_label 'شاهد الحلقة' yes
+    find_label 'إغلاق الفيديو' no
+    sleep 4
+    adb exec-out screencap -p > build/play-device/lesson-video.png
+    find_label 'إغلاق الفيديو' yes
+    find_label 'فكّر وأجب' no
+    echo "PASS Isolated embedded player opens and closes within the episode"
+  fi
   exit 0
 fi
 

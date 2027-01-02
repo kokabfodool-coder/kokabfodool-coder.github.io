@@ -41,7 +41,8 @@
 .lesson-room .lr-next{margin:22px 0 4px;border-top:1px solid var(--line);padding-top:18px;font-size:.94rem}
 .lesson-room .lr-next+.lr-cta{background:#dcf5f0;color:#0f605b;margin-top:6px}
 .lr-print{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.98rem;flex-wrap:wrap}
-.lr-print strong{flex:1 1 100px}
+.lr-practice-name{display:grid;gap:1px;flex:1 1 104px}
+.lr-practice-name small{color:#6a5883}
 .lesson-room .lr-pdf{width:auto;font-size:.89rem;padding:9px 12px;margin:0}
 .lr-pens{gap:2px;justify-content:start;margin:8px 0;flex-wrap:wrap}
 .lesson-room .lr-pen{--pen:#5532ac;display:grid;place-items:center;width:42px;height:44px;border-radius:100%;border:0;padding:0;background:none}
@@ -54,5 +55,7 @@
 @media(max-width:395px){.lesson-room .lr-tab{flex-direction:column;gap:4px;padding:7px 1px}.lesson-room .lr-option{font-size:1rem}.lesson-room .lr-pen{width:39px}}
 @media(max-height:485px){.lesson-room .lr-tab{flex-direction:row;font-size:.8rem}.lr-tabs{margin:5px 0}.lesson-room .lr-title{font-size:1rem}.lr-head{min-height:40px}}
 
-.lesson-room .lr-own{margin:0 0 14px}
-.lesson-room .lr-print{padding:0;margin:8px 0 0;border:0}
+.lesson-room .lr-own{margin:0 0 10px}
+.lesson-room .lr-print{padding:10px 12px;margin:0 0 13px;border:0;background:#f5f1ff;border-radius:15px}
+.lesson-room .lr-print .lr-pdf{background:#fff;color:#56319a;border:1px solid #d5c4f3;min-height:44px;padding:7px 10px}
+@media(max-width:355px){.lesson-room .lr-print{padding:8px}.lesson-room .lr-print .lr-pdf{width:100%}}

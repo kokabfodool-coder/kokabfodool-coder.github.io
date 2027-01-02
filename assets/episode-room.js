@@ -179,17 +179,20 @@ window.createEpisodeRoom=function({catalog,openExternal,channelEnabled,ar,tr,nod
    own.prepend(icon('sheet'));sheet.append(own);
   }
   const pdf=link(tr('عرض الورقة PDF','View PDF'),'lr-cta lr-pdf',row.pdf);pdf.prepend(icon('sheet'));
-  const printable=node('div','lr-print');printable.append(node('strong','',row.sheet),pdf);
+  const printable=node('div','lr-print');
+  const practiceName=node('div','lr-practice-name');
+  practiceName.append(node('small','',tr('تدريب إضافي','More practice')),node('strong','',row.sheet));
+  printable.append(practiceName,pdf);
+  sheet.append(printable);
   sheet.append(node('span','lr-tag',tr('ورقتي التفاعلية','My drawing sheet')),node('h2','',row.activity));
   makeDrawing(sheet);
-  sheet.append(node('h3','lr-next',tr('تدريب إضافي','More practice')),printable);
   function select(i,focus){
    [...tabs.children].forEach((b,j)=>{
     b.tabIndex=i===j?0:-1;b.setAttribute('aria-selected',String(i===j));panes.children[j].hidden=i!==j;
    });
    if(focus){
     tabs.children[i].focus({preventScroll:true});
-    if(tabs.getBoundingClientRect().top<0||window.innerHeight-tabs.getBoundingClientRect().top<265)tabs.scrollIntoView({block:'start'});
+    if(i===2||tabs.getBoundingClientRect().top<0||window.innerHeight-tabs.getBoundingClientRect().top<265)tabs.scrollIntoView({block:'start',behavior:'instant'});
    }
   }
   [quiz,activity,sheet].forEach((pane,i)=>{
