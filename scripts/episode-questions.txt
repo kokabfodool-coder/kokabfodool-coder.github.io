@@ -1,0 +1,99 @@
+# Video ID | question, correct choice, other choice in Arabic then English. Choices are shuffled for display.
+0UAA6tuxiDM|ما الذي يعود من المرآة إلى عينيك؟|الضوء|الصوت|What travels back from a mirror to your eyes?|Light|Sound
+JVATe0PkQe4|هدمت برج صديقك بالخطأ. ماذا تقول؟|آسف، هل أساعدك؟|اصنع برجًا آخر وحدك|You knocked down a tower. What could you say?|Sorry, can I help?|Build another one yourself
+8jYrG_gwZxA|كيف تدعو زميلًا إلى اللعب؟|هل تحب أن تلعب معنا؟|عليك أن تلعب الآن|How can you invite a classmate to play?|Would you like to join us?|You must play now
+Yk_WPlJVtOU|أي خطوة تساعدك على قراءة مزيد من القصص؟|أختار قصة اليوم|أؤجّل الاختيار دائمًا|What can help you read more stories?|Choose a story today|Always put it off
+8j5sFTzdtSA|كيف نتذكّر وعدًا صغيرًا؟|نحدّد وقتًا لتنفيذه|ننساه وقت اللعب|How can we remember a promise?|Set a time to keep it|Forget it while playing
+DlQrydhhRwU|هل يمكن للصغير أن يساعد الكبير؟|نعم، بمهارة يتقنها|لا، الحجم وحده مهم|Can a small friend help a big one?|Yes, with a useful skill|No, only size matters
+OYomgtTWWyg|ماذا تقول لزميلك بعد خسارة المباراة؟|لنتدرّب معًا|كل الخطأ منك|What could you say after losing a match?|Let’s practise together|It was all your fault
+mEcdEEuDTKw|كم لونًا في علم الإمارات؟|أربعة|ثلاثة|How many colours are on the UAE flag?|Four|Three
+rPsMj7peUCE|أين يمكن أن تنمو أشجار القرم؟|على سواحل مالحة|فوق الثلج الدائم|Where can mangroves grow?|On salty coasts|On permanent ice
+1WdVtAJMGoA|ما الذي يجعل القمر يبدو كأنه يتبعنا؟|بُعده الكبير عنّا|أنه مربوط بنا|Why can the Moon seem to follow us?|It is very far away|It is tied to us
+5aRGITaRNe0|كيف نوفّر الماء عند تنظيف الأسنان؟|نغلق الصنبور أثناء التفريش|نترك الماء يجري|How can we save water while brushing?|Turn off the tap|Leave the water running
+rBCZ2sTVLyg|بين أي نقطتين تمتد خطوط الطول؟|القطبين الشمالي والجنوبي|مدينتين فقط|What do lines of longitude connect?|The North and South Poles|Only two cities
+IevhGFPhpns|ما الذي يوضّحه الدستور؟|قواعد الدولة والحقوق|جدول مباريات الفريق|What does a constitution set out?|Basic rules and rights|A team’s match dates
+eZFBARKbowA|أي تصرّف يدل على التعاون؟|نتقاسم المهام|يرفض كلّ منا المساعدة|Which action shows teamwork?|Sharing the tasks|Everyone refusing to help
+0Zw-tt_f4sA|كيف نحافظ على نظافة الحديقة؟|نضع المخلفات في الحاوية|نتركها تحت الشجرة|How can we keep a park clean?|Use a bin|Leave litter under a tree
+s46SrK0PZbE|بمن يرتبط قيام دولة الإمارات؟|الشيخ زايد|ابن بطوطة|Who helped found the UAE?|Sheikh Zayed|Ibn Battuta
+i26SKMfJdBI|ما الظاهرة التي تساعد الماء على الصعود في مسام الورق؟|الخاصية الشعرية|المغناطيسية|What helps water rise through tiny gaps in paper?|Capillary action|Magnetism
+hdu0Vs68uks|من أين تأتي القطرات خارج كوب بارد جاف؟|بخار الماء في الهواء|الماء عبر الزجاج السليم|Where do drops outside a cold glass come from?|Water vapour in air|Water passing through solid glass
+wkMheI8jACo|أيهما يصل إلينا أولًا من عاصفة بعيدة؟|ضوء البرق|صوت الرعد|Which reaches us first from a distant storm?|Light from lightning|Sound of thunder
+jnLBh1i9VrA|ما الذي يتحرّك معنا أثناء دوران الأرض؟|الهواء المحيط بنا عمومًا|الشمس تدور معنا حول محور الأرض|What generally rotates with us as Earth spins?|The surrounding air|The Sun around Earth’s axis
+Knzl4SZtc30|لماذا يطفو الجليد في الماء؟|كثافته أقل من الماء|كثافته أكبر من الماء|Why does ice float in water?|It is less dense than water|It is denser than water
+k949Rd-Jz1k|ما أثر إذابة الملح في الماء؟|تزداد كثافة الماء|تختفي الجاذبية|What happens when salt dissolves in water?|The water becomes denser|Gravity disappears
+Djt8HoHsrEM|ما الذي يساعد الزبيب على الصعود في الماء الفوّار؟|فقاعات الغاز|لون الماء|What helps raisins rise in fizzy water?|Gas bubbles|The colour of the water
+j2Uuda-f794|إذا اندفع الهواء من البالون إلى الخلف، فأين يندفع البالون؟|إلى الأمام|إلى الخلف مع الهواء|If air rushes backwards out of a balloon, which way is the balloon pushed?|Forwards|Backwards with the air
+PhEWps0lSO8|ما الذي يشغل الحيّز داخل كوب فارغ؟|الهواء|لا شيء مطلقًا|What takes up space inside an empty cup?|Air|Absolutely nothing
+4K7qeooubgs|أمام ضوء صغير وحائط ثابت، متى يكبر ظلّ الجسم؟|عندما يقترب من الضوء|عندما يقترب من الحائط|With a small light and fixed wall, when does a shadow get bigger?|Move the object towards the light|Move it towards the wall
+OvsQeJWUZLI|ما الذي يمكن أن يحرّك حبات الأرز فوق غشاء مشدود؟|اهتزاز الغشاء|لون الغشاء|What can move rice grains on a stretched sheet?|Vibrations|The colour of the sheet
+vD5yBVT9Kgc|أيّهما يطفو فوق الآخر عند تركهما ليستقرّا؟|زيت الطعام فوق الماء|الماء فوق زيت الطعام|Which layer is on top after settling?|Cooking oil above water|Water above cooking oil
+Aiz60B01vcI|ما الذي يبطّئ سقوط الريشة في الهواء؟|مقاومة الهواء|اختفاء الجاذبية|What slows the falling feather?|Air resistance|Gravity disappearing
+VfjJiqpRp-U|ما الذي يغيّره الصابون عند ملامسة سطح الماء؟|التوتّر السطحي|لون الفلفل|What does soap change at the water surface?|Surface tension|The pepper’s colour
+4nWr0CiuEGE|ما الذي يجذب الورق الخفيف إلى بالون مدلوك؟|الكهرباء الساكنة|صوت البالون|What attracts light paper to a rubbed balloon?|Static electricity|The balloon’s sound
+5K5A40JKRKo|أيّهما يجذب المغناطيس؟|مسمار حديدي|قلم خشبي بلا معدن|Which does a magnet attract?|An iron nail|A wooden stick
+KH2yEk3uOXI|ماذا يصبح الجليد عندما ينصهر؟|ماءً سائلًا|رملًا|What does melting ice become?|Liquid water|Sand
+4kr7v9vzri4|أيّ لونين من الطلاء نمزج للحصول على الأخضر في التجربة؟|الأزرق والأصفر|الأحمر والأبيض|Which paints make green in the experiment?|Blue and yellow|Red and white
+v9XIhY3Gf60|ما الذي يمكن لبعض القرود أن تمسك به غصنًا؟|الذيل|الأذن|What can some monkeys use to grip a branch?|Their tail|Their ear
+481uK_RNCV0|ما الأداة التي استُخدمت لفتح الصدفة؟|حجر|ورقة شجر|Which tool was used to open a shell?|A stone|A leaf
+RaVc84fgIyI|ما الذي يساعد بذرة خفيفة على الانتقال في الهواء؟|الرياح|ضوء المصباح|What helps a light seed travel through the air?|Wind|Lamplight
+Y9JAojMnm1c|ماذا تفحص لتعرف إن كان المغناطيس سيجذب المفتاح؟|مادّة المفتاح|طوله فقط|What helps predict whether a magnet attracts a key?|Its material|Only its length
+S15Aa5zNnpU|أيّ حيوان بحري يمكن أن ينام وإحدى عينيه مفتوحة؟|الدلفين|الإسفنج البحري|Which sea animal can sleep with one eye open?|A dolphin|A sea sponge
+BfozFqw_REw|من يستطيع الطيران إلى الخلف مع بقاء منقاره للأمام؟|الطنّان|النعامة|Which bird can fly backwards while facing forwards?|A hummingbird|An ostrich
+QsMdUj_rjwc|من يحمل صغيره في جراب؟|الكنغر|الحصان|Which animal carries its young in a pouch?|Kangaroo|Horse
+DSvP_19JG1E|أيّ زاحف معروف بتغيير لون جلده؟|الحرباء|الحمامة|Which reptile is known for changing its skin colour?|Chameleon|Pigeon
+i9mthF17ImE|من يبني سدودًا من الأغصان؟|القندس|الزرافة|Who builds dams from branches?|Beaver|Giraffe
+3g2H90Z8xZ0|كيف نحلّ لغز الكعكة المفقودة؟|نتتبّع الأدلة|نتّهم أحدًا بلا دليل|How could we solve the missing cake mystery?|Follow the clues|Blame someone without evidence
+f3wzCNgIxW0|بأيّ جزء تتذوّق الفراشة أوراق النبات؟|قدميها|طرف جناحها|What does a butterfly use to taste leaves?|Its feet|A wing tip
+fJzqUUsrQ2w|من يصنع العسل في الخلية؟|نحل العسل|العصافير|Who makes honey in a hive?|Honeybees|Sparrows
+frhEsQLOgf8|أيّ طائر ينقر جذوع الأشجار بمنقاره كثيرًا؟|نقّار الخشب|البطريق|Which bird often taps tree trunks with its beak?|Woodpecker|Penguin
+X2LcA0C9j2s|أيّهما يحمل قوقعة على ظهره؟|الحلزون|القط|Which one carries a shell on its back?|Snail|Cat
+Nm9QX3-qxKw|أيّ حيوان يستريح متدلّيًا بالمقلوب؟|الخفّاش|الفيل|Who rests hanging upside down?|Bat|Elephant
+VPa1LDB_J4c|كم قلبًا للأخطبوط؟|ثلاثة|واحد|How many hearts does an octopus have?|Three|One
+rCzEahTDMzM|أيّ حشرة تصنع ضوءًا في الظلام؟|اليراعة|النملة المنزلية|Which insect makes light in the dark?|Firefly|House ant
+rOGZlgkZ-1s|ماذا يظهر عندما يُحلّل المنشور الضوء الأبيض؟|ألوان الطيف|لون واحد فقط|What can a prism reveal in white light?|A spectrum of colours|Just one colour
+Vb0x2xeR3R0|أيّ حيوان له خرطوم طويل؟|الفيل|الأرنب|Which animal has a long trunk?|Elephant|Rabbit
+q9LaDeYqlPU|كيف تختار الباب في لغز الكنز؟|أقارن العلامات بالدليل|أختار دون أن أنظر|How would you choose the treasure door?|Match its markings to the clue|Choose without looking
+Jkgz1wLJ_Wk|أيّهما يترك آثار أقدام عند القفز؟|الأرنب|السمكة|Which leaves footprints when hopping?|Rabbit|Fish
+LcOD71xUF5U|خلف ماذا اختفت النجمة؟|غيمة|صدفة بحرية|What hid the star?|A cloud|A seashell
+il4DPdmCBw4|ما اسم صوت الخروف؟|الثغاء|المواء|What sound does a sheep make?|A bleat|A meow
+7qWu7UPMd_c|ما القطعة التي تدور تحت السيارة؟|العجلة|المقعد|Which part turns under a car?|Wheel|Seat
+IDY0GPsF7ak|أيّهما يملك ذيلًا كثيف الفراء؟|الثعلب|الضفدع|Which has a bushy tail?|Fox|Frog
+XGQuJloUrGY|أين تكون قطعة الجليد عادة في كوب ماء؟|تطفو على السطح|تستقر في القاع|Where is an ice cube normally found in water?|Floating on top|Resting on the bottom
+z2dbIcF94do|بأيّ ظاهرة بحرية ترتبط جاذبية القمر؟|المدّ والجزر|لون المحيط|What does the Moon’s gravity help cause?|Tides|The colour of the ocean
+pUTS4gnq0pM|بأي حاسّة ندرك الصوت عادة؟|السمع|الشم|Which sense normally detects sound?|Hearing|Smell
+SXB1uq9xr_Q|ما الذي يجذب قطرات المطر نحو الأرض؟|الجاذبية|ضوء القمر|What pulls raindrops towards Earth?|Gravity|Moonlight
+6_PfpHXXK8o|أيّهما حق لكل طفل؟|التعلّم|الفوز بكل لعبة|Which is a right of every child?|Learning|Winning every game
+ZdK2GLpUzEk|كم شمسًا في مجموعتنا الشمسية؟|واحدة|اثنتان|How many suns does our solar system have?|One|Two
+R-rZ1tdhHvY|ما سبب تعاقب الليل والنهار؟|دوران الأرض حول محورها|تغيّر شكل القمر|What causes day and night?|Earth spinning on its axis|Changes in the Moon’s shape
+r0hmfCtfQHI|أيّهما حدث أولًا؟|أمس|غدًا|Which came first?|Yesterday|Tomorrow
+tHdw0NbFtPc|أي جزء من الشجرة قد نراه لو صارت التربة شفافة؟|الجذور المدفونة|أعلى الأغصان فقط|What could transparent soil reveal?|Buried roots|Only the highest branches
+5hqEMRTGnfE|ما الذي يدفع شراع المركب عادةً؟|الرياح|ضوء النجوم|What usually pushes a boat’s sail?|Wind|Starlight
+H0AL7Pdhr3o|كيف تميّز كرة عن مكعّب دون الاعتماد على اللون؟|من الشكل|من اللون فقط|How could you tell a ball from a cube without colour?|By shape|By colour alone
+BnabqGFZzCs|ما الذي يساعد الحذاء على الثبات فوق الأرض؟|الاحتكاك|الظل|What gives shoes grip on the ground?|Friction|Shadows
+Kp1oqqkNBws|ممّ تتكوّن الغيوم المرئية؟|قطرات ماء أو بلّورات جليد دقيقة|أرض صلبة|What are visible clouds made of?|Tiny water drops or ice crystals|Solid ground
+TirQBo94kK8|لو صغرت لحجم نملة، كيف تبدو لك حبّة عنب؟|كبيرة جدًّا|أصغر من رأسك|If you were the size of an ant, how would a grape look?|Huge|Smaller than your head
+MsXzLeIvUf8|لماذا تسقط الكرة عندما نتركها؟|تجذبها الأرض|يدفعها لونها|Why does a ball fall when released?|Earth pulls it down|Its colour pushes it
+VEDE1Q04xqg|ماذا يمكن أن يفعل كريم بعد اعتذاره؟|يساعد في إعادة البناء|يهدم برجًا آخر|What could Kareem do after apologising?|Help rebuild|Knock down another tower
+L0NSryaXrfA|ماذا لو فضّلت الزميلة الجديدة أن تتفرّج أولًا؟|نحترم اختيارها|نجبرها على المشاركة|What if the new classmate wants to watch first?|Respect her choice|Force her to join
+Q-l6wgIZ_qo|ما الوعد الذي قطعه بدر؟|أن يسقي الزرعة|أن يطلي الباب|What did Badr promise to do?|Water the plant|Paint the door
+vSQvkvj_rqw|بماذا يستطيع الفأر قضم خيوط الشبكة؟|بأسنانه|بذيله|What can the mouse use to gnaw through the net?|Its teeth|Its tail
+IDFTAIjKHrI|كيف يشجّع آدم زميله؟|نحاول معًا من جديد|لن ألعب معك أبدًا|How could Adam encourage a teammate?|Let’s try again together|I will never play with you
+IzTa0uXJJeY|ممّ صنعت هند ديناصورها الصغير؟|من الورق|من حجر ضخم|What was Hind’s tiny dinosaur made of?|Paper|A huge rock
+nxljzejUlJQ|أي سؤال يشجّع خيال صاحبة الرسم؟|إلى أين سيطير بيتك؟|لماذا لا تمحين الرسم؟|Which question encourages imagination?|Where will your house fly?|Why not erase it?
+ExJD968OENI|أيّهما يكسو جسم العصفور؟|الريش|الصوف|What covers a bird’s body?|Feathers|Wool
+oRPCgEbTni4|أين يبحث الدلفين عن كنز البحر؟|في الماء|في الصحراء|Where would a dolphin look for sea treasure?|In water|In a desert
+OPT5NWfooo8|ماذا تفعل إن وجدت كوبًا زجاجيًا مكسورًا؟|أبتعد وأخبر شخصًا بالغًا|أجمع الشظايا بيدي|What should you do if a glass breaks?|Step away and tell an adult|Pick up pieces by hand
+p_-OtgQm6rE|ما الذي يساعد البذرة على الإنبات؟|رطوبة مناسبة|تركها جافة دائمًا|What helps a seed sprout?|Enough moisture|Keeping it dry forever
+3fdZm9y7a50|من أين تبدأ البحث عن لعبة ضائعة؟|آخر مكان رأيتها فيه|مكان لم تذهب إليه أبدًا|Where might you start looking for a lost toy?|Where you last saw it|A place you never visited
+7I4URrGAve0|ماذا تعني مشاركة العسل؟|نترك نصيبًا للجميع|آخذه كلّه لنفسي|What does sharing the honey mean?|Everyone gets a portion|Keeping it all for myself
+WCNzfgyXF7U|بماذا ينسج العنكبوت شبكته؟|بخيوط حريرية|بقطع زجاج|What does a spider spin a web from?|Silk threads|Pieces of glass
+c_Y5g3tgPNU|متى يسهل رؤية النجوم بالعين؟|في ليلة صافية مظلمة|تحت ضوء الظهيرة|When are stars easier to see?|On a clear dark night|In bright midday light
+eot4Gsx5Lq8|ما الفرق بين حلم الفيل والواقع؟|الفيل لا يطير بجناحين|كل الفيلة تطير|How does the elephant’s dream differ from reality?|Elephants do not fly on wings|All elephants can fly
+BEX4F8zhbxY|كيف تصبح المظلّة رمزًا للصداقة؟|نتقاسمها وقت المطر|نمنع غيرنا من الاقتراب|How can an umbrella show friendship?|Share it in the rain|Keep everyone away
+HYMWHsp4t8k|من له جناحان في هذه القصة؟|الفراشة|الأرنب|Who has wings in this story?|The butterfly|The rabbit
+vVaVshhfnq0|كيف ساعد الثعلب الأرنب؟|شاركه المظلّة|أخفى المظلّة|How did the fox help the rabbit?|Shared the umbrella|Hid the umbrella
+2xMkfkGzwds|أي لعبة تدرّب الطفل على الحركات؟|سيارة الحركات|ساعة لمعة|Which game practises short vowels?|Vowel Drive|Lumaa’s Clock
+TK1gq2EPyio|كيف نعرف أن الطفل فهم الفكرة؟|يشرح مثالًا بنفسه|يضغط بسرعة فقط|How can a child show understanding?|Explain an example|Only tap quickly
+uJXQvetsqWs|أي نشاط يناسب تعلّم الأعداد؟|عدّ أشياء حولنا|تخمين عددها دون عدّ|Which activity helps with numbers?|Counting objects around us|Guessing without counting
+LzhHW6pEuwU|ماذا نفعل بمعلومة يقترحها الذكاء الاصطناعي؟|نتحقّق منها|نصدّق كل شيء فورًا|What should we do with a fact suggested by AI?|Check it|Believe everything instantly
+xQ_K0rDi2a4|كيف نثبّت مهارة بعد اللعب؟|نجرّبها على الورق|ننتقل دون تجربة|How can we practise a skill after playing?|Try it on paper|Skip all practice

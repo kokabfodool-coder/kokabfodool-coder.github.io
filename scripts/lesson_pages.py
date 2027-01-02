@@ -341,9 +341,7 @@ class Lessons:
         for path,items in cross.items():
             assert path in refs and set(items)<=set(refs),(path,set(items)-set(refs))
 
-    def render(self,text,path,vid,title,auto):
-        en=path.startswith('/en/')
-        pre='/en' if en else ''
+    def exercise(self,vid,title,en):
         def tr(a,b):return b if en else a
         group,key=self.cards[vid]
         q,hint,activity=task(group,vid,key,en)
@@ -369,6 +367,16 @@ class Lessons:
                 goal=tr(f'يميّز الطفل الحرف {k.upper()} ويربطه بشكله الصغير {k}.',f'Match uppercase {k.upper()} with lowercase {k}.')
             if cat.endswith('numbers'):
                 goal=tr(f'يربط الطفل الرقم {k} بمجموعة تمثّل قيمته.',f'Match the number {k} to a set of the same size.')
+        game=GAMES['arabic-numbers' if key and key[0].endswith('numbers') else group]
+        if vid=='0UAA6tuxiDM':game=GAMES['robo']
+        return q,hint,activity,goal,game
+
+    def render(self,text,path,vid,title,auto):
+        en=path.startswith('/en/')
+        pre='/en' if en else ''
+        def tr(a,b):return b if en else a
+        group,key=self.cards[vid]
+        q,hint,activity,goal,game=self.exercise(vid,title,en)
         if auto:
             if group=='welcome':age=tr('للأهل والمعلّمين','For parents and teachers')
             else:
@@ -387,8 +395,6 @@ class Lessons:
             button='<button type="button" class="kf-practice" data-print hidden>'+tr('اطبع نشاط الحلقة','Print this activity')+'</button>'
         text,n=re.subn(r'<p class="video-note">.*?</p>',lambda m:m[0]+button,text,count=1,flags=re.S)
         assert n==1,path
-        game=GAMES['arabic-numbers' if key and key[0].endswith('numbers') else group]
-        if vid=='0UAA6tuxiDM':game=GAMES['robo']
         options=[game]
         if group=='welcome':options.extend((GAMES['english-fun'],GAMES['robo']))
         if key and key[0]=='arabic-letters':options.append(('letter-hunt','اكتشف الحرف','Arabic letter hunt'))

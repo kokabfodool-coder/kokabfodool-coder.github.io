@@ -5,6 +5,7 @@ Run on a clean checkout. Android assets, progress, consent and game logic are in
 from collections import defaultdict
 from copy import deepcopy
 import lesson_pages as lp
+import episode_content
 import html
 import json
 from pathlib import Path
@@ -401,5 +402,6 @@ def main():
             assert ('data-lesson-sheet' in text) != ('data-print hidden' in text),path
             if path.startswith('/en/'):
                 assert re.search('[A-Za-z]{2}',videos[path].findtext(VS+'video/'+VS+'title')),path
+    episode_content.export(ROOT/'assets')
     print('Search build:',len(changed),'pages,',len(labels),'localized episode titles,',len(videos),'video entries')
 if __name__=='__main__': main()
